@@ -1,1 +1,1 @@
-All under PUEL
+All are licensed under the Hadrian Personal Use and Evaluation License (PUEL).
