@@ -12,12 +12,10 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
   * **Titus**: Complete implementation of PFA for **Python**.
 
     *Description and Scope*: Titus is used to load, validate, interpret and execute PFA scoring engines in pure Python.  Titus also encompasses a set of tools for the development and testing of PFA which:
-
-    * translate PrettyPFA, Python, and some PMML to PFA
-    * produce some canonical models such as k-means and CART
-    * interactively analyze PFA documents with the PFA Inspector script
-    * development tools, such as pfachain and pfaexternalize
-  
+      1. translate PrettyPFA, Python, and some PMML to PFA
+      2. produce some canonical models such as k-means and CART
+      3. interactively analyze PFA documents with the PFA Inspector script
+      4. development tools, such as pfachain and pfaexternalize
     * Installation instructions
     * Tutorials and use cases
 
