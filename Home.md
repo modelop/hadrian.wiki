@@ -38,10 +38,7 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
 
 **[Antinous](https://github.com/opendatagroup/hadrian/wiki/Antinous)**: model producer in **Jython**
 
-  *Description and Scope*:
-
-  * encapsulates arbitrary Jython code in a PFA container
-  * produces models using k-means
+  *Description and Scope*: encapsulates arbitrary Jython code in a PFA container, produces models using k-means
 
   * [Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Antinous-Installation)
   * [Tutorials and use cases](https://github.com/opendatagroup/hadrian/wiki/Antinous-Tutorials)
