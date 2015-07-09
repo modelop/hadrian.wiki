@@ -2,7 +2,7 @@ Welcome to the Hadrian Wiki
 
 This page is intended to be a table of contents / overview of the PFA ecosystem.  Refer to [scoringengine.org](http://scoringengine.org/) for motivation, introduction, and documentation of PFA standards.
 
-  * **Hadrian**: Complete implementation of PFA for the **JVM (Java, Scala, ...)**.
+  * **[Hadrian](Hadrian)**: Complete implementation of PFA for the **JVM (Java, Scala, ...)**.
 
     *Description and Scope*: Loads, validates, byte-compiles, and executes PFA scoring engines within a JVM.  Contains tools for analyzing PFA statically and at runtime.
 
@@ -29,6 +29,8 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
   * **Antinous**: model producer in **Jython**
     * encapsulates arbitrary Jython code in a PFA container
     * produces models using k-means
+
+***
 
 It also contains four envelopes for embedding PFA.
 
