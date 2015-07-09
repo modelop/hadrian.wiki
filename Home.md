@@ -63,5 +63,3 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
     * actor-based framework capable of complex, multi-engine workflow topologies
     * extensible configuration language
 
-
-All are licensed under the Hadrian Personal Use and Evaluation License (PUEL).
