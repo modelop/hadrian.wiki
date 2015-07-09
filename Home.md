@@ -22,8 +22,8 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
   3. interactively analyze PFA documents with the PFA Inspector script
   4. development tools, such as pfachain and pfaexternalize
 
-  * Installation instructions
-  * Tutorials and use cases
+  * [Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Titus-Installation)
+  * [Tutorials and use cases](https://github.com/opendatagroup/hadrian/wiki/Titus-Tutorials)
 
 ***
 
@@ -31,8 +31,8 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
 
   *Description and Scope*:  Aurelius is used to facilitate the translation of scoring procedures used by R models into PFA documents.  Out of the box it has the ability to translate the scoring procedure of R models from the packages `glm`, `glmnet`, `randomForest`, and `gbm`.  For other R models, it contains tools to convert a subset of the R language to PFA.  Aurelius integrates with Titus to test, validate and execute PFA.
 
-  * Installation instructions
-  * Tutorials and use cases
+  * [Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Aurelius-Installation)
+  * [Tutorials and use cases](https://github.com/opendatagroup/hadrian/wiki/Aurelius-Tutorials)
 
 ***
 
@@ -42,6 +42,9 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
 
   * encapsulates arbitrary Jython code in a PFA container
   * produces models using k-means
+
+  * [Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Antinous-Installation)
+  * [Tutorials and use cases](https://github.com/opendatagroup/hadrian/wiki/Antinous-Tutorials)
 
 ***
 
