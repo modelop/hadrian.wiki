@@ -14,4 +14,8 @@
   * [Installation](https://github.com/opendatagroup/hadrian/wiki/Antinous-Installation)
   * [Tutorials](https://github.com/opendatagroup/hadrian/wiki/Antinous-Tutorials)
 
-
+**[Embedding PFA](https://github.com/opendatagroup/hadrian/wiki/Embedding-PFA)**
+  * [hadrian-standalone](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Standalone)
+  * [hadrian-mr](https://github.com/opendatagroup/hadrian/wiki/Hadrian-MR)
+  * [hadrian-gae](https://github.com/opendatagroup/hadrian/wiki/Hadrian-GAE)
+  * [hadrian-actors](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Actors)
