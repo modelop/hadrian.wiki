@@ -64,4 +64,4 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
     * extensible configuration language
 
 
-They are all licensed under the Hadrian Personal Use and Evaluation License (PUEL).
+All are licensed under the Hadrian Personal Use and Evaluation License (PUEL).
