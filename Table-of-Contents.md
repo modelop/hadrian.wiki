@@ -4,8 +4,7 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
 
 ***
 
-###**[Hadrian](https://github.com/opendatagroup/hadrian/wiki/Hadrian)**: 
-Complete implementation of PFA for the **JVM (Java, Scala, ...)**.
+**[Hadrian](https://github.com/opendatagroup/hadrian/wiki/Hadrian)**: Complete implementation of PFA for the **JVM (Java, Scala, ...)**.
 
   *Description and Scope*: Loads, validates, byte-compiles, and executes PFA scoring engines within a JVM.  Contains tools for analyzing PFA statically and at runtime.
 
