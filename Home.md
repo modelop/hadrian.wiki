@@ -8,8 +8,8 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
 
   *Description and Scope*: Loads, validates, byte-compiles, and executes PFA scoring engines within a JVM.  Contains tools for analyzing PFA statically and at runtime.
 
-  * Installation instructions
-  * Tutorials and use cases 
+  * [Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Installation)
+  * [Tutorials and use cases](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Tutorials)
 
 ***
 
