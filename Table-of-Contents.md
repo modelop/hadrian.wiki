@@ -43,20 +43,21 @@ This page is intended to be a table of contents / overview of the PFA ecosystem.
 
 ***
 
-**envelopes for embedding PFA**.
+**[Envelopes for Embedding PFA](https://github.com/opendatagroup/hadrian/wiki/Embedding-PFA)**
 
-  * **hadrian-standalone**: runs multithreaded PFA on a command line
+  * **[hadrian-standalone](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Standalone)**: runs multithreaded PFA on a command line
     * quick, simple testing in full Hadrian (as opposed to quicker testing in Titus)
     * may be used as a component of a shell-based workflow
-  * **hadrian-mr**: runs PFA in Hadoop
+  * **[hadrian-mr](https://github.com/opendatagroup/hadrian/wiki/Hadrian-MR)**: runs PFA in Hadoop
     * schema-matching and sanity checks before job execution
     * built-in secondary sort semantics
     * batch scoring with or without snapshot-as-output
     * may be used with Antinous to produce models in Hadoop
-  * **hadrian-gae**: runs Hadrian on Google App Engine
+  * **
+[hadrian-gae](https://github.com/opendatagroup/hadrian/wiki/Hadrian-GAE)**: runs Hadrian on Google App Engine
     * PFA-as-a-service
     * backend for tutorial examples on [scoringengine.org](http://scoringengine.org/)
-  * **hadrian-actors**: complex directed acyclic workflows for PFA
+  * **[hadrian-actors](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Actors)**: complex directed acyclic workflows for PFA
     * actor-based framework capable of complex, multi-engine workflow topologies
     * extensible configuration language
 
