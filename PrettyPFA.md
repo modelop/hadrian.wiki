@@ -15,7 +15,7 @@ Launch a Python prompt and import `titus.prettypfa`:
 ## [Simple Example](PrettyPFA-Simple-Example)
 This simple example serves as first introduction to PrettyPFA
 
-## [PrettyPFA Reference](https://github.com/opendatagroup/hadrian/wiki/PrettyPFA_Reference)
+## [PrettyPFA Reference](PrettyPFA-Reference)
 Read this after going through the simple example.  Also, use this page as a reference while writing PrettyPFA.
 
 
