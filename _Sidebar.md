@@ -1,24 +1,24 @@
 **[Home](https://github.com/opendatagroup/hadrian/wiki)**
 
-**[Hadrian](https://github.com/opendatagroup/hadrian/wiki/Hadrian)**
-  * [Installation](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Installation)
-  * [Tutorials](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Tutorials)
+**[Hadrian](Hadrian)**
+  * [Installation](Hadrian-Installation)
+  * [Tutorials](Hadrian-Tutorials)
 
-**[Titus](https://github.com/opendatagroup/hadrian/wiki/Titus)**
-  * [Installation](https://github.com/opendatagroup/hadrian/wiki/Titus-Installation)
-  * [Tutorials](https://github.com/opendatagroup/hadrian/wiki/Titus-Tutorials)
-    * [PrettyPFA](https://github.com/opendatagroup/hadrian/wiki/PrettyPFA)
+**[Titus](Titus)**
+  * [Installation](Titus-Installation)
+  * [Tutorials](Titus-Tutorials)
+    * [PrettyPFA](PrettyPFA)
 
-**[Aurelius](https://github.com/opendatagroup/hadrian/wiki/Aurelius)**
-  * [Installation](https://github.com/opendatagroup/hadrian/wiki/Aurelius-Installation)
-  * [Tutorials](https://github.com/opendatagroup/hadrian/wiki/Aurelius-Tutorials)
+**[Aurelius](Aurelius)**
+  * [Installation](Aurelius-Installation)
+  * [Tutorials](Aurelius-Tutorials)
 
-**[Antinous](https://github.com/opendatagroup/hadrian/wiki/Antinous)**
-  * [Installation](https://github.com/opendatagroup/hadrian/wiki/Antinous-Installation)
-  * [Tutorials](https://github.com/opendatagroup/hadrian/wiki/Antinous-Tutorials)
+**[Antinous](Antinous)**
+  * [Installation](Antinous-Installation)
+  * [Tutorials](Antinous-Tutorials)
 
-**[Embedding PFA](https://github.com/opendatagroup/hadrian/wiki/Embedding-PFA)**
-  * [hadrian-standalone](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Standalone)
-  * [hadrian-mr](https://github.com/opendatagroup/hadrian/wiki/Hadrian-MR)
-  * [hadrian-gae](https://github.com/opendatagroup/hadrian/wiki/Hadrian-GAE)
-  * [hadrian-actors](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Actors)
+**[Embedding PFA](Embedding-PFA)**
+  * [hadrian-standalone](Hadrian-Standalone)
+  * [hadrian-mr](Hadrian-MR)
+  * [hadrian-gae](Hadrian-GAE)
+  * [hadrian-actors](Hadrian-Actors)
