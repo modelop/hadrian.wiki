@@ -10,7 +10,7 @@ Normally, one would write a PrettyPFA file by hand, generate its equivalent PFA,
 ***
 
 ## [CUSUM](CUSUM-Example)
-This document presents two examples of construction cumulative sums models ([see CUSUM](http://en.wikipedia.org/wiki/CUSUM)) in PFA.
+This document presents two examples of constructing cumulative sum models ([see CUSUM](http://en.wikipedia.org/wiki/CUSUM)) in PFA for scoring streaming data.
 
 ## [K-Means](KMeans-Example)
 A few *model producers* are contained in Titus.  This document demonstrates how one can train the Titus [K-Means clustering](https://en.wikipedia.org/wiki/K-means_clustering) model producer on a sample of artificial data.  Then it covers how to generate PFA to associate new data with clusters. 
