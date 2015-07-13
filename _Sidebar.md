@@ -8,6 +8,8 @@
   * [Installation](Titus-Installation)
   * [Tutorials](Titus-Tutorials)
     * [PrettyPFA](PrettyPFA)
+      * [Simple Example](Simple-Example)
+      * [Reference](PrettyPFA-Reference)
 
 **[Aurelius](Aurelius)**
   * [Installation](Aurelius-Installation)
