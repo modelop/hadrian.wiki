@@ -1,1 +1,21 @@
-Tutorials for titus
+# Titus
+Titus is the primary tool for developing and testing PFA.  This page is a good place to start for new developers of PFA. 
+
+## [PrettyPFA](https://github.com/opendatagroup/hadrian/wiki/PrettyPFA)
+PFA is designed to be easy to manipulate algorithmically, since it is essentially an abstract syntax tree     rendered in JSON.  Programs can replace subtrees of a PFA expression by operating on maps and arrays in       memory, rather than the text of a source code file, in which parentheses or indentation would need to be      balanced.
+
+But this same feature makes it difficult to read and construct by hand.  Therefore, Titus provides an         alternate syntax called "PrettyPFA" to make this easier.  PrettyPFA is a C-like syntax that compiles into PFA.
+Normally, one would write a PrettyPFA file by hand, generate its equivalent PFA, and then operate on the PFA  to add or tune parameters derived from a machine learning algorithm.
+
+***
+
+## CUSUM
+
+
+## KMEANS
+
+
+## KMEANS over Hadoop
+
+
+
