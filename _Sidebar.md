@@ -10,6 +10,7 @@
     * [PrettyPFA](PrettyPFA)
       * [Simple Example](PrettyPFA-Simple-Example)
       * [Reference](PrettyPFA-Reference)
+    * [CUSUM](CUSUM-Example) 
 
 **[Aurelius](Aurelius)**
   * [Installation](Aurelius-Installation)
