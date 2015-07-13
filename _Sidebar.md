@@ -7,6 +7,7 @@
 **[Titus](https://github.com/opendatagroup/hadrian/wiki/Titus)**
   * [Installation](https://github.com/opendatagroup/hadrian/wiki/Titus-Installation)
   * [Tutorials](https://github.com/opendatagroup/hadrian/wiki/Titus-Tutorials)
+    * [PrettyPFA](https://github.com/opendatagroup/hadrian/wiki/PrettyPFA)
 
 **[Aurelius](https://github.com/opendatagroup/hadrian/wiki/Aurelius)**
   * [Installation](https://github.com/opendatagroup/hadrian/wiki/Aurelius-Installation)
