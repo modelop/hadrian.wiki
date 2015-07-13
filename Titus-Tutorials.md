@@ -12,7 +12,7 @@ Normally, one would write a PrettyPFA file by hand, generate its equivalent PFA,
 ## [CUSUM](CUSUM-Example)
 This document presents two examples of construction cumulative sums models ([see CUSUM](http://en.wikipedia.org/wiki/CUSUM)) in PFA.
 
-## KMEANS
+## [K-Means](KMeans-Example)
 
 
 ## KMEANS over Hadoop
