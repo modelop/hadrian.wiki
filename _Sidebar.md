@@ -10,7 +10,8 @@
     * [PrettyPFA](PrettyPFA)
       * [Simple Example](PrettyPFA-Simple-Example)
       * [Reference](PrettyPFA-Reference)
-    * [CUSUM](CUSUM-Example) 
+    * [CUSUM](CUSUM-Example)
+    * [K-Means](K-Means-Example)
 
 **[Aurelius](Aurelius)**
   * [Installation](Aurelius-Installation)
