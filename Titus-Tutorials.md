@@ -15,7 +15,4 @@ This document presents two examples of construction cumulative sums models ([see
 ## [K-Means](KMeans-Example)
 
 
-## KMEANS over Hadoop
-
-
 
