@@ -1,6 +1,6 @@
 ## Before you begin...
 
-Download and install [Titus](Titus-Installation).  This article was tested with Titus 0.5.14; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+[Download and install Titus](Titus-Installation).  This article was tested with Titus 0.5.14; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 Launch a Python prompt and import `titus.prettypfa`:
 
