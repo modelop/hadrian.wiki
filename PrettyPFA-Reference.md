@@ -10,7 +10,7 @@ The most significant difference is that PFA contains no statements, only express
 
 Most C-like languages use semicolons to end statements and curly brackets to wrap sequences of statements (such as the body of an `if` statement).  Since the final curly bracket is the end of a statement, it implicitly acts like a semicolon.  For instance, the two `if` statements in
 
-```C
+```javascript
 // this is C
 if (something) {
     do_something();
@@ -133,7 +133,7 @@ types:
 
 which is equivalent to
 
-```javascript
+```yaml
 types:
   record(MyRecord, field1: int, field2: double)
 ```
@@ -142,7 +142,7 @@ types:
 
 These are required, and they are simply a type specification.  They can use types defined in the `types` section, even if that section appears after `input` or `output`.
 
-```javascript
+```yaml
 input: type-specification
 output: type-specification
 ```
