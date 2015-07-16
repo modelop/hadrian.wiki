@@ -10,6 +10,7 @@ Hadrian is a complete implementation of the PFA standard, intended for staticall
 
    * **[Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Installation)**
    * **[Tutorials](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Tutorials)**
+   * **[Complete API reference](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine)**
 
 Hadrian is a library JAR that [can be embedded](Embedding-Hadrian) in any JVM-based workflow, including standalone Java programs, web servlets, actor frameworks, Hadoop map-reduce, Storm, Spark, and many other "big data" frameworks.  In addition to the Hadrian library, we include four sample embeddings:
 
