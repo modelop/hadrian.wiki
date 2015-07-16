@@ -2,7 +2,7 @@
 
 This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Open Data Group](http://opendatagroup.com/)'s growing set of tools for building and running scoring engines with PFA.  See [scoringengine.org](http://scoringengine.org) for vendor-independent documentation on the PFA standard.
 
-### [Hadrian](Hadrian)
+### Hadrian
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/hadrian.jpg" align="right">
 
@@ -20,7 +20,7 @@ Hadrian is a library JAR that [can be embedded](Embedding-Hadrian) in any JVM-ba
 
 <br clear="right">
 
-### [Titus](Titus)
+### Titus
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/titus.jpg" align="right">
 
@@ -38,7 +38,7 @@ While the goal of Hadrian is to provide a flexible platform for rapid execution 
 
 <br clear="right">
 
-### [Aurelius](Aurelius)
+### Aurelius
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/aurelius.jpg" align="right">
 
@@ -49,7 +49,7 @@ While the goal of Hadrian is to provide a flexible platform for rapid execution 
 
 <br clear="right">
 
-### [Antinous](Antinous)
+### Antinous
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/antinous.jpg" align="right">
 
