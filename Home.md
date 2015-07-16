@@ -1,67 +1,45 @@
-## Welcome to the Hadrian Wiki
+## Hadrian Wiki
 
-This page is intended to be a table of contents / overview of the PFA ecosystem.  Refer to [scoringengine.org](http://scoringengine.org/) for motivation, introduction, and documentation of PFA standards.
+This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: Open Data Group's growing set of tools for building and running scoring engines with PFA.  See [scoringengine.org] for vendor-independent documentation on the PFA standard.
 
-***
+### [Hadrian](Hadrian)
 
-**[Hadrian](Hadrian)**: *Complete implementation* of PFA for the **JVM (Java, Scala, ...)**.
+**Hadrian** is a complete implementation of the PFA standard, intended for statically analyzing and running PFA scoring engines on the **Java Virtual Machine** (JVM).  It is written in Scala, though it may be used in any JVM language.
 
-  *Description and Scope*: Loads, validates, byte-compiles, and executes PFA scoring engines within a JVM.  Contains tools for analyzing PFA statically and at runtime.
+   * **[Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Installation)**
+   * **[Tutorials](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Tutorials)**
 
-  * [Installation instructions](Hadrian-Installation)
-  * [Tutorials and use cases](Hadrian-Tutorials)
+Hadrian is a library JAR that can be embedded in any JVM-based workflow, including standalone Java programs, web servlets, actor frameworks, Hadoop map-reduce, Storm, Spark, and many other "big data" frameworks.  In addition to the Hadrian library, we include four sample embeddings:
 
-***
+  * **[hadrian-standalone](Hadrian-Standalone)**: a command-line program that runs a PFA scoring engine (possibly multi-threaded) on data from standard input to standard output.  It may be used in a shell-based workflow or for quick tests.
+  * **[hadrian-mr](Hadrian-MR)**: a Hadoop map-reduce JAR that runs two PFA scoring engines as a mapper and a reducer.  PFA validity is checked before submitting the job, secondary sort semantics are built in, and it may be used with Antinous (see below) to produce models in Hadoop.
+  * **[hadrian-gae](Hadrian-GAE)**: a servlet container that runs PFA as a service in Google App Engine or any servlet container, such as Tomcat, JBoss, or WildFly.  This is used as a backend for the interactive examples on [scoringengine.org](http://scoringengine.org/).
+  * **[hadrian-actors](Hadrian-Actors)**: actor-based framework for running many PFA scoring engines in a complex workflow.  The directed, acyclic pipeline of connections between scoring engines is described by an extensible configuration language (in YAML).
 
-**[Titus](Titus)**: *Complete implementation* of PFA for **Python**.
+### [Titus](Titus)
 
-  *Description and Scope*: Titus is used to load, validate, interpret and execute PFA scoring engines in pure Python.  Titus also encompasses a set of tools for the development and testing of PFA which:
+**Titus** is a complete implementation of PFA in **pure Python**, as well as a multipurpose toolkit for building, analyzing, and manipulating PFA.  All PFA execution, library functions, type-checking, and static analysis tools are independently implemented in Titus to provide a second implementation of the PFA specification.
 
   * [Installation instructions](Titus-Installation)
-  * [Tutorials and use cases](Titus-Tutorials)
-    * Translate PrettyPFA, Python, and some PMML to PFA
-    * Produce some canonical models such as k-means and CART
-    * Interactively analyze PFA documents with the PFA Inspector script
-    * Development tools, such as pfachain and pfaexternalize
+  * [Tutorials](Titus-Tutorials)
 
+While the goal of Hadrian is to provide a flexible platform for rapid execution of PFA scoring engines, the goal of Titus is to provide an interactive toolkit for development.  This includes
 
-***
+  * Translation from [PrettyPFA](PrettyPFA), Python, and some PMML to PFA.
+  * Canonical data mining models such as [k-means](https://github.com/opendatagroup/hadrian/wiki/Producing-k-means-models-in-Titus) and CART.
+  * Command-line PFA-Inspector
+  * Ready-made scripts, such as pfachain and pfaexternalize
 
-**[Aurelius](Aurelius)**: *Tools* for building PFA in an **R** envioronment.
+### [Aurelius](Aurelius)
 
-  *Description and Scope*:  Aurelius is used to facilitate the translation of scoring procedures used by R models into PFA documents.  Out of the box it has the ability to translate the scoring procedure of R models from the packages `glm`, `glmnet`, `randomForest`, and `gbm`.  For other R models, it contains tools to convert a subset of the R language to PFA.  Aurelius integrates with Titus to test, validate and execute PFA.
+**Aurelius** is an library for producing PFA scoring engines from **R**.  It converts common R models to a form that can be included in a PFA document, and it converts R code into PFA code.  Aurelius can also integrate with Titus to check the validity of PFA output and execute PFA on small datasets for testing.
 
   * [Installation instructions](Aurelius-Installation)
-  * [Tutorials and use cases](Aurelius-Tutorials)
+  * [Tutorials](Aurelius-Tutorials)
 
-***
+### [Antinous](Antinous)
 
-**[Antinous](Antinous)**: *model producer* in **Jython**
-
-  *Description and Scope*: encapsulates arbitrary Jython code in a PFA container, produces models using k-means
+**Antinous** is not a PFA implementation, but a library that works in conjunction with Hadrian to produce models using Jython.  Specifically, it allows Python code to be executed anywhere that a PFA engine can run, such as Hadoop, and provides a suite of JVM-based model producers.
 
   * [Installation instructions](Antinous-Installation)
-  * [Tutorials and use cases](Antinous-Tutorials)
-
-***
-
-**[Envelopes for Embedding PFA](Embedding-PFA)**
-
-  * **[hadrian-standalone](Hadrian-Standalone)**: *runs multithreaded PFA* on a command line
-    * quick, simple testing in full Hadrian (as opposed to quicker testing in Titus)
-    * may be used as a component of a shell-based workflow
-
-  * **[hadrian-mr](Hadrian-MR)**: *runs PFA* in Hadoop
-    * schema-matching and sanity checks before job execution
-    * built-in secondary sort semantics
-    * batch scoring with or without snapshot-as-output
-    * may be used with Antinous to produce models in Hadoop
-
-  * **[hadrian-gae](Hadrian-GAE)**: *runs Hadrian* on Google App Engine
-    * PFA-as-a-service
-    * backend for tutorial examples on [scoringengine.org](http://scoringengine.org/)
-
-  * **[hadrian-actors](Hadrian-Actors)**: complex *directed acyclic workflows* for PFA
-    * actor-based framework capable of complex, multi-engine workflow topologies
-    * extensible configuration language
-
+  * [Tutorials](Antinous-Tutorials)
