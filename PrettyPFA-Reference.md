@@ -241,25 +241,30 @@ Avro/PFA type | equivalent PrettyPFA
 
 Array, map, and union constructors are expressed like function calls with parentheses.  Arrays and maps are functions of one argument, while a union has two or more.
 
+Avro/PFA type | equivalent PrettyPFA
+:------------ | :-------------------
 `{"type": "array", "items": X}` | `array(X)`
 `{"type": "map", "values": X}` | `map(X)`
 `[X, Y, ...]` | `union(X, Y, ...)`
 
 Records are expressed as functions of `fieldName: fieldType` pairs.  The record name, which is required in Avro and PFA, is optional in PrettyPFA (a unique value will be generated).  The name may appear anywhere in the list (as long as it doesn't have a key and colon before it), but the beginning or end is a better choice than the middle.
 
+Avro/PFA type | equivalent PrettyPFA
+:------------ | :-------------------
 `{"type": "record", "name": "RECORD_NAME", "fields": [{"name": "NAME", "type": TYPE}, ...]}` | `record(NAME: TYPE, ...)`
- | or `record(RECORD_NAME, NAME: TYPE, ...)` |
-`{"type": "record", "name": "RECORD_NAME", "namespace": "NAMESPACE", "fields": [{"name": "NAME", "type": TYPE}, ...]}` | `record(NAMESPACE.RECORD_NAME, NAME: TYPE, ...)`
+ | or `record(RECORD_NAME, NAME: TYPE, ...)` | `{"type": "record", "name": "RECORD_NAME", "namespace": "NAMESPACE", "fields": [{"name": "NAME", "type": TYPE}, ...]}` | `record(NAMESPACE.RECORD_NAME, NAME: TYPE, ...)`
 
 The first argument of an enumeration type is an array of enumeration values and the optional second argument is the name (with namespace).  Note that the PrettyPFA symbols do no have quotes.
 
-`{"type": "enum", "name": "NAME", "symbols": ["ONE", "TWO", "THREE", ...]}` | `enum([ONE, TWO, THREE, ...])`
- | or `enum([ONE, TWO, THREE, ...], NAME)`
+Avro/PFA type | equivalent PrettyPFA
+:------------ | :-------------------
+`{"type": "enum", "name": "NAME", "symbols": ["ONE", "TWO", "THREE", ...]}` | `enum([ONE, TWO, THREE, ...])` | or `enum([ONE, TWO, THREE, ...], NAME)`
 
 The first argument of a fixed type is the size of the fixed byte array and the optional second argument is the name (with namespace).
 
-`{"type": "fixed", "name": "NAME", "size": SIZE}` | `fixed(SIZE)`
- | or `fixed(SIZE, NAME)`
+Avro/PFA type | equivalent PrettyPFA
+:------------ | :-------------------
+`{"type": "fixed", "name": "NAME", "size": SIZE}` | `fixed(SIZE)` | or `fixed(SIZE, NAME)`
 
 ## JSON in PrettyPFA
 
