@@ -10,27 +10,33 @@ The most significant difference is that PFA contains no statements, only express
 
 Most C-like languages use semicolons to end statements and curly brackets to wrap sequences of statements (such as the body of an `if` statement).  Since the final curly bracket is the end of a statement, it implicitly acts like a semicolon.  For instance, the two `if` statements in
 
-    // this is C
-    if (something) {
-        do_something();
-    }
-    if (something_else) {
-        do_something_else();
-    }
+```C
+// this is C
+if (something) {
+    do_something();
+}
+if (something_else) {
+    do_something_else();
+}
+```
 
 are separate statements: you don't need to put an explicit semicolon at the end of the first one to indicate that it's different from the second one.  However, in PrettyPFA, you do:
 
-    // this is PrettyPFA
-    if (something) {
-        do_something()
-    };
-    if (something_else) {
-        do_something_else()
-    }
+```javascript
+// this is PrettyPFA
+if (something) {
+    do_something()
+};
+if (something_else) {
+    do_something_else()
+}
+```
 
 Why?  Because each `if` expression represents a value like `3` or `(x+4)` or `do_something()`.  If you just want to evaluate them sequentially, as in the example above, you need to separate them with semicolons.  However, you might instead want to use them as expressions:
 
-    (if (x > 0) 1 else -1) * something
+```javascript
+(if (x > 0) 1 else -1) * something
+```
 
 Since the `if` block might be in the middle of an equation, it shouldn't implicitly end the expression.
 
@@ -48,14 +54,16 @@ Comments start with a double slash (`//`) and end with a carriage return, just l
 
 A PrettyPFA document is split into sections, each of which has different rules.  The syntax of these sections resembles PFA in YAML:
 
-    name: SquareRoot
-    input: double
-    output: union(double, null)
-    action:
-      if (input >= 0.0)
-        m.sqrt(input)
-      else
-        null
+```yaml
+name: SquareRoot
+input: double
+output: union(double, null)
+action:
+  if (input >= 0.0)
+    m.sqrt(input)
+  else
+    null
+```
 
 The section name must start a new line (unindented) and end in a colon (no space).  The following are all of the possible sections:
 
@@ -86,44 +94,58 @@ Avro does not allow named types (records, enums, and fixed) to be defined multip
 
 Also, it can be useful to assign labels to other types, so that they can be more easily changed in the future.  For instance, the first version of a scoring engine might have labels defined by arbitrary strings, while a later version uses enumeration constants.  By declaring
 
-    LabelType = string
+```javascript
+LabelType = string
+```
 
 in the `types` section, it can be changed to
 
-    LabelType = enum([firstCase, secondCase, thirdCase])
+```javascript
+LabelType = enum([firstCase, secondCase, thirdCase])
+```
 
 without having to change all of the function signatures that use it.
 
 The syntax of the types section is a sequence of assignments, with a new type name on the left and its definition on the right, separated by semicolons.  For instance:
 
-    types:
-      ArrayOfStrings = array(string);
-      MyRecord = record(field1: int, field2: double);
-      EitherOne = union(ArrayOfStrings, MyRecord)
+```javascript
+types:
+  ArrayOfStrings = array(string);
+  MyRecord = record(field1: int, field2: double);
+  EitherOne = union(ArrayOfStrings, MyRecord)
+```
 
 As usual, the last one doesn't need to have a semicolon, though it can.
 
 Since named types can include their name in their declaration, the assignment is optional.
 
-    types:
-      MyRecord = record(field1: int, field2: double)
+```javascript
+types:
+  MyRecord = record(field1: int, field2: double)
+```
 
 is equivalent to
 
-    types:
-      MyRecord = record(MyRecord, field1: int, field2: double)
+```javascript
+types:
+  MyRecord = record(MyRecord, field1: int, field2: double)
+```
 
 which is equivalent to
 
-    types:
-      record(MyRecord, field1: int, field2: double)
+```javascript
+types:
+  record(MyRecord, field1: int, field2: double)
+```
 
 ### Input and output sections
 
 These are required, and they are simply a type specification.  They can use types defined in the `types` section, even if that section appears after `input` or `output`.
 
-    input: type-specification
-    output: type-specification
+```javascript
+input: type-specification
+output: type-specification
+```
 
 ### Method section
 
@@ -139,12 +161,14 @@ The `fcns` section is a sequence of function declarations, separated by semicolo
 
 Here is an example:
 
-    fcns:
-      myfunc = fcn(arg1: int, arg2: int -> string)
-        if (arg1 > 0)
-          s.number(arg2)
-        else
-          "negative"
+```javascript
+fcns:
+  myfunc = fcn(arg1: int, arg2: int -> string)
+    if (arg1 > 0)
+      s.number(arg2)
+    else
+      "negative"
+```
 
 This defines `myfunc`, which can be used elsewhere as `u.myfunc`.  It has two arguments, `arg1` and `arg2`, both of which are integers.  The return value (specified by `->` inside the parameter list) is a string.
 
@@ -152,26 +176,30 @@ The function body must be enclosed by curly brackets if it contains multiple exp
 
 Be sure to separate multiple functions with semicolons, even if they do use curly brackets:
 
-    fcns:
-      squared = fcn(x: double -> double) { x**2 };
-      cubed   = fcn(x: double -> double) { x**3 };
-      sqrroot = fcn(x: double -> double) { m.sqrt(x) }
+```javascript
+fcns:
+  squared = fcn(x: double -> double) { x**2 };
+  cubed   = fcn(x: double -> double) { x**3 };
+  sqrroot = fcn(x: double -> double) { m.sqrt(x) }
+```
 
 ### Zero and merge
 
 The `zero` and `merge` sections are required for fold engines, and must not be present in map or emit engines.  Here is an example of a fold engine that computes a mean over distributed data:
 
-    name: DistributedMean
-    input: double
-    output: record(Pair, numer: double, denom: double)
-    method: fold
-    zero: {numer: 0.0, denom: 0.0}
-    action:
-      new(Pair, numer: tally.numer + input,
-                denom: tally.denom + 1.0)
-    merge:
-      new(Pair, numer: tallyOne.numer + tallyTwo.numer,
-                denom: tallyOne.denom + tallyTwo.denom)
+```javascript
+name: DistributedMean
+input: double
+output: record(Pair, numer: double, denom: double)
+method: fold
+zero: {numer: 0.0, denom: 0.0}
+action:
+  new(Pair, numer: tally.numer + input,
+            denom: tally.denom + 1.0)
+merge:
+  new(Pair, numer: tallyOne.numer + tallyTwo.numer,
+            denom: tallyOne.denom + tallyTwo.denom)
+```
 
 A distributed processor would send this scoring engine to a cluster of computers that each hold a part of the dataset, evaluate the `action` over that part of the data, collect the partial results, and evaluate `merge` to combine the partial data.
 
@@ -181,32 +209,36 @@ Although the `zero` section is a JSON object, it can be expressed with relaxed r
 
 The `cells` and `pools` sections have a similar syntax.  They declare global variables (`cells`) or namespaces (`pools`) that can be used in any expression.  These sections are each a sequence of semicolon-separated assignments.  The right-hand side of the assignment is the cell or pool's initial value and the left-hand side is a declaration that includes the name, type, and any flags.
 
-    cells:
-      someNumber(double) = 3.14;
+```javascript
+cells:
+  someNumber(double) = 3.14;
 
-      someRecord(record(field1: int,
-                        field2: double,
-                        field3: string)) = {
-        field1: 1,
-        field2: 2.2,
-        field3: "three"
-      };
+  someRecord(record(field1: int,
+                    field2: double,
+                    field3: string)) = {
+    field1: 1,
+    field2: 2.2,
+    field3: "three"
+  };
 
-      somethingElse(type: PreviouslyDeclaredType,
-                    shared: true) = []
+  somethingElse(type: PreviouslyDeclaredType,
+                shared: true) = []
 
-    types:
-      PreviouslyDeclaredType = array(int)
+types:
+  PreviouslyDeclaredType = array(int)
+```
 
 The parenthesized arguments must contain a type declaration, which may or may not be prefixed by `type:`.  They may contain `shared: true` or `rollback: true` (which are mutually exclusive).  The default values for `shared` and `rollback` are both `false`.
 
 The initializer of a pool is a map of names to values of the specified type, and this map may be empty.
 
-    cells:
-      someCell(int) = 12
+```javascript
+cells:
+  someCell(int) = 12
 
-    pools:
-      somePool(int) = {one: 12, two: 12, three: 12}
+pools:
+  somePool(int) = {one: 12, two: 12, three: 12}
+```
 
 ### Randseed section
 
@@ -420,67 +452,80 @@ All structures in PFA are immutable, so it is not possible to modify one item in
 
 In most languages, an expression like the following would mean to modify an element in-place.
 
-    myRecord["myField"] = newValue
+```javascript
+myRecord["myField"] = newValue
+```
 
 Since parts of a structure cannot be modified in-place in PFA, this is instead an expression whose return value is the new structure that differs by one element.  For instance, the following prints both the original and the modified structure:
 
-    var modified = (input["myField"] = 123);
-    log(input, modified)
+```javascript
+var modified = (input["myField"] = 123);
+log(input, modified)
+```
 
 Since the values of symbols can be replaced, here is a fragment that replaces fields of a record, discarding the original:
 
-    var rec = json(record(one: int, two: double, three: string),
-                     {one: 0, two: 0.0, three: ""});
-    rec = (rec["one"] = 1);
-    rec = (rec["two"] = 2.2);
-    rec = (rec["three"] = "THREE");
-    rec
+```javascript
+var rec = json(record(one: int, two: double, three: string),
+                 {one: 0, two: 0.0, three: ""});
+rec = (rec["one"] = 1);
+rec = (rec["two"] = 2.2);
+rec = (rec["three"] = "THREE");
+rec
+```
 
 For shallow (one level deep) replacements like the above, there is a special `update` function, which is more concise and looks less odd:
 
-    var rec = json(record(Output, one: int, two: double, three: string),
-                     {one: 0, two: 0.0, three: ""});
-    rec = update(rec, one: 1);
-    rec = update(rec, two: 2.2);
-    rec = update(rec, three: "THREE");
-    rec
+```javascript
+var rec = json(record(Output, one: int, two: double, three: string),
+                 {one: 0, two: 0.0, three: ""});
+rec = update(rec, one: 1);
+rec = update(rec, two: 2.2);
+rec = update(rec, three: "THREE");
+rec
+```
 
 The pseudo-assignment syntax can also appear as a return value at the end of a function or at the end of an `action`.  Here's an example of this sort of usage:
-
-    >>> import titus.prettypfa as prettypfa
-    >>> engine, = prettypfa.engine(r'''
-    ... input: record(Something, firstLevel: map(array(int)))
-    ... output: Something
-    ... action:
-    ...   input["firstLevel", "secondLevel", 1] = 999
-    ... ''')
-    ... 
-    >>> print engine.action({"firstLevel": {"secondLevel": [1, 2, 3]}})
-    {'firstLevel': {'secondLevel': [1, 999, 3]}}
+```python
+>>> import titus.prettypfa as prettypfa
+>>> engine, = prettypfa.engine(r'''
+... input: record(Something, firstLevel: map(array(int)))
+... output: Something
+... action:
+...   input["firstLevel", "secondLevel", 1] = 999
+... ''')
+... 
+>>> print engine.action({"firstLevel": {"secondLevel": [1, 2, 3]}})
+{'firstLevel': {'secondLevel': [1, 999, 3]}}
+```
 
 Note that the level of object that gets returned depends on whether the substructure was reached in one set of brackets or two.  The `action` below differs only in brackets, but the result is that a modified `"secondLevel"` object is returned, rather than a `"firstLevel"`.
 
-    >>> engine, = prettypfa.engine(r'''
-    ... input: record(Something, firstLevel: map(array(int)))
-    ... output: map(array(int))
-    ... action:
-    ...   input["firstLevel"]["secondLevel", 1] = 999
-    ... ''')
-    ... 
-    >>> print engine.action({"firstLevel": {"secondLevel": [1, 2, 3]}})
-    {'secondLevel': [1, 999, 3]}
+```python
+>>> engine, = prettypfa.engine(r'''
+... input: record(Something, firstLevel: map(array(int)))
+... output: map(array(int))
+... action:
+...   input["firstLevel"]["secondLevel", 1] = 999
+... ''')
+... 
+>>> print engine.action({"firstLevel": {"secondLevel": [1, 2, 3]}})
+{'secondLevel': [1, 999, 3]}
+```
 
 For the purpose of deep modifications, a sequence of dot-extractions counts as one bracket:
 
-    >>> engine, = prettypfa.engine(r'''
-    ... input: record(Something, firstLevel: map(map(int)))
-    ... output: Something
-    ... action:
-    ...   input.firstLevel.secondLevel.thirdLevel = 999
-    ... ''')
-    ... 
-    >>> print engine.action({"firstLevel": {"secondLevel": {"thirdLevel": 1}}})
-    {'firstLevel': {'secondLevel': {'thirdLevel': 999}}}
+```python
+>>> engine, = prettypfa.engine(r'''
+... input: record(Something, firstLevel: map(map(int)))
+... output: Something
+... action:
+...   input.firstLevel.secondLevel.thirdLevel = 999
+... ''')
+... 
+>>> print engine.action({"firstLevel": {"secondLevel": {"thirdLevel": 1}}})
+{'firstLevel': {'secondLevel': {'thirdLevel': 999}}}
+```
 
 ### Updating cells and pools
 
@@ -503,35 +548,43 @@ Sometimes, that could lead to inconsistent results.  If, for instance, the goal 
 
 The way to do this is to use a define an extended transaction in a function and pass that function to the cell or pool with a `to` keyword.  For instance:
 
-    cells:
-      counter(int) = 0
-    action:
-      counter to fcn(old: int -> int) old + 1
+```javascript
+cells:
+  counter(int) = 0
+action:
+  counter to fcn(old: int -> int) old + 1
+```
 
 The function may be declared inline, as in the above example, or it may be a named user-defined function:
 
-    cells:
-      counter(int) = 0
-    action:
-      counter to u.increment
-    fcns:
-      increment = fcn(old: int -> int) old + 1
+```javascript
+cells:
+  counter(int) = 0
+action:
+  counter to u.increment
+fcns:
+  increment = fcn(old: int -> int) old + 1
+```
 
 The requirement is that the function accepts one argument, the old value of the cell, and returns the new value of the cell.  It can take as many steps as it needs to do so, and no other scoring engines will be able to modify the cell while it's working.
 
 Substructure can be changed the same way.  The following increments the third integer of an array:
 
-    cells:
-      counter(array(int)) = [0, 0, 0, 0, 0]
-    action:
-      counter[2] to fcn(old: int -> int) old + 1
+```javascript
+cells:
+  counter(array(int)) = [0, 0, 0, 0, 0]
+action:
+  counter[2] to fcn(old: int -> int) old + 1
+```
 
 Since pools are namespaces containing values, they are always modified as substructure.  However, the pool item you wish to replace might not exist yet, so pool modifiers must also have an `init` keyword:
 
-    pools:
-      counter(int) = {}
-    action:
-      counter["key"] to fcn(old: int -> int) old + 1 init 0
+```javascript
+pools:
+  counter(int) = {}
+action:
+  counter["key"] to fcn(old: int -> int) old + 1 init 0
+```
 
 The `init` quantity is a simple expression, not a function.
 
@@ -541,15 +594,19 @@ Although it's usually not necessary, it's possible to nest a sequence of express
 
 There are two (rare) reasons for doing this: (1) to define local variables with a limited scope, and (2) to expand a slot that expects one simple expression into a block with temporary variables.  Here is an example of the second case: the right-hand side of an assignment is usually an equation, but if some temporary work needs to be done, it can be wrapped in curly brackets:
 
-    var result = {
-      var tmp = 0;
-      tmp = tmp + 1;
-      tmp
-    }
+```python
+var result = {
+  var tmp = 0;
+  tmp = tmp + 1;
+  tmp
+}
+```
 
 The PFA that is generated by this uses the `do` form:
 
-    {"do": [{"let": {"tmp": 0}}, {"set": {"tmp": {"+": ["tmp", 1]}}}, "tmp"]}
+```javascript
+{"do": [{"let": {"tmp": 0}}, {"set": {"tmp": {"+": ["tmp", 1]}}}, "tmp"]}
+```
 
 ### Conditionals
 
@@ -574,18 +631,22 @@ PFA example | PrettyPFA equivalent | return type
 
 A chain of cascading conditions is represented by `else if`.  (A final `else` clause is optional, but without it, the return type is `null`.)
 
-    if (x < 0)
-      -1
-    else if (x == 0)
-      0
-    else
-      1
+```javascript
+if (x < 0)
+  -1
+else if (x == 0)
+  0
+else
+  1
+```
 
 These do not resolve to nested `if` expressions in PFA, but to a flat `cond` block:
 
-    {"cond": [{"if": {"<": ["x", 0]}, "then": -1},
-              {"if": {"==": ["x", 0]}, "then": 0}],
-     "else": 1}
+```javascript
+{"cond": [{"if": {"<": ["x", 0]}, "then": -1},
+          {"if": {"==": ["x", 0]}, "then": 0}],
+ "else": 1}
+```
 
 ### Loops
 
@@ -593,65 +654,81 @@ These do not resolve to nested `if` expressions in PFA, but to a flat `cond` blo
 
 While loops should be familiar: they have a test condition and a body.  Setting a `timeout` in the `options` section can prevent runaway loops.
 
-    while (x > m.pi())
-      x = x - 2*m.pi()
+```javascript
+while (x > m.pi())
+  x = x - 2*m.pi()
+```
 
 The PFA generated by this example is:
 
-    {"while": {">": ["x", {"m.pi": []}]},
-     "do": [
-       {"set": {"x": {"-": ["x", {"*": [2, {"m.pi": []}]}]}}}
-     ]}
+```javascript
+{"while": {">": ["x", {"m.pi": []}]},
+ "do": [
+    {"set": {"x": {"-": ["x", {"*": [2, {"m.pi": []}]}]}}}
+ ]}
+```
 
 #### Do-until (posttest)
 
 Do-until loops are the post-test version of a `while` loop (and they continue until the test-condition becomes `true`, not while it is `true`).
 
-    do
-      x = x - 2*m.pi()
-    until (x < m.pi())
+```javascript
+do
+  x = x - 2*m.pi()
+until (x < m.pi())
+```
 
 The PFA generated by this example is:
 
-    {"do": [
-      {"set": {"x": {"-": ["x", {"*": [2, {"m.pi": []}]}]}}}
-     ],
-     "until": {"<": ["x", {"m.pi": []}]}}
+```javascript
+{"do": [
+  {"set": {"x": {"-": ["x", {"*": [2, {"m.pi": []}]}]}}}
+ ],
+  "until": {"<": ["x", {"m.pi": []}]}}
+```
 
 #### For loops with dummy variables
 
 For loops should also be familiar.  This example emits Fibonacci numbers up to a given number of iterations.
 
-    var a = 1, b = 1;
-    for (i = 0;  i < numIterations;  i = i + 1) {
-      emit(a);
-      a = b, b = a + b;
-    }
+```javascript
+var a = 1, b = 1;
+for (i = 0;  i < numIterations;  i = i + 1) {
+  emit(a);
+  a = b, b = a + b;
+}
+```
 
 The PFA generated by this example is:
 
-    {"for":   {"i": 0},
-     "while": {"<": ["i", "numIterations"]},
-     "step":  {"i": {"+": ["i", 1]}},
-     "do": [
-       {"emit": "a"},
-       {"set": {"a": "b",
-                "b": {"+": ["a", "b"]}}}
-     ]}
+```javascript
+{"for":   {"i": 0},
+ "while": {"<": ["i", "numIterations"]},
+ "step":  {"i": {"+": ["i", 1]}},
+ "do": [
+   {"emit": "a"},
+   {"set": {"a": "b",
+            "b": {"+": ["a", "b"]}}}
+ ]}
+```
 
 The initializer and updator can act on multiple variables, as they do in C.  This example emits Fibonacci numbers up to a maximum value.
 
-    for (a = 1, b = 1;  a < maxValue;  a = b, b = a + b)
-      emit(a)
+```javascript
+for (a = 1, b = 1;  a < maxValue;  a = b, b = a + b)
+  emit(a)
+```
 
 The PFA generated by this example is:
 
-    {"for":   {"a": 1, "b": 1},
-     "while": {"<": ["a", "maxValue"]},
-     "step":  {"a": "b", "b": {"+": ["a", "b"]}},
-     "do": [
-       {"emit": ["a"]}
-     ]}
+```javascript
+{"for":   {"a": 1, "b": 1},
+ "while": {"<": ["a", "maxValue"]},
+ "step":  {"a": "b", "b": {"+": ["a", "b"]}},
+ "do": [
+   {"emit": ["a"]}
+ ]}
+```
 
 #### Foreach loops over arrays and maps
 
@@ -701,14 +778,16 @@ Although the PFA language makes widespread use of callbacks and operations on fu
 
 For the purposes of small scoring engines, this ability can be provided through enumerations with names that match user-defined functions.  For instance, the following calls one of three functions on the number two:
 
-    input: enum([linear, square, cube])
-    output: int
-    action:
-      apply(input, 2)
-    fcns:
-      linear = fcn(x: int -> int) x;
-      square = fcn(x: int -> int) x**2;
-      cube = fcn(x: int -> int) x**3
+```javascript
+input: enum([linear, square, cube])
+output: int
+action:
+  apply(input, 2)
+fcns:
+  linear = fcn(x: int -> int) x;
+  square = fcn(x: int -> int) x**2;
+  cube = fcn(x: int -> int) x**3
+```
 
 Since the input to the `apply` has an enumeration type, it can check all possible values for type consistency before runtime.  The generated PFA is given below.
 
@@ -730,28 +809,34 @@ While upcasting is always safe, general downcasting is a back door to escape typ
 
 Instead of casting in a way that simply asserts a type, PFA splits the program flow into branches, one for each possible type.  This will never cause a runtime error because a branch that assumes a given type will only be executed if the value has that type.
 
-    cast(input) {
-      as(x: int)
-        s.concat(s.number(x), " is an integer")
-      as(x: string)
-        s.concat(x, " is a string")
-    }
+```javascript
+cast(input) {
+  as(x: int)
+    s.concat(s.number(x), " is an integer")
+  as(x: string)
+    s.concat(x, " is a string")
+}
+```
 
 In order for the `cast` expression to have a return value, every possible case must be covered, so that some branch is evaluated.  If that behavior is unnecessary, a `cast` can be declared as `partial` and the return type is `null`.
 
-    cast(input, partial: true) {
-      as(x: int)
-        do_something(x)
-    }
+```javascript
+cast(input, partial: true) {
+  as(x: int)
+    do_something(x)
+}
+```
 
 The PFA generated by this example is:
 
-    {"cast": "input",
-     "cases": [
-       {"as": "int", "named": "x", "do": [
-         {"do_something": "x"}
-       ]}],
-     "partial": false}
+```javascript
+{"cast": "input",
+ "cases": [
+   {"as": "int", "named": "x", "do": [
+     {"do_something": "x"}
+   ]}],
+ "partial": false}
+```
 
 ### Missing value downcasting: ifnotnull
 
@@ -759,31 +844,37 @@ Since `null` is used as a missing value, one frequently needs to unpack a union 
 
 The `ifnotnull` syntax is provided as a shortcut.  Given three variables, `xornull`, `yornull`, `zornull`, which are all nullable, the following expression evaluates the consequent if they are all non-null and the `else` clause if any are `null`.
 
-    ifnotnull(x: xornull, y: yornull, z: zornull)
-      do_something(x, y, z)
-    else
-      default_value()
+```javascript
+ifnotnull(x: xornull, y: yornull, z: zornull)
+  do_something(x, y, z)
+else
+  default_value()
+```
 
 Without an `else` clause, this form returns `null`.  It is just like an `if` statement except that the body of the consequent receives `x`, `y`, `z` that are not nullable.  If, for instance, `xornull` is `union(double, null)`, then `x` is `double`.
 
 The PFA generated by this example is:
 
-    {"ifnotnull": {"x": "xornull", "y": "yornull", "z": "zornull"},
-     "then": [
-       {"do_something": ["x", "y", "z"]}
-     ],
-     "else": [
-       {"default_value": []}
-     ]}
+```javascript
+{"ifnotnull": {"x": "xornull", "y": "yornull", "z": "zornull"},
+ "then": [
+   {"do_something": ["x", "y", "z"]}
+ ],
+ "else": [
+   {"default_value": []}
+ ]}
+```
 
 ### Missing value upcasting: if-else or try
 
 The opposite of `ifnotnull` would turn a non-nullable type like `double` to a nullable one like `union(double, null)`.  A simple `if`-`else` statement would do that:
 
-    if (condition(x))
-      x
-    else
-      null
+```javascript
+if (condition(x))
+  x
+else
+  null
+```
 
 The return type of the above is `union(double, null)` to allow for the possibility of encountering either branch.
 
@@ -795,17 +886,21 @@ PFA example | PrettyPFA equivalent
 
 A traditional try-catch block can be constructed by combining PrettyPFA's `try` with a `cast` or `ifnotnull` block.  The following catches all errors:
 
-    ifnotnull(success: try something(x))
-      do_success(success)
-    else
-      do_failure()
+```javascript
+ifnotnull(success: try something(x))
+  do_success(success)
+else
+  do_failure()
+```
 
 And the following catches errors with error messages `"empty array"` and `"n < 0"`:
 
-    ifnotnull(success: try("empty array", "n < 0") something(x))
-      do_success(success)
-    else
-      do_failure()
+```javascript
+ifnotnull(success: try("empty array", "n < 0") something(x))
+  do_success(success)
+else
+  do_failure()
+```
 
 ### Doc, error, and log
 
@@ -821,3 +916,10 @@ PFA example | PrettyPFA equivalent
 `{"error": "This is broken!"}` | `error("This is broken!")`
 `{"log": [["This is worth noting:"], "x", "y", "z"]}` | `log("This is worth noting:", x, y, z)`
 `{"log": ["x", "y", "z"], "namespace": "DEBUG"}` | `log(x, y, z, namespace: "DEBUG")`
+
+
+
+
+
+
+
