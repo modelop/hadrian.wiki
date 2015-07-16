@@ -1,8 +1,14 @@
 **[Home](https://github.com/opendatagroup/hadrian/wiki)**
 
-**[Hadrian](Hadrian)**
+**[Hadrian](Hadrian) library**
   * [Installation](Hadrian-Installation)
   * [Tutorials](Hadrian-Tutorials)
+
+**Hadrian applications**
+  * [hadrian-standalone](Hadrian-Standalone)
+  * [hadrian-mr](Hadrian-MR)
+  * [hadrian-gae](Hadrian-GAE)
+  * [hadrian-actors](Hadrian-Actors)
 
 **[Titus](Titus)**
   * [Installation](Titus-Installation)
@@ -20,9 +26,3 @@
 **[Antinous](Antinous)**
   * [Installation](Antinous-Installation)
   * [Tutorials](Antinous-Tutorials)
-
-**[Embedding PFA](Embedding-PFA)**
-  * [hadrian-standalone](Hadrian-Standalone)
-  * [hadrian-mr](Hadrian-MR)
-  * [hadrian-gae](Hadrian-GAE)
-  * [hadrian-actors](Hadrian-Actors)
