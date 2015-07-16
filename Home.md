@@ -8,16 +8,16 @@ This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Op
 
 Hadrian is a complete implementation of the PFA standard, intended for statically analyzing and running PFA scoring engines on the **Java Virtual Machine** (JVM).  It is written in Scala, though it may be used in any JVM language.
 
-   * **[Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Installation)**
-   * **[Tutorials](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Tutorials)**
-   * **[Complete API reference](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine)**
+   * [Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Installation)
+   * [Tutorials](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Tutorials)
+   * [Complete API reference](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine)
 
 Hadrian is a library JAR that [can be embedded](Embedding-Hadrian) in any JVM-based workflow, including standalone Java programs, web servlets, actor frameworks, Hadoop map-reduce, Storm, Spark, and many other "big data" frameworks.  In addition to the Hadrian library, we include four sample embeddings:
 
-  * **[hadrian-standalone](Hadrian-Standalone)**: a command-line program that runs a PFA scoring engine (possibly multi-threaded) on data from standard input to standard output.  It may be used in a shell-based workflow or for quick tests.
-  * **[hadrian-mr](Hadrian-MR)**: a Hadoop map-reduce JAR that runs two PFA scoring engines as a mapper and a reducer.  PFA validity is checked before submitting the job, secondary sort semantics are built in, and it may be used with Antinous (see below) to produce models in Hadoop.
-  * **[hadrian-gae](Hadrian-GAE)**: a servlet container that runs PFA as a service in Google App Engine or any servlet container, such as Tomcat, JBoss, or WildFly.  This is used as a backend for the interactive examples on [scoringengine.org](http://scoringengine.org/).
-  * **[hadrian-actors](Hadrian-Actors)**: actor-based framework for running many PFA scoring engines in a complex workflow.  The directed, acyclic pipeline of connections between scoring engines is described by an extensible configuration language (in YAML).
+  * [hadrian-standalone](Hadrian-Standalone): a command-line program that runs a PFA scoring engine (possibly multi-threaded) on data from standard input to standard output.  It may be used in a shell-based workflow or for quick tests.
+  * [hadrian-mr](Hadrian-MR): a Hadoop map-reduce JAR that runs two PFA scoring engines as a mapper and a reducer.  PFA validity is checked before submitting the job, secondary sort semantics are built in, and it may be used with Antinous (see below) to produce models in Hadoop.
+  * [hadrian-gae](Hadrian-GAE): a servlet container that runs PFA as a service in Google App Engine or any servlet container, such as Tomcat, JBoss, or WildFly.  This is used as a backend for the interactive examples on [scoringengine.org](http://scoringengine.org/).
+  * [hadrian-actors](Hadrian-Actors): actor-based framework for running many PFA scoring engines in a complex workflow.  The directed, acyclic pipeline of connections between scoring engines is described by an extensible configuration language (in YAML).
 
 <br clear="right">
 
