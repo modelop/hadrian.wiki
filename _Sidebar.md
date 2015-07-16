@@ -12,6 +12,9 @@
     * [Installation](Titus-Installation)
     * [Tutorials](Titus-Tutorials)
       * [PrettyPFA](PrettyPFA)
+        * Examples
+          * [Simple Example](PrettyPFA-Simple-Example)
+          * [Realistic Example](PrettyPFA-Realistic-Example)
       * [CUSUM](Producing-CUSUM-models-in-Titus)
       * [K-Means](Producing-k-means-models-in-Titus)
   * **[Aurelius](Aurelius)**
