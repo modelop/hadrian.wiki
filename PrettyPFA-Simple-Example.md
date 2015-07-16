@@ -49,3 +49,5 @@ This PFA document is ready to be used as a scoring engine.  You can test it in t
     {'solution1': -4.535898384862246, 'solution2': -11.464101615137753}
     >>> print engine.action({"a": 1, "b": 2, "c": 3})
     None
+
+See the [realistic example](PrettyPFA-Realistic-Example) for an example of data processing.
