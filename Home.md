@@ -49,7 +49,7 @@ Aurelius is an library for producing PFA scoring engines from **R**.  It convert
 
 <br clear="right">
 
-### Antinous (Jython)
+### Antinous
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/antinous.jpg" align="right">
 
