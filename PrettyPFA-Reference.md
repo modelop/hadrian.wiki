@@ -1,5 +1,3 @@
-# PrettyPFA Reference
-
 ## General comments
 
 Although PrettyPFA provides a C-like syntax for PFA, the PFA language is different enough from mainstream procedural languages that the syntax must have some differences.
