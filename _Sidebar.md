@@ -1,7 +1,7 @@
-  * **[Hadrian](Hadrian) library**
+  * **[Hadrian library](Hadrian)**
     * [Installation](Hadrian-Installation)
     * [Tutorials](Hadrian-Tutorials)
-  * **Hadrian applications**
+  * **[Hadrian applications](Embedding-Hadrian)**
     * [hadrian-standalone](Hadrian-Standalone)
     * [hadrian-mr](Hadrian-MR)
     * [hadrian-gae](Hadrian-GAE)
