@@ -1,3 +1,15 @@
+## Before you begin...
+
+Download and install [Titus](Titus-Installation).  This article was tested with Titus 0.5.14; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+
+Launch a Python prompt and import `titus.prettypfa`:
+
+    Python 2.7.6
+    Type "help", "copyright", "credits" or "license" for more information.
+    >>> import titus.prettypfa as prettypfa
+
+## Realistic example
+
 The [simple example](PrettyPFA-Simple-Example) applies a mathematical formula to user-supplied parameters, but PFA was designed for data processing.  The example in this section is more realistic.
 
 To begin, download the [Exoplanets dataset](/public/data/exoplanets.avro), which we use for examples.  It can be read with [Avro](https://pypi.python.org/pypi/avro) or [fastavro](https://pypi.python.org/pypi/avro).
