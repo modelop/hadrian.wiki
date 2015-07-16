@@ -15,6 +15,6 @@ This document presents two examples of constructing cumulative sum models ([see 
 ## [K-Means](Producing-k-means-models-in-Titus)
 A few *model producers* are contained in Titus.  This document demonstrates how one can train the Titus [K-Means clustering](https://en.wikipedia.org/wiki/K-means_clustering) model producer on a sample of artificial data.  Then it covers how to generate PFA to associate new data with clusters. 
 
-## [Naive Bayes](NaiveBayes-Example)
+## [Naive Bayes](Producing-Naive-Bayes-models-in-Titus)
 
 
