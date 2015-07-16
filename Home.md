@@ -4,6 +4,8 @@ This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Op
 
 ### [Hadrian](Hadrian)
 
+<img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/hadrian.jpg" align="right">
+
 **Hadrian** is a complete implementation of the PFA standard, intended for statically analyzing and running PFA scoring engines on the **Java Virtual Machine** (JVM).  It is written in Scala, though it may be used in any JVM language.
 
    * **[Installation instructions](https://github.com/opendatagroup/hadrian/wiki/Hadrian-Installation)**
@@ -16,7 +18,11 @@ Hadrian is a library JAR that [can be embedded](Embedding-Hadrian) in any JVM-ba
   * **[hadrian-gae](Hadrian-GAE)**: a servlet container that runs PFA as a service in Google App Engine or any servlet container, such as Tomcat, JBoss, or WildFly.  This is used as a backend for the interactive examples on [scoringengine.org](http://scoringengine.org/).
   * **[hadrian-actors](Hadrian-Actors)**: actor-based framework for running many PFA scoring engines in a complex workflow.  The directed, acyclic pipeline of connections between scoring engines is described by an extensible configuration language (in YAML).
 
+<br clear="right">
+
 ### [Titus](Titus)
+
+<img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/titus.jpg" align="right">
 
 **Titus** is a complete implementation of PFA in **pure Python**, as well as a multipurpose toolkit for building, analyzing, and manipulating PFA.  All PFA execution, library functions, type-checking, and static analysis tools are independently implemented in Titus to provide a second implementation of the PFA specification.
 
@@ -30,14 +36,22 @@ While the goal of Hadrian is to provide a flexible platform for rapid execution 
   * Command-line PFA-Inspector
   * Ready-made scripts, such as pfachain and pfaexternalize
 
+<br clear="right">
+
 ### [Aurelius](Aurelius)
+
+<img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/aurelius.jpg" align="right">
 
 **Aurelius** is an library for producing PFA scoring engines from **R**.  It converts common R models to a form that can be included in a PFA document, and it converts R code into PFA code.  Aurelius can also integrate with Titus to check the validity of PFA output and execute PFA on small datasets for testing.
 
   * [Installation instructions](Aurelius-Installation)
   * [Tutorials](Aurelius-Tutorials)
 
+<br clear="right">
+
 ### [Antinous](Antinous)
+
+<img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/antinous.jpg" align="right">
 
 **Antinous** is not a PFA implementation, but a library that works in conjunction with Hadrian to produce models using Jython.  Specifically, it allows Python code to be executed anywhere that a PFA engine can run, such as Hadoop, and provides a suite of JVM-based model producers.
 
