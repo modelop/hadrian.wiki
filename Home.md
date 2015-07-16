@@ -2,7 +2,7 @@
 
 This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Open Data Group](http://opendatagroup.com/)'s growing set of tools for building and running scoring engines with PFA.  See [scoringengine.org](http://scoringengine.org) for vendor-independent documentation on the PFA standard.
 
-### Hadrian (JVM)
+### Hadrian
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/hadrian.jpg" align="right">
 
@@ -20,7 +20,7 @@ Hadrian is a library JAR that [can be embedded](Embedding-Hadrian) in any JVM-ba
 
 <br clear="right">
 
-### Titus (Python)
+### Titus
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/titus.jpg" align="right">
 
@@ -38,11 +38,11 @@ While the goal of Hadrian is to provide a flexible platform for rapid execution 
 
 <br clear="right">
 
-### Aurelius (R)
+### Aurelius
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/aurelius.jpg" align="right">
 
-Aurelius is an library for producing PFA scoring engines from **R**.  It converts common R models to a form that can be included in a PFA document, and it converts R code into PFA code.  Aurelius can also integrate with Titus to check the validity of PFA output and execute PFA on small datasets for testing.
+Aurelius is an library for producing PFA scoring engines from the **R programming language**.  It converts common R models to a form that can be included in a PFA document, and it converts R code into PFA code.  Aurelius can also integrate with Titus to check the validity of PFA output and execute PFA on small datasets for testing.
 
   * [Installation instructions](Aurelius-Installation)
   * [Tutorials](Aurelius-Tutorials)
