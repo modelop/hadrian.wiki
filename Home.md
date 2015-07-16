@@ -29,6 +29,7 @@ Titus is a complete implementation of PFA in **pure Python**, as well as a multi
 
   * [Installation instructions](Titus-Installation)
   * [Tutorials](Titus-Tutorials)
+  * [Complete API reference](http://opendatagroup.github.io/hadrian/titus-0.7.1/)
 
 While the goal of Hadrian is to provide a flexible platform for rapid execution of PFA scoring engines, the goal of Titus is to provide an interactive toolkit for development.  This includes
 
