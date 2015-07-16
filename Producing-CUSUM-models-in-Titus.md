@@ -13,23 +13,23 @@ distributions are multidimensional.  It alerts when the significance
 crosses a threshold but does not alert again until after the
 statistic resets.
 
-## Preliminaries
+## Before you begin...
 
-These examples use random numbers, but for the sake of
-reproduciblity, we set the random seed.
+[Download and install Titus](Titus-Installation).  This article was tested with Titus 0.6.11; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
-```python
-import random
-random.seed(12345)
-```
+Launch a Python prompt and import `titus.prettypfa` and `PFAEngine`:
 
-We'll be using PrettyPFA for a nice syntax and PFAEngine to load PFA
-documents that have been post-processed.
+    Python 2.7.6
+    Type "help", "copyright", "credits" or "license" for more information.
+    >>> import titus.prettypfa as prettypfa
+    >>> from titus.genpy import PFAEngine
 
-```python
-import titus.prettypfa
-from titus.genpy import PFAEngine
-```
+These examples use random numbers, but for the sake of reproducibility, we set the random seed.
+
+    >>> import random
+    >>> random.seed(12345)
+
+We'll be using PrettyPFA for a nice syntax and PFAEngine to load PFA documents that have been post-processed.
 
 ## First example: basic use of CUSUM
 
@@ -45,7 +45,7 @@ distribution.  See PFA's prob.* module for the available
 distributions.
 
 This example also illustrates the use of expression-replacements in
-PrettyPFA.  Names surrounded in French quotes (<< and >>) are
+PrettyPFA.  Names surrounded in French quotes (`<<` and `>>`) are
 replaced by values passed to the PrettyPFA compiler.  This is safer
 than doing string replacements because the replacement is inserted
 as a PFA JSON object (which must have closed brackets by
