@@ -53,7 +53,7 @@ While the goal of Hadrian is to provide a flexible platform for rapid execution 
 
 <img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/antinous.jpg" align="right">
 
-**Antinous** is not a PFA implementation, but a library that works in conjunction with Hadrian to produce models using Jython.  Specifically, it allows Python code to be executed anywhere that a PFA engine can run, such as Hadoop, and provides a suite of JVM-based model producers.
+**Antinous** is not a PFA implementation, but a library that works in conjunction with Hadrian to produce models using **Jython**.  Specifically, it allows Python code to be executed anywhere that a PFA engine can run, such as Hadoop, and provides a suite of JVM-based model producers.
 
   * [Installation instructions](Antinous-Installation)
   * [Tutorials](Antinous-Tutorials)
