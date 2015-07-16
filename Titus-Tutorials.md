@@ -9,7 +9,7 @@ Normally, one would write a PrettyPFA file by hand, generate its equivalent PFA,
 
 ***
 
-## [CUSUM](CUSUM-Example)
+## [CUSUM](Producing-CUSUM-models-in-Titus)
 This document presents two examples of constructing cumulative sum models ([see CUSUM](http://en.wikipedia.org/wiki/CUSUM)) in PFA for scoring streaming data.
 
 ## [K-Means](Producing-k-means-models-in-Titus)
