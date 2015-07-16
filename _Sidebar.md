@@ -2,6 +2,7 @@
   * **[Hadrian library](Hadrian)**
     * [Installation](Hadrian-Installation)
     * [Tutorials](Hadrian-Tutorials)
+      * [Using Hadrian directly](Hadrian-direct-example)
   * **[Hadrian applications](Embedding-Hadrian)**
     * [hadrian-standalone](Hadrian-Standalone)
     * [hadrian-mr](Hadrian-MR)
