@@ -1,4 +1,4 @@
-The simple example applies a mathematical formula to user-supplied parameters, but PFA was designed for data processing.  The example in this section is more realistic.
+The [simple example](PrettyPFA-Simple-Example) applies a mathematical formula to user-supplied parameters, but PFA was designed for data processing.  The example in this section is more realistic.
 
 To begin, download the [Exoplanets dataset](/public/data/exoplanets.avro), which we use for examples.  It can be read with [Avro](https://pypi.python.org/pypi/avro) or [fastavro](https://pypi.python.org/pypi/avro).
 
