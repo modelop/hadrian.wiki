@@ -1,5 +1,3 @@
-## How to install Hadrian
-
 ### Case 1: You want to use Hadrian as a library in your JVM-based project
 
 Hadrian has these coordinates:
@@ -33,11 +31,51 @@ If you are using a different build system than Maven, use these coordinates in y
 
 The latest Hadrian version is 0.7.1. The latest JAR files can be found [here](http://opendatagroup.github.io/hadrian/jars-0.7.1/). In particular, use
 
-   * [hadrian-standalone-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-standalone-0.7.1-jar-with-dependencies.jar) to run PFA and Jython (Antinous) scoring engines on a commandline through standard input and standard output
-   * [hadrian-standalone-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-standalone-0.7.1-exclude-antinous.jar) to run PFA only on a commandline (35 MB smaller; no Jython libraries)
-   * [hadrian-mr-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-mr-0.7.1-jar-with-dependencies.jar) to run PFA and Jython in Hadoop map-reduce
-   * [hadrian-mr-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-mr-0.7.1-exclude-antinous.jar) to run PFA only in Hadoop map-reduce
-   * [hadrian-actors-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-actors-0.7.1-jar-with-dependencies.jar) to run PFA and Jython in an actor-based workflow
-   * [hadrian-actors-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-actors-0.7.1-exclude-antinous.jar) to run PFA only in an actor-based workflow
+   * [hadrian-standalone-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-standalone-0.7.1-jar-with-dependencies.jar) to run PFA and Jython (Antinous) scoring engines on a commandline through standard input and standard output.
+   * [hadrian-standalone-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-standalone-0.7.1-exclude-antinous.jar) to run PFA only on a commandline (35 MB smaller; no Jython libraries).
+   * [hadrian-mr-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-mr-0.7.1-jar-with-dependencies.jar) to run PFA and Jython in Hadoop map-reduce.
+   * [hadrian-mr-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-mr-0.7.1-exclude-antinous.jar) to run PFA only in Hadoop map-reduce.
+   * [hadrian-actors-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-actors-0.7.1-jar-with-dependencies.jar) to run PFA and Jython in an actor-based workflow.
+   * [hadrian-actors-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-actors-0.7.1-exclude-antinous.jar) to run PFA only in an actor-based workflow.
+   * [hadrian-gae-war-0.7.1.war](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-gae-war-0.7.1.war) to run PFA only in a Java servlet or Google App Engine.
 
+### Case 3: You want to recompile Hadrian
 
+Either [clone](https://github.com/opendatagroup/hadrian.git) or fork the [Hadrian repository](https://github.com/opendatagroup/hadrian). Make sure you have [Maven 3](https://maven.apache.org/download.cgi) installed (e.g. by `sudo apt-get install maven` on Ubuntu). The build order is
+
+   1. Hadrian
+   2. Antinous
+   3. All Hadrian containers
+      * Hadrian Standalone
+      * Hadrian MR
+      * Hadrian Actors
+      * Hadrian GAE (Antinous is not required yet, but may be someday)
+
+Navigate to the `hadrian` directory and run `mvn clean install`. Once that finishes (along with all unit tests), navigate to `antinous` and run `mvn clean install` there. Once that finishes, navigate to the desired container directory and run `mvn clean package`. The JARs will be in the `target` directory.
+
+### Case 4: You want to install Titus
+
+Either [clone](https://github.com/opendatagroup/hadrian.git) or fork the [Hadrian repository](https://github.com/opendatagroup/hadrian). Make sure you have Python 2 installed (most operating systems and distributions do) as well as Python's Setuptools (e.g. by `sudo apt-get install python-setuptools` on Ubuntu). Navigate to the `titus` directory and run
+
+   sudo python setup.py install
+
+or
+
+   python setup.py install --home=~
+
+to install Titus in your local directory. In the latter case, you will have to set configure `PYTHONPATH` for Python to find your installation.
+
+#### Debugging the Titus installation
+
+Titus has a suite of unit tests, too. You can invoke them with
+
+   python setup.py test
+
+You can also verify that your installation completed properly by starting Python in a new terminal and typing
+
+   import titus.version
+   print titus.version.__version__
+
+on the `>>>` prompt. If you get an `ImportError`, Python could not find your installation (check `PYTHONPATH` or `sys.path`).
+
+If the installation failed with a complaint about `"python < 3.0"`, remove that requirement from the `setup.py`. Some versions of Python (particularly on Windows) have trouble with a less-than requirement, but as long as you're not using Python 3, it is automatically satisfied.
