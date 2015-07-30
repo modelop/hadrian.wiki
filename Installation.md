@@ -57,11 +57,11 @@ Navigate to the `hadrian` directory and run `mvn clean install`. Once that finis
 
 Either [clone](https://github.com/opendatagroup/hadrian.git) or fork the [Hadrian repository](https://github.com/opendatagroup/hadrian). Make sure you have Python 2 installed (most operating systems and distributions do) as well as Python's Setuptools (e.g. by `sudo apt-get install python-setuptools` on Ubuntu). Navigate to the `titus` directory and run
 
-   sudo python setup.py install
+    sudo python setup.py install
 
 or
 
-   python setup.py install --home=~
+    python setup.py install --home=~
 
 to install Titus in your local directory. In the latter case, you will have to set configure `PYTHONPATH` for Python to find your installation.
 
@@ -69,12 +69,12 @@ to install Titus in your local directory. In the latter case, you will have to s
 
 Titus has a suite of unit tests, too. You can invoke them with
 
-   python setup.py test
+    python setup.py test
 
 You can also verify that your installation completed properly by starting Python in a new terminal and typing
 
-   import titus.version
-   print titus.version.__version__
+    import titus.version
+    print titus.version.__version__
 
 on the `>>>` prompt. If you get an `ImportError`, Python could not find your installation (check `PYTHONPATH` or `sys.path`).
 
