@@ -27,7 +27,7 @@ Hadrian was built against Scala 2.10.4, so this is the version of `scala-library
 
 If you are using a different build system than Maven, use these coordinates in your build system.
 
-### Case 2: You want to use pre-built JAR files for a Hadrian container
+### Case 2: You want to use pre-built JAR files for one of the Hadrian containers
 
 The latest Hadrian version is 0.7.1. The latest JAR files can be found [here](http://opendatagroup.github.io/hadrian/jars-0.7.1/). In particular, use
 
@@ -53,7 +53,7 @@ Either [clone](https://github.com/opendatagroup/hadrian.git) or fork the [Hadria
 
 Navigate to the `hadrian` directory and run `mvn clean install`. Once that finishes (along with all unit tests), navigate to `antinous` and run `mvn clean install` there. Once that finishes, navigate to the desired container directory and run `mvn clean package`. The JARs will be in the `target` directory.
 
-### Case 4: You want to install Titus
+### Case 4: You want to install Titus in Python
 
 Either [clone](https://github.com/opendatagroup/hadrian.git) or fork the [Hadrian repository](https://github.com/opendatagroup/hadrian). Make sure you have Python 2 installed (most operating systems and distributions do) as well as Python's Setuptools (e.g. by `sudo apt-get install python-setuptools` on Ubuntu). Navigate to the `titus` directory and run
 
@@ -79,3 +79,13 @@ You can also verify that your installation completed properly by starting Python
 on the `>>>` prompt. If you get an `ImportError`, Python could not find your installation (check `PYTHONPATH` or `sys.path`).
 
 If the installation failed with a complaint about `"python < 3.0"`, remove that requirement from the `setup.py`. Some versions of Python (particularly on Windows) have trouble with a less-than requirement, but as long as you're not using Python 3, it is automatically satisfied.
+
+### Case 5: You want to use Aurelius in R
+
+Aurelius hasn't been rolled up into an R package yet, but you can `source` the code on an R prompt:
+
+    source("/path/to/aurelius/pfa-generator.R")
+
+Aurelius's libraries must be sourced independently. For instance,
+
+    source("/path/to/aurelius/lib/randomForest.R")
