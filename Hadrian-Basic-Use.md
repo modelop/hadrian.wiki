@@ -8,12 +8,25 @@ Launch a Scala prompt using that JAR as a classpath:
 
 and import `com.opendatagroup.hadrian.jvmcompiler.PFAEngine`:
 
-    Welcome to Scala version 2.10.5 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_45).
-    Type in expressions to have them evaluated.
-    Type :help for more information.
+```scala
+Welcome to Scala version 2.10.5 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_45).
+Type in expressions to have them evaluated.
+Type :help for more information.
 
-    scala> import com.opendatagroup.hadrian.jvmcompiler.PFAEngine
+scala> import com.opendatagroup.hadrian.jvmcompiler.PFAEngine
+```
 
 ## Simplest possible scoring engines
+
+Let's start with an engine that merely adds 10 to each input. That's something we can write inline.
+
+```scala
+scala> val engine = PFAEngine.fromJson("""
+     | {"input": "double",
+     |  "output": "double",
+     |  "action": {"+": ["input", 100]}}
+     | """).head
+engine: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_1@3f792b9b
+```
 
 
