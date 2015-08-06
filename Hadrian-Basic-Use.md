@@ -146,6 +146,70 @@ scala> engine3.jsonOutput(output)
 res1: String = [1,2,3]
 ```
 
+### External function calls
+
+
+
+### Snapshots and reverting
+
+Snapshots are representations of a PFA engine's state at a moment in time. They are only relevant if the engine has mutable state. Let's start by making a mutable scoring engine and filling it with some state.
+
+```scala
+val engine5 = PFAEngine.fromYaml("""
+input: int
+output: {type: array, items: int}
+cells:
+  history:
+    type: {type: array, items: int}
+    init: []
+action:
+  cell: history
+  to: {a.append: [{cell: history}, input]}
+""").head
+
+scala> engine5.action(java.lang.Integer.valueOf(1))
+res0: AnyRef = [1]
+scala> engine5.action(java.lang.Integer.valueOf(2))
+res1: AnyRef = [1, 2]
+scala> engine5.action(java.lang.Integer.valueOf(3))
+res2: AnyRef = [1, 2, 3]
+scala> engine5.action(java.lang.Integer.valueOf(4))
+res3: AnyRef = [1, 2, 3, 4]
+scala> engine5.action(java.lang.Integer.valueOf(5))
+res4: AnyRef = [1, 2, 3, 4, 5]
+```
+
+The `snapshot` method locks the scoring engine and turns the state of the engine into a new AST that could be immediately serialized as a PFA file.
+
+```scala
+scala> engine5.snapshot
+res5: com.opendatagroup.hadrian.ast.EngineConfig = {"name":"Engine_5","method":"map","input":"int","output":{"type":"array","items":"int"},"action":[{"cell":"history","to":{"a.append":[{"cell":"history"},"input"]}}],"cells":{"history":{"type":{"type":"array","items":"int"},"init":[1,2,3,4,5],"shared":false,"rollback":false}}}
+```
+
+The `snapshotCell` and `snapshotPool` methods are more focused: they do not lock the whole scoring engine and only report one cell or pool. The value is returned in Hadrian's internal format, so they would need to be explicitly converted into a serialized format.
+
+```scala
+scala> engine5.snapshotCell("history")
+res6: AnyRef = [1, 2, 3, 4, 5]
+```
+
+The `revert` method rolls back a scoring engine to the state described by its original PFA file. It is used by reducers in map-reduce to ensure that each key in a key-value stream is computed independently.
+
+```scala
+scala> engine5.revert()
+
+scala> engine5.action(java.lang.Integer.valueOf(6))
+res7: AnyRef = [6]
+scala> engine5.action(java.lang.Integer.valueOf(7))
+res8: AnyRef = [6, 7]
+scala> engine5.action(java.lang.Integer.valueOf(8))
+res9: AnyRef = [6, 7, 8]
+scala> engine5.action(java.lang.Integer.valueOf(9))
+res10: AnyRef = [6, 7, 8, 9]
+scala> engine5.action(java.lang.Integer.valueOf(10))
+res11: AnyRef = [6, 7, 8, 9, 10]
+```
+
 ### Abstract Syntax Tree
 
 The PFA AST is an immutable tree structure built from the serialized JSON, stored in `engine.config`, which is an [`EngineConfig`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.ast.EngineConfig). You can query anything about the original PFA file in a structured way through this AST. For instance,
@@ -208,12 +272,12 @@ scala> symbolTable.put("input", AvroDouble())
 scala> engine.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
 res5: com.opendatagroup.hadrian.ast.TaskResult = (+ input 100)
 
-scala> val engine3 = PFAEngine.fromYaml("""
+scala> val engine6 = PFAEngine.fromYaml("""
      | input: double
      | output: double
      | action: {+: [{/: [input, 2]}, {m.sqrt: input}]}
      | """).head
 
-scala> engine3.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
+scala> engine6.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
 res6: com.opendatagroup.hadrian.ast.TaskResult = (+ (/ input 2) (m.sqrt input))
 ```
