@@ -96,3 +96,8 @@ Now you should be able to
     ?json
 
 in an R session.
+
+To validate or execute scoring engines, you will also have to install
+
+   * [rPython](https://cran.r-project.org/web/packages/rPython/index.html) (depends on [RJSONIO](https://cran.r-project.org/web/packages/RJSONIO/index.html)) and
+   * Titus (above).
