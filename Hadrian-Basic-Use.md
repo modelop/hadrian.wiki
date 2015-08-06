@@ -208,7 +208,7 @@ res11: AnyRef = [6, 7, 8, 9, 10]
 
 ### External function calls
 
-PFA functions are intended to simplify repetitive tasks, but they can also be used as an alternate entry point into the scoring engine, distinct from the normal input-output stream. It is only relevant to do so on scoring engines with mutable state.
+PFA user-defined functions are intended to simplify repetitive tasks, but they can also be used as an alternate entry point into the scoring engine, distinct from the normal input-output stream. It is only relevant to do so on scoring engines with mutable state.
 
 ```scala
 val engine5 = PFAEngine.fromYaml("""
