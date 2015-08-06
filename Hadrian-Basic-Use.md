@@ -96,4 +96,31 @@ scala> engine.config replace {case x: LiteralInt if (x.value == 100) => LiteralI
 res5: com.opendatagroup.hadrian.ast.Ast = {"name":"Engine_2","method":"map","input":"double","output":"double","action":[{"+":["input",999]}]}
 ```
 
+```scala
+scala> import com.opendatagroup.hadrian.ast._
+scala> import com.opendatagroup.hadrian.datatype._
+scala> import com.opendatagroup.hadrian.options.EngineOptions
 
+scala> trait LispCode extends TaskResult
+
+scala> case class LispFunction(car: String, cdr: Seq[LispCode]) extends LispCode {
+     |   override def toString() = "(" + car + cdr.map(" " + _.toString).mkString + ")"
+     | }
+
+scala> case class LispSymbol(name: String) extends LispCode {
+     |   override def toString() = name
+     | }
+
+scala> object GenerateLisp extends Task {
+     |   def apply(context: AstContext, engineOptions: EngineOptions, resolvedType: Option[Type]): TaskResult = context match {
+     |     case Call.Context(_, _, fcn: LibFcn, args: Seq[TaskResult], _, _, _) => LispFunction(fcn.name, args.map(_.asInstanceOf[LispCode]))
+     |     case Ref.Context(_, _, name: String) => LispSymbol(name)
+     |     case LiteralInt.Context(_, _, value: Int) => LispSymbol(value.toString)
+     |   }
+     | }
+
+scala> val symbolTable = SymbolTable.blank
+scala> symbolTable.put("input", AvroDouble())
+scala> engine.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
+res10: com.opendatagroup.hadrian.ast.TaskResult = (+ input 100)
+```
