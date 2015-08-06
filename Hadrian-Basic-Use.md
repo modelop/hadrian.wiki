@@ -47,8 +47,8 @@ By virtue of having created an engine, the PFA has been fully validated. If the 
    * a [Jackson](http://wiki.fasterxml.com/JacksonDocumentation) exception because the JSON wasn't valid;
    * a [SnakeYAML](https://code.google.com/p/snakeyaml/wiki/Documentation) exception because the YAML wasn't valid;
    * [`PFASyntaxException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFASyntaxException) if Hadrian could not build an [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree) of the PFA from the JSON, for instance if a JSON field name is misspelled;
-   * `PFASemanticException` if Hadrian could not build Java bytecode from the AST, for instance if data types don't match;
-   * `PFAInitializationException` if Hadrian could not create a scoring engine instance, for instance if the cell/pool data are incorrectly formatted.
+   * [`PFASemanticException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFASemanticException) if Hadrian could not build Java bytecode from the AST, for instance if data types don't match;
+   * [`PFAInitializationException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFAInitializationException) if Hadrian could not create a scoring engine instance, for instance if the cell/pool data are incorrectly formatted.
 
 Now run the scoring engine on some sample input:
 
@@ -59,4 +59,9 @@ res0: AnyRef = 103.14
 
 For Java accessibility, the `action` method takes and returns boxed values of type `AnyRef` (`Object` in Java). See [Feeding-Data-to-Hadrian] for a complete menu.
 
+You should only ever see one of the following exceptions at runtime
+
+   * [`PFARuntimeException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFARuntimeException) if a PFA library function encountered an exceptional case, such as `a.max` of an empty list.
+   * [`PFAUserException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFAUserException) if the PFA has explicit `{"error": "my error message"}` directives.
+   * [`PFATimeoutException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFATimeoutException) if the PFA has an `"options": {"timeout": 1000}` set.
 
