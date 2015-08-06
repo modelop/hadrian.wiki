@@ -65,6 +65,54 @@ You should only ever see one of the following exceptions at runtime
    * [`PFAUserException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFAUserException) if the PFA has explicit `{"error": "my error message"}` directives.
    * [`PFATimeoutException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFATimeoutException) if the PFA has some `"options": {"timeout": 1000}` set and a calculation takes too long.
 
+### Emit-type engines
+
+Of the three types of PFA scoring engine (map, emit, and fold), emit requires special attention in scoring. Map and fold engines yield results as the return value of the function (and fold does so cumulatively), but emit engines always return `null`. The only way to get results from them is by passing a callback function.
+
+```scala
+scala> val engine2 = PFAEngine.fromYaml("""
+     | input: double
+     | output: double
+     | method: emit
+     | action:
+     |   - if:
+     |       ==: [{"%": [input, 2]}, 0]
+     |     then:
+     |       emit: {/: [input, 2]}
+     | """).head
+engine2: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_2@4cacccbf
+
+scala> import com.opendatagroup.hadrian.jvmcompiler.PFAEmitEngine
+scala> val engine2AsEmit = engine2.asInstanceOf[PFAEmitEngine[AnyRef, AnyRef]]
+engine2AsEmit: com.opendatagroup.hadrian.jvmcompiler.PFAEmitEngine[AnyRef,AnyRef] = PFA_Engine_2@4cacccbf
+
+scala> def newEmit(x: AnyRef) =
+     |   println("output: " + x.toString)
+newEmit: (x: AnyRef)Unit
+
+scala> engine2AsEmit.emit = newEmit
+engine2AsEmit.emit: AnyRef => Unit = <function1>
+
+scala> for (x <- 1 to 5) {
+     |   println("input: " + x.toString)
+     |   engine2.action(java.lang.Double.valueOf(x))
+     | }
+input: 1
+input: 2
+output: 1.0
+input: 3
+input: 4
+output: 2.0
+input: 5
+```
+
+
+
+
+
+
+
+
 ### Abstract Syntax Tree
 
 The PFA AST is an immutable tree structure built from the serialized JSON, stored in `engine.config`, which is an [`EngineConfig`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.ast.EngineConfig). You can query anything about the original PFA file in a structured way through this AST. For instance,
@@ -127,12 +175,12 @@ scala> symbolTable.put("input", AvroDouble())
 scala> engine.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
 res6: com.opendatagroup.hadrian.ast.TaskResult = (+ input 100)
 
-scala> val engine2 = PFAEngine.fromYaml("""
+scala> val engine3 = PFAEngine.fromYaml("""
      | input: double
      | output: double
      | action: {+: [{/: [input, 2]}, {m.sqrt: input}]}
      | """).head
-engine2: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_2@fbe8fd3
-scala> engine2.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
+
+scala> engine3.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
 res11: com.opendatagroup.hadrian.ast.TaskResult = (+ (/ input 2) (m.sqrt input))
 ```
