@@ -2,26 +2,20 @@
 
 This wiki provides documentation for the Hadrian ecosystem of tools.
 
-Installation
-
-
-
-
-
-   * PrettyPFA is a more human-readable syntax that converts into PFA.
-     * PrettyPFA examples
-       * [Simple example](PrettyPFA-Simple-Example): the quadratic formula.
-       * [Realistic example](PrettyPFA-Realistic-Example): manipulating an exoplanets dataset.
-     * PrettyPFA reference
-       * [Titus functions](PrettyPFA-Titus-Functions) that produce PFA from PrettyPFA.
-       * [PrettyPFA complete reference](PrettyPFA-Reference) that shows how to produce any PFA structure from a PrettyPFA document.
-
-
-
-
-
-Producing-CUSUM-models-in-Titus
-Producing-k-means-models-in-Titus
+   * [Installation](Installation): start here.
+   * Titus is a complete, independent implementation of PFA in pure Python. It focuses on model development, so it includes model producers and PFA manipulation tools in addition to runtime execution.
+     * Loading, validating, and executing PFA in Titus
+     * PFA development tools
+       * PrettyPFA is a more human-readable syntax that converts into PFA. Use this to write PFA "code."
+         * PrettyPFA examples
+           * [Simple example](PrettyPFA-Simple-Example): the quadratic formula.
+           * [Realistic example](PrettyPFA-Realistic-Example): manipulating an exoplanets dataset.
+         * PrettyPFA reference
+           * [Titus functions](PrettyPFA-Titus-Functions) that produce PFA from PrettyPFA.
+           * [PrettyPFA complete reference](PrettyPFA-Reference) that shows how to produce any PFA structure from a PrettyPFA document.
+     * Model producers in Titus
+       * [CUSUM tutorial](Producing-CUSUM-models-in-Titus): an example of building a model primarily with PrettyPFA.
+       * [K-means reference](Producing-k-means-models-in-Titus): building cluster models with Titus.
 
 
 
