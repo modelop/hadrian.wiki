@@ -46,7 +46,7 @@ By virtue of having created an engine, the PFA has been fully validated. If the 
 
    * a [Jackson](http://wiki.fasterxml.com/JacksonDocumentation) exception because the JSON wasn't valid;
    * a [SnakeYAML](https://code.google.com/p/snakeyaml/wiki/Documentation) exception because the YAML wasn't valid;
-   * `PFASyntaxException` if Hadrian could not build an [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree) of the PFA from the JSON, for instance if a JSON field name is misspelled;
+   * [`PFASyntaxException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFASyntaxException) if Hadrian could not build an [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree) of the PFA from the JSON, for instance if a JSON field name is misspelled;
    * `PFASemanticException` if Hadrian could not build Java bytecode from the AST, for instance if data types don't match;
    * `PFAInitializationException` if Hadrian could not create a scoring engine instance, for instance if the cell/pool data are incorrectly formatted.
 
