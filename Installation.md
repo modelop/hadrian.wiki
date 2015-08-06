@@ -1,3 +1,11 @@
+### Find what you're looking for:
+
+   1. [You want to use Hadrian as a library in your JVM-based project](Installation#case-1-you-want-to-use-hadrian-as-a-library-in-your-jvm-based-project)
+   2. [You want to use pre-built JAR files for one of the Hadrian containers](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers)
+   3. [You want to recompile Hadrian](Installation#case-3-you-want-to-recompile-hadrian)
+   4. [You want to install Titus in Python](Installation#case-4-you-want-to-install-titus-in-python)
+   5. [You want to use Aurelius in R](Installation#case-5-you-want-to-use-aurelius-in-r)
+
 ### Case 1: You want to use Hadrian as a library in your JVM-based project
 
 Hadrian has these coordinates:
