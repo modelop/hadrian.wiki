@@ -4,7 +4,10 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 ### Installation and first steps
 
-   * [How to install](Installation): start here
+   * **[How to install](Installation)**: start here!
+   * Tutorial 1: Building and testing a small model in Titus (Python)
+   * Tutorial 2: Building a small model in Aurelius (R)
+   * Tutorial 3: Executing the models in hadrian-standalone (JVM)
 
 ### Hadrian (Java/Scala/JVM)
 
