@@ -109,12 +109,42 @@ output: 2.0
 input: 5
 ```
 
+### Data from serialized sources
 
+The `PFAEngine` interface has methods for streaming data in and out of JSON, Avro, and CSV. Thus, we don't have to create data in Hadrian's internal format.
 
+```scala
+scala> val engine3 = PFAEngine.fromYaml("""
+     | input: {type: map, values: int}
+     | output: {type: array, items: int}
+     | action: {map.values: input}
+     | """).head
+engine3: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_3@1d6a0962
 
+scala> import com.opendatagroup.hadrian.data._
 
+// the hard way
 
+scala> val input = PFAMap.fromMap(Map("one" -> java.lang.Integer.valueOf(1), "two" -> java.lang.Integer.valueOf(2), "three" -> java.lang.Integer.valueOf(3)))
+input: com.opendatagroup.hadrian.data.PFAMap[Integer] = {one: 1, two: 2, three: 3}
 
+scala> val output = engine3.action(input)
+output: AnyRef = [1, 2, 3]
+
+scala> output.getClass.getName
+res0: String = com.opendatagroup.hadrian.data.PFAArray
+
+// the easy way
+
+scala> val input = engine3.jsonInput("""{"one": 1, "two": 2, "three": 3}""")               
+input: AnyRef = {one: 1, two: 2, three: 3}
+
+scala> val output = engine3.action(input)
+output: AnyRef = [1, 2, 3]
+
+scala> engine3.jsonOutput(output)
+res1: String = [1,2,3]
+```
 
 ### Abstract Syntax Tree
 
@@ -122,13 +152,13 @@ The PFA AST is an immutable tree structure built from the serialized JSON, store
 
 ```scala
 scala> engine.config.action.head
-res1: com.opendatagroup.hadrian.ast.Expression = {"+":["input",100]}
+res0: com.opendatagroup.hadrian.ast.Expression = {"+":["input",100]}
 
 scala> engine.config.action.head.getClass.getName
-res2: String = com.opendatagroup.hadrian.ast.Call
+res1: String = com.opendatagroup.hadrian.ast.Call
 
 scala> engine.config.input.avroType
-res3: com.opendatagroup.hadrian.datatype.AvroType = "double"
+res2: com.opendatagroup.hadrian.datatype.AvroType = "double"
 ```
 
 There are also a few methods for recursively walking over the AST. The `collect` method applies a partial function to all nodes in the tree and produces a list of matches. For instance, to get all `Expressions` (function calls like "+", symbol references like "input", and literal values like "100"), do
@@ -136,7 +166,7 @@ There are also a few methods for recursively walking over the AST. The `collect`
 ```scala
 scala> import com.opendatagroup.hadrian.ast.Expression
 scala> engine.config collect {case x: Expression => x}
-res4: Seq[com.opendatagroup.hadrian.ast.Expression] = List({"+":["input",100]}, "input", 100)
+res3: Seq[com.opendatagroup.hadrian.ast.Expression] = List({"+":["input",100]}, "input", 100)
 ```
 
 You can also build new scoring engines by passing a replacement function. This one turns instances of 100 into 999. You can do quite a lot just by crafting the right partial function.
@@ -144,7 +174,7 @@ You can also build new scoring engines by passing a replacement function. This o
 ```scala
 scala> import com.opendatagroup.hadrian.ast.LiteralInt
 scala> engine.config replace {case x: LiteralInt if (x.value == 100) => LiteralInt(999)}
-res5: com.opendatagroup.hadrian.ast.Ast = {"name":"Engine_2","method":"map","input":"double","output":"double","action":[{"+":["input",999]}]}
+res4: com.opendatagroup.hadrian.ast.Ast = {"name":"Engine_2","method":"map","input":"double","output":"double","action":[{"+":["input",999]}]}
 ```
 
 In fact, this is how Hadrian generates code in general. A `walk` over the tree checks for semantic errors while calling a `Task` at each node. Usually, this `Task` is to create Java code, but it could be anything. This small example generates Lisp.
@@ -176,7 +206,7 @@ scala> object GenerateLisp extends Task {
 scala> val symbolTable = SymbolTable.blank
 scala> symbolTable.put("input", AvroDouble())
 scala> engine.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
-res6: com.opendatagroup.hadrian.ast.TaskResult = (+ input 100)
+res5: com.opendatagroup.hadrian.ast.TaskResult = (+ input 100)
 
 scala> val engine3 = PFAEngine.fromYaml("""
      | input: double
@@ -185,5 +215,5 @@ scala> val engine3 = PFAEngine.fromYaml("""
      | """).head
 
 scala> engine3.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
-res11: com.opendatagroup.hadrian.ast.TaskResult = (+ (/ input 2) (m.sqrt input))
+res6: com.opendatagroup.hadrian.ast.TaskResult = (+ (/ input 2) (m.sqrt input))
 ```
