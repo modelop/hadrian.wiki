@@ -10,6 +10,8 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 <img src="https://github.com/opendatagroup/hadrian/wiki/hadrian.jpg" align="right">
 
+<br clear="right">
+
 ### Titus
 
 <img src="https://github.com/opendatagroup/hadrian/wiki/titus.jpg" align="right">
