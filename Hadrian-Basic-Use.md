@@ -29,4 +29,34 @@ scala> val engine = PFAEngine.fromJson("""
 engine: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_1@3f792b9b
 ```
 
+For convenience, we could have written it in YAML (all of Hadrian's unit tests are written this way).
+
+```scala
+scala> val engine = PFAEngine.fromYaml("""
+     | input: double
+     | output: double
+     | action: {+: [input, 100]}
+     | """).head
+engine: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_2@53e211ee
+```
+
+Note in both cases that we asked for the `.head` of what `PFAEngine.fromJson` and `PFAEngine.fromYaml` produces. In general, these functions produce a collection of scoring engines from one PFA file (pass `multiplicity = 4` and drop `.head` to see that). These scoring engines can run in parallel and share memory. For now, though, we're only interested in one scoring engine.
+
+By virtue of having created an engine, the PFA has been fully validated. If the PFA is not valid, you would see
+
+   * a [Jackson](http://wiki.fasterxml.com/JacksonDocumentation) exception because the JSON wasn't valid;
+   * a [SnakeYAML](https://code.google.com/p/snakeyaml/wiki/Documentation) exception because the YAML wasn't valid;
+   * `PFASyntaxException` if Hadrian could not build an [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree) of the PFA from the JSON, for instance if a JSON field name is misspelled;
+   * `PFASemanticException` if Hadrian could not build Java bytecode from the AST, for instance if data types don't match;
+   * `PFAInitializationException` if Hadrian could not create a scoring engine instance, for instance if the cell/pool data are incorrectly formatted.
+
+Now run the scoring engine on some sample input:
+
+```scala
+scala> engine.action(java.lang.Double.valueOf(3.14))
+res0: AnyRef = 103.14
+```
+
+For Java accessibility, the `action` method takes and returns boxed values of type `AnyRef` (`Object` in Java). See [Feeding-Data-to-Hadrian] for a complete menu.
+
 
