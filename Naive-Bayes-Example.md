@@ -1,1 +1,0 @@
-# Convert a trained Naive Bayes model into a PFA scoring document

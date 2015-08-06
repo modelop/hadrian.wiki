@@ -82,10 +82,17 @@ If the installation failed with a complaint about `"python < 3.0"`, remove that 
 
 ### Case 5: You want to use Aurelius in R
 
-Aurelius hasn't been rolled up into an R package yet, but you can `source` the code on an R prompt:
+Download the latest package
 
-    source("/path/to/aurelius/pfa-generator.R")
+   * [aurelius_0.7.1.tar.gz](http://opendatagroup.github.io/hadrian/jars-0.7.1/aurelius_0.7.1.tar.gz)
 
-Aurelius's libraries must be sourced independently. For instance,
+and install it in your R library with
 
-    source("/path/to/aurelius/lib/randomForest.R")
+    R CMD INSTALL aurelius_0.7.1.tar.gz
+
+Now you should be able to
+
+    library(aurelius)
+    ?json
+
+in an R session.
