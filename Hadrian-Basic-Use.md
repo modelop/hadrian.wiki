@@ -96,6 +96,9 @@ scala> engine.config replace {case x: LiteralInt if (x.value == 100) => LiteralI
 res5: com.opendatagroup.hadrian.ast.Ast = {"name":"Engine_2","method":"map","input":"double","output":"double","action":[{"+":["input",999]}]}
 ```
 
+In fact, this is how Hadrian generates code in general. A `walk` over the tree checks for semantic errors while calling a `Task` at each node. Usually, this `Task` is to create Java code, but it could be anything. This small example generates Lisp.
+
+
 ```scala
 scala> import com.opendatagroup.hadrian.ast._
 scala> import com.opendatagroup.hadrian.datatype._
@@ -122,5 +125,14 @@ scala> object GenerateLisp extends Task {
 scala> val symbolTable = SymbolTable.blank
 scala> symbolTable.put("input", AvroDouble())
 scala> engine.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
-res10: com.opendatagroup.hadrian.ast.TaskResult = (+ input 100)
+res6: com.opendatagroup.hadrian.ast.TaskResult = (+ input 100)
+
+scala> val engine2 = PFAEngine.fromYaml("""
+     | input: double
+     | output: double
+     | action: {+: [{/: [input, 2]}, {m.sqrt: input}]}
+     | """).head
+engine2: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_2@fbe8fd3
+scala> engine2.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
+res11: com.opendatagroup.hadrian.ast.TaskResult = (+ (/ input 2) (m.sqrt input))
 ```
