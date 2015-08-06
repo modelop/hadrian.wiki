@@ -4,7 +4,7 @@ This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Op
 
 ### Hadrian
 
-<img src="hadrian.jpg" align="right">
+<img src="https://github.com/opendatagroup/hadrian/wiki/hadrian.jpg" align="right">
 
 Hadrian is a complete implementation of the PFA standard, intended for statically analyzing and running PFA scoring engines on the **Java Virtual Machine** (JVM).  It is written in Scala, though it may be used in any JVM language.
 
