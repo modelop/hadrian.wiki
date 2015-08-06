@@ -1,10 +1,10 @@
 ## Hadrian Wiki
 
-This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Open Data Group's](http://opendatagroup.com/) growing set of tools for building and running scoring engines with PFA.  See [scoringengine.org](http://scoringengine.org) for vendor-independent documentation on the PFA standard.
+This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Open Data Group](http://opendatagroup.com/)'s growing set of tools for building and running scoring engines with PFA.  See [scoringengine.org](http://scoringengine.org) for vendor-independent documentation on the PFA standard.
 
 ### Hadrian
 
-<img src="https://raw.githubusercontent.com/opendatagroup/hadrian/master/docs/hadrian.jpg" align="right">
+<img src="hadrian.jpg" align="right">
 
 Hadrian is a complete implementation of the PFA standard, intended for statically analyzing and running PFA scoring engines on the **Java Virtual Machine** (JVM).  It is written in Scala, though it may be used in any JVM language.
 
