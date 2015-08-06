@@ -146,13 +146,69 @@ scala> engine3.jsonOutput(output)
 res1: String = [1,2,3]
 ```
 
-### External function calls
-
-
-
 ### Snapshots and reverting
 
 Snapshots are representations of a PFA engine's state at a moment in time. They are only relevant if the engine has mutable state. Let's start by making a mutable scoring engine and filling it with some state.
+
+```scala
+scala> val engine4 = PFAEngine.fromYaml("""
+     | input: int
+     | output: {type: array, items: int}
+     | cells:
+     |   history:
+     |     type: {type: array, items: int}
+     |     init: []
+     | action:
+     |   cell: history
+     |   to: {a.append: [{cell: history}, input]}
+     | """).head
+
+scala> engine4.action(java.lang.Integer.valueOf(1))
+res0: AnyRef = [1]
+scala> engine4.action(java.lang.Integer.valueOf(2))
+res1: AnyRef = [1, 2]
+scala> engine4.action(java.lang.Integer.valueOf(3))
+res2: AnyRef = [1, 2, 3]
+scala> engine4.action(java.lang.Integer.valueOf(4))
+res3: AnyRef = [1, 2, 3, 4]
+scala> engine4.action(java.lang.Integer.valueOf(5))
+res4: AnyRef = [1, 2, 3, 4, 5]
+```
+
+The `snapshot` method locks the scoring engine and turns the state of the engine into a new AST that could be immediately serialized as a PFA file.
+
+```scala
+scala> engine4.snapshot
+res5: com.opendatagroup.hadrian.ast.EngineConfig = {"name":"Engine_4","method":"map","input":"int","output":{"type":"array","items":"int"},"action":[{"cell":"history","to":{"a.append":[{"cell":"history"},"input"]}}],"cells":{"history":{"type":{"type":"array","items":"int"},"init":[1,2,3,4,5],"shared":false,"rollback":false}}}
+```
+
+The `snapshotCell` and `snapshotPool` methods are more focused: they do not lock the whole scoring engine and only report one cell or pool. The value is returned in Hadrian's internal format, so they would need to be explicitly converted into a serialized format.
+
+```scala
+scala> engine4.snapshotCell("history")
+res6: AnyRef = [1, 2, 3, 4, 5]
+```
+
+The `revert` method rolls back a scoring engine to the state described by its original PFA file. It is used by reducers in map-reduce to ensure that each key in a key-value stream is computed independently.
+
+```scala
+scala> engine4.revert()
+
+scala> engine4.action(java.lang.Integer.valueOf(6))
+res7: AnyRef = [6]
+scala> engine4.action(java.lang.Integer.valueOf(7))
+res8: AnyRef = [6, 7]
+scala> engine4.action(java.lang.Integer.valueOf(8))
+res9: AnyRef = [6, 7, 8]
+scala> engine4.action(java.lang.Integer.valueOf(9))
+res10: AnyRef = [6, 7, 8, 9]
+scala> engine4.action(java.lang.Integer.valueOf(10))
+res11: AnyRef = [6, 7, 8, 9, 10]
+```
+
+### External function calls
+
+PFA functions are intended to simplify repetitive tasks, but they can also be used as an alternate entry point into the scoring engine, distinct from the normal input-output stream. It is only relevant to do so on scoring engines with mutable state.
 
 ```scala
 val engine5 = PFAEngine.fromYaml("""
@@ -165,49 +221,62 @@ cells:
 action:
   cell: history
   to: {a.append: [{cell: history}, input]}
+fcns:
+  getItem:
+    params: [{i: int}]
+    ret: int
+    do:
+      cell: history
+      path: [i]
+  flipList:
+    params: []
+    ret: "null"
+    do:
+      - cell: history
+        to: {a.reverse: {cell: history}}
+      - null
 """).head
 
-scala> engine5.action(java.lang.Integer.valueOf(1))
-res0: AnyRef = [1]
-scala> engine5.action(java.lang.Integer.valueOf(2))
-res1: AnyRef = [1, 2]
-scala> engine5.action(java.lang.Integer.valueOf(3))
-res2: AnyRef = [1, 2, 3]
-scala> engine5.action(java.lang.Integer.valueOf(4))
-res3: AnyRef = [1, 2, 3, 4]
-scala> engine5.action(java.lang.Integer.valueOf(5))
-res4: AnyRef = [1, 2, 3, 4, 5]
+scala> engine5.action(java.lang.Integer.valueOf(100))
+res0: AnyRef = [100]
+scala> engine5.action(java.lang.Integer.valueOf(101))
+res1: AnyRef = [100, 101]
+scala> engine5.action(java.lang.Integer.valueOf(102))
+res2: AnyRef = [100, 101, 102]
+scala> engine5.action(java.lang.Integer.valueOf(103))
+res3: AnyRef = [100, 101, 102, 103]
+scala> engine5.action(java.lang.Integer.valueOf(104))
+res4: AnyRef = [100, 101, 102, 103, 104]
 ```
 
-The `snapshot` method locks the scoring engine and turns the state of the engine into a new AST that could be immediately serialized as a PFA file.
+You can get references to these functions by name. It is necessary to specify the number of arguments.
 
 ```scala
-scala> engine5.snapshot
-res5: com.opendatagroup.hadrian.ast.EngineConfig = {"name":"Engine_5","method":"map","input":"int","output":{"type":"array","items":"int"},"action":[{"cell":"history","to":{"a.append":[{"cell":"history"},"input"]}}],"cells":{"history":{"type":{"type":"array","items":"int"},"init":[1,2,3,4,5],"shared":false,"rollback":false}}}
+scala> val getItem = engine5.fcn1("getItem")
+getItem: AnyRef => AnyRef = <function1>
+
+scala> val flipList = engine5.fcn0("flipList")
+flipList: () => AnyRef = <function0>
 ```
 
-The `snapshotCell` and `snapshotPool` methods are more focused: they do not lock the whole scoring engine and only report one cell or pool. The value is returned in Hadrian's internal format, so they would need to be explicitly converted into a serialized format.
+When you call them, you have to pass them data in Hadrian's internal format.
 
 ```scala
-scala> engine5.snapshotCell("history")
-res6: AnyRef = [1, 2, 3, 4, 5]
+scala> getItem(java.lang.Integer.valueOf(1))
+res5: AnyRef = 101
+
+scala> getItem(java.lang.Integer.valueOf(3))
+res6: AnyRef = 103
 ```
 
-The `revert` method rolls back a scoring engine to the state described by its original PFA file. It is used by reducers in map-reduce to ensure that each key in a key-value stream is computed independently.
+The functions may or may not return a value, and they may or may not have side-effects. This is the only recommended way to change cell/pool values from outside of a scoring engine.
 
 ```scala
-scala> engine5.revert()
+scala> flipList()
+res7: AnyRef = null
 
-scala> engine5.action(java.lang.Integer.valueOf(6))
-res7: AnyRef = [6]
-scala> engine5.action(java.lang.Integer.valueOf(7))
-res8: AnyRef = [6, 7]
-scala> engine5.action(java.lang.Integer.valueOf(8))
-res9: AnyRef = [6, 7, 8]
-scala> engine5.action(java.lang.Integer.valueOf(9))
-res10: AnyRef = [6, 7, 8, 9]
-scala> engine5.action(java.lang.Integer.valueOf(10))
-res11: AnyRef = [6, 7, 8, 9, 10]
+scala> engine5.action(java.lang.Integer.valueOf(0))
+res8: AnyRef = [104, 103, 102, 101, 100, 0]
 ```
 
 ### Abstract Syntax Tree
