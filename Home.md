@@ -8,7 +8,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 ### Hadrian (Java/Scala/JVM)
 
-<img src="https://github.com/opendatagroup/hadrian/wiki/hadrian.jpg" align="right">
+<img src="https://github.com/opendatagroup/hadrian/wiki/hadrian.jpg" align="right" hspace="20">
 
 **Hadrian** is a complete implementation of PFA in **Scala**, which can be accessed through any JVM language, principally **Java**. It focuses on model deployment, so it is flexible (can run in restricted environments) and fast.
 
@@ -32,7 +32,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 ### Titus (Python)
 
-<img src="https://github.com/opendatagroup/hadrian/wiki/titus.jpg" align="right">
+<img src="https://github.com/opendatagroup/hadrian/wiki/titus.jpg" align="right" hspace="20">
 
 **Titus** is a complete, independent implementation of PFA in pure **Python**. It focuses on model development, so it includes model producers and PFA manipulation tools in addition to runtime execution.
 
@@ -62,7 +62,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 ### Aurelius (R)
 
-<img src="https://github.com/opendatagroup/hadrian/wiki/aurelius.jpg" align="right">
+<img src="https://github.com/opendatagroup/hadrian/wiki/aurelius.jpg" align="right" hspace="20">
 
 **Aurelius** is a toolkit for generating PFA in the **R programming language**. It focuses on porting models to PFA from their R equivalents. To validate or execute scoring engines, Aurelius sends them to Titus through [rPython](https://cran.r-project.org/web/packages/rPython/index.html) (so both must be installed).
 
