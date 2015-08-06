@@ -1,6 +1,6 @@
 ## Hadrian Wiki
 
-This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Open Data Group](http://opendatagroup.com/)'s growing set of tools for building and running scoring engines with PFA.  See [scoringengine.org](http://scoringengine.org) for vendor-independent documentation on the PFA standard.
+This wiki provides documentation for Hadrian, Titus, Aurelius, and Antinous: [Open Data Group's](http://opendatagroup.com/) growing set of tools for building and running scoring engines with PFA.  See [scoringengine.org](http://scoringengine.org) for vendor-independent documentation on the PFA standard.
 
 ### Hadrian
 
