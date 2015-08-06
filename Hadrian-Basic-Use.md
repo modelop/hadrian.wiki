@@ -40,7 +40,7 @@ scala> val engine = PFAEngine.fromYaml("""
 engine: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_2@53e211ee
 ```
 
-Note in both cases that we asked for the `.head` of what `PFAEngine.fromJson` and `PFAEngine.fromYaml` produces. In general, these functions produce a collection of scoring engines from one PFA file (pass `multiplicity = 4` and drop `.head` to see that). These scoring engines can run in parallel and share memory. For now, though, we're only interested in one scoring engine.
+Note in both cases that we asked for the `.head` of what `PFAEngine.fromJson` and `PFAEngine.fromYaml` produces. In general, these functions produce a collection of [`PFAEngine`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine) objects from one PFA file (pass `multiplicity = 4` and drop `.head` to see that). These scoring engines can run in parallel and share memory. For now, though, we're only interested in one scoring engine.
 
 By virtue of having created an engine, the PFA has been fully validated. If the PFA is not valid, you would see
 
@@ -63,5 +63,37 @@ You should only ever see one of the following exceptions at runtime
 
    * [`PFARuntimeException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFARuntimeException) if a PFA library function encountered an exceptional case, such as `a.max` of an empty list.
    * [`PFAUserException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFAUserException) if the PFA has explicit `{"error": "my error message"}` directives.
-   * [`PFATimeoutException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFATimeoutException) if the PFA has an `"options": {"timeout": 1000}` set.
+   * [`PFATimeoutException`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.errors.PFATimeoutException) if the PFA has some `"options": {"timeout": 1000}` set and a calculation takes too long.
+
+### Abstract Syntax Tree
+
+The PFA AST is an immutable tree structure built from the serialized JSON, stored in `engine.config`, which is an [`EngineConfig`](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.ast.EngineConfig). You can query anything about the original PFA file in a structured way through this AST. For instance,
+
+```scala
+scala> engine.config.action.head
+res1: com.opendatagroup.hadrian.ast.Expression = {"+":["input",100]}
+
+scala> engine.config.action.head.getClass.getName
+res2: String = com.opendatagroup.hadrian.ast.Call
+
+scala> engine.config.input.avroType
+res3: com.opendatagroup.hadrian.datatype.AvroType = "double"
+```
+
+There are also a few methods for recursively walking over the AST. The `collect` method applies a partial function to all nodes in the tree and produces a list of matches. For instance, to get all `Expressions` (function calls like "+", symbol references like "input", and literal values like "100"), do
+
+```scala
+scala> import com.opendatagroup.hadrian.ast.Expression
+scala> engine.config collect {case x: Expression => x}
+res4: Seq[com.opendatagroup.hadrian.ast.Expression] = List({"+":["input",100]}, "input", 100)
+```
+
+You can also build new scoring engines by passing a replacement function. This one turns instances of 100 into 999. You can do quite a lot just by crafting the right partial function.
+
+```scala
+scala> import com.opendatagroup.hadrian.ast.LiteralInt
+scala> engine.config replace {case x: LiteralInt if (x.value == 100) => LiteralInt(999)}
+res5: com.opendatagroup.hadrian.ast.Ast = {"name":"Engine_2","method":"map","input":"double","output":"double","action":[{"+":["input",999]}]}
+```
+
 
