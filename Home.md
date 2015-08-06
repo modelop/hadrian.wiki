@@ -78,7 +78,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 ### Antinous (Model development in JVM/Jython)
 
-<img src="https://github.com/opendatagroup/hadrian/wiki/antinous.jpg" align="right">
+<img src="https://github.com/opendatagroup/hadrian/wiki/antinous.jpg" align="right" hspace="20">
 
 **Antinous** is a model-producer plugin for Hadrian that allows **Jython** code to be executed anywhere a PFA scoring engine would go. It also has a library of model producing algorithms.
 
