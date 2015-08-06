@@ -78,7 +78,8 @@ scala> val engine2 = PFAEngine.fromYaml("""
      |   - if:
      |       ==: [{"%": [input, 2]}, 0]
      |     then:
-     |       emit: {/: [input, 2]}
+     |       - emit: input
+     |       - emit: {/: [input, 2]}
      | """).head
 engine2: com.opendatagroup.hadrian.jvmcompiler.PFAEngine[AnyRef,AnyRef] = PFA_Engine_2@4cacccbf
 
@@ -99,9 +100,11 @@ scala> for (x <- 1 to 5) {
      | }
 input: 1
 input: 2
+output: 2.0
 output: 1.0
 input: 3
 input: 4
+output: 4.0
 output: 2.0
 input: 5
 ```
