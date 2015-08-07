@@ -1,6 +1,6 @@
 ## Before you begin...
 
-Download and install [Titus](Titus-Installation) and [Numpy](http://www.numpy.org/).  This article was tested with Titus 0.5.14 and Numpy 1.8.2; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+Download and install [Titus](Installation#case-4-you-want-to-install-titus-in-python) and [Numpy](http://www.numpy.org/).  This article was tested with Titus 0.5.14 and Numpy 1.8.2; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 Launch a Python prompt and import `titus.producer.kmeans`, `titus.producer.tools`, and `numpy`:
 
