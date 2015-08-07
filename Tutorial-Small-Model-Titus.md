@@ -84,3 +84,23 @@ If this function returns without error, then the PFA is valid and the engine was
 'Iris-setosa'
 ```
 
+and like this:
+
+```python
+>>> import csv
+>>> 
+>>> dataset = csv.reader(open("iris.csv"))
+>>> fields = dataset.next()
+>>> 
+>>> numCorrect = 0.0
+>>> numTotal = 0.0
+>>> for datum in dataset:
+...     asRecord = dict(zip(fields, datum))
+...     if engine.action(asRecord) == asRecord["class"]:
+...         numCorrect += 1.0
+...     numTotal += 1.0
+... 
+>>> print "accuracy", numCorrect/numTotal
+accuracy 0.953333333333
+```
+
