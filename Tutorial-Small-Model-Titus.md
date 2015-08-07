@@ -21,5 +21,26 @@ Suppose, for instance, that you want to convert this decision tree to PFA:
 <img src="https://github.com/opendatagroup/hadrian/wiki/images/IrisDataDecisionTreeDepth3.png" vspace="20">
 </center>
 
-and score it with [iris.csv](data/iris.csv).
+and score it with [iris.csv](data/iris.csv). There are several ways we can do this:
+
+   1. express the decision tree splits as PFA if-statements;
+   2. express the decision tree splits as model data and write PFA code to walk over that model data;
+   3. express the decision tree splits as a PFA tree, such that the tree-walking library functions recognize them and know how to walk over them.
+
+Usually, we would only consider the third option, but the progression illustrates some basic facts about PFA.
+
+## Model as PFA if-statements
+
+This method is like hard-coding a model in a traditional programming language: we'll be writing code like the following:
+
+```C
+if (petal_length < 2.5)
+    return "setosa";
+else if (petal_length < 4.8)
+    return "versicolor";
+else if (petal_width < 1.7)
+    return "versicolor";
+else
+    return "virginica";
+```
 
