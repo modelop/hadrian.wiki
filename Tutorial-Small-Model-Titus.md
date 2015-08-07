@@ -31,16 +31,46 @@ Usually, we would only consider the third option, but the progression illustrate
 
 ## Model as PFA if-statements
 
-This method is like hard-coding a model in a traditional programming language: we'll be writing code like the following:
+This method is like hard-coding a model in a traditional programming language: we'll be writing code like the following.
 
 ```C
-if (petal_length < 2.5)
+if (petal_length_cm < 2.5)
     return "setosa";
-else if (petal_length < 4.8)
+else if (petal_length_cm < 4.8)
     return "versicolor";
-else if (petal_width < 1.7)
+else if (petal_width_cm < 1.7)
     return "versicolor";
 else
     return "virginica";
 ```
+
+Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do that with Titus on a Python prompt.
+
+```Python
+>>> engine, = PFAEngine.fromJson({
+...     "input": {"type": "record",
+...               "name": "Iris",
+...               "fields": [
+...                   {"name": "sepal_length_cm", "type": "double"},
+...                   {"name": "sepal_width_cm", "type": "double"},
+...                   {"name": "petal_length_cm", "type": "double"},
+...                   {"name": "petal_width_cm", "type": "double"},
+...                   {"name": "class", "type": "string"}
+...               ]},
+...     "output": "string",
+...     "action": [
+...         {"if": {"<": ["petal_length_cm", 2.5]},
+...          "then": "setosa",
+...          "else":
+...              {"if": {"<": ["petal_length_cm", 4.8]},
+...               "then": "versicolor",
+...               "else":
+...                   {"if": {"<": ["petal_width_cm", 1.7]},
+...                   "then": "versicolor",
+...                   "else": "virginica"}
+...              }
+...         }
+...     ]})
+```
+
 
