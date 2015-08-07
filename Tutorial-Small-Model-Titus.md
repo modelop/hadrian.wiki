@@ -73,4 +73,7 @@ Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do t
 ...     ]})
 ```
 
+Be careful to include a comma (`,`) after the word `engine`. This is to unpack the list of scoring engines that `PFAEngine.fromJson` returns--- you may ask for a collection of scoring engines with `multiplicity=N` and the function always returns a list for consistency. The comma is a way of [unpacking a singleton list in Python](http://stackoverflow.com/a/303697/1623645).
+
+
 
