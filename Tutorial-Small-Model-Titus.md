@@ -21,4 +21,5 @@ Suppose, for instance, that you want to convert this decision tree to PFA:
 <img src="https://github.com/opendatagroup/hadrian/wiki/images/IrisDataDecisionTreeDepth3.png" vspace="20">
 </center>
 
-and score it with 
+and score it with [iris.csv](data/iris.csv).
+
