@@ -124,4 +124,9 @@ Although the JSON-based syntax is more cumbersome to write manually, it is more 
 >>> engine, = PFAEngine.fromJson(pfaDocument)
 ```
 
+The PFA code is easy to generate because JSON is more simply structured than most programming languages (excluding Lisp). And actually, what I've been calling "JSON" is data built from Python dictionaries, lists, strings, numbers, and `True`, `False`, `None`. It is what Python's `json.load` would deserialize from JSON and `json.dump` would write to JSON.
+
+But when we do write PFA by hand, the JSON syntax gets in the way. Fortunately, we have alternatives. Titus has a parser for [PrettyPFA](PrettyPFA-Reference), a syntax that makes PFA easier for humans to write. PrettyPFA is not the only such syntax: Titus has a Python-to-PFA converter (try `from titus.producer.expression import pfa as pythonToPFA`), but the Python syntax wasn't a good fit to PFA and we find PrettyPFA to be easier to use. Aurelius is another converter: it translates R syntax into PFA.
+
+HERE
 
