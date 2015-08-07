@@ -13,12 +13,12 @@ Launch a Python prompt and import `titus.prettypfa` and `PFAEngine`:
 
 ## Small model
 
-To get started, let's assume you have some extremely simple model to convert to PFA, something so simple that you could put it together by hand. Usually, we would build models algorithmically, but building one manually will help us focus on the core functionality and concepts. Model building algorithms are diverse and specialized.
+To get started, let's assume you have some extremely simple model to convert to PFA. Usually, models are built algorithmically, but building one manually will help us focus on the core functionality. Model building algorithms are diverse and specialized.
 
 Suppose, for instance, that you want to convert this decision tree to PFA:
 
 <center>
-<img src="https://github.com/opendatagroup/hadrian/wiki/IrisDataDecisionTreeDepth3.png" vspace="20">
+<img src="https://github.com/opendatagroup/hadrian/wiki/images/IrisDataDecisionTreeDepth3.png" vspace="20">
 </center>
 
 and score it with 
