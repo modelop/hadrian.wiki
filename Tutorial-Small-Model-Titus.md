@@ -46,8 +46,8 @@ else
 
 Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do that with Titus on a Python prompt.
 
-```Python
->>> engine, = PFAEngine.fromJson({
+```python
+>>> pfaDocument = {
 ...     "input": {"type": "record",
 ...               "name": "Iris",
 ...               "fields": [
@@ -70,7 +70,8 @@ Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do t
 ...                   "else": {"string": "Iris-virginica"}}
 ...              }
 ...         }
-...     ]})
+...     ]}
+>>> engine, = PFAEngine.fromJson(pfaDocument)
 ```
 
 Be careful to include a comma (`,`) after the word `engine`. This is to unpack the list of scoring engines that `PFAEngine.fromJson` returns: you may ask for a collection of scoring engines with `multiplicity=N` and the function always returns a list for consistency. The comma is a convenient way of [unpacking a singleton list in Python](http://stackoverflow.com/a/303697/1623645).
@@ -103,4 +104,24 @@ and like this:
 >>> print "accuracy", numCorrect/numTotal
 accuracy 0.953333333333
 ```
+
+Although the JSON-based syntax is more cumbersome to write manually, it is more convenient to generate automatically. Here is an example that builds random trees of depth 5.
+
+```python
+>>> import random
+>>> 
+>>> def makeTree(depth):
+...     if depth == 0:
+...         return {"string": random.choice(["Iris-setosa", "Iris-versicolor", "Iris-virginica"])}
+...     else:
+...         field = random.choice(["sepal_length_cm", "sepal_width_cm", "petal_length_cm", "petal_width_cm"])
+...         split = abs(random.gauss(3.46, 1.97))
+...         return {"if": {"<": ["input." + field, split]},
+...                 "then": makeTree(depth - 1),
+...                 "else": makeTree(depth - 1)}
+... 
+>>> pfaDocument["action"] = makeTree(5)
+>>> engine, = PFAEngine.fromJson(pfaDocument)
+```
+
 
