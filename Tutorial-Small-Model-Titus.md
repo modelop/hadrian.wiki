@@ -79,7 +79,8 @@ If this function returns without error, then the PFA is valid and the engine was
 
 ```python
 >>> engine.action({"sepal_length_cm": 5.1, "sepal_width_cm": 3.5,
-...                "petal_length_cm": 1.4, "petal_width_cm": 0.2, "class": "Iris-setosa"})
+...                "petal_length_cm": 1.4, "petal_width_cm": 0.2,
+...                "class": "Iris-setosa"})
 'Iris-setosa'
 ```
 
