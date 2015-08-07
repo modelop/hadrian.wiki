@@ -17,9 +17,8 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
    * [Complete API reference](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine) (Scaladoc)
    * Using Hadrian directly
-     * [Loading, validating, and executing PFA](Hadrian-Basic-Use) on the Scala command prompt
+     * [Loading, validating, and executing PFA](Hadrian-Basic-Use) on the Scala command prompt, as well as some advanced PFAEngine features
      * Embedding Hadrian in your Java or Scala program
-     * PFAEngine features
      * Static analysis of a PFA engine, including call graphs and mutability checks
      * Runtime analysis of a PFA engine, including memory use
      * Feeding data to Hadrian and interpreting the data that comes out
