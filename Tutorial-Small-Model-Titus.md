@@ -59,21 +59,27 @@ Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do t
 ...               ]},
 ...     "output": "string",
 ...     "action": [
-...         {"if": {"<": ["petal_length_cm", 2.5]},
-...          "then": "setosa",
+...         {"if": {"<": ["input.petal_length_cm", 2.5]},
+...          "then": {"string": "Iris-setosa"},
 ...          "else":
-...              {"if": {"<": ["petal_length_cm", 4.8]},
-...               "then": "versicolor",
+...              {"if": {"<": ["input.petal_length_cm", 4.8]},
+...               "then": {"string": "Iris-versicolor"},
 ...               "else":
-...                   {"if": {"<": ["petal_width_cm", 1.7]},
-...                   "then": "versicolor",
-...                   "else": "virginica"}
+...                   {"if": {"<": ["input.petal_width_cm", 1.7]},
+...                   "then": {"string": "Iris-versicolor"},
+...                   "else": {"string": "Iris-virginica"}}
 ...              }
 ...         }
 ...     ]})
 ```
 
-Be careful to include a comma (`,`) after the word `engine`. This is to unpack the list of scoring engines that `PFAEngine.fromJson` returns--- you may ask for a collection of scoring engines with `multiplicity=N` and the function always returns a list for consistency. The comma is a way of [unpacking a singleton list in Python](http://stackoverflow.com/a/303697/1623645).
+Be careful to include a comma (`,`) after the word `engine`. This is to unpack the list of scoring engines that `PFAEngine.fromJson` returns: you may ask for a collection of scoring engines with `multiplicity=N` and the function always returns a list for consistency. The comma is a convenient way of [unpacking a singleton list in Python](http://stackoverflow.com/a/303697/1623645).
 
+If this function returns without error, then the PFA is valid and the engine was built. You can execute the engine like this:
 
+```python
+>>> engine.action({"sepal_length_cm": 5.1, "sepal_width_cm": 3.5,
+...                "petal_length_cm": 1.4, "petal_width_cm": 0.2, "class": "Iris-setosa"})
+'Iris-setosa'
+```
 
