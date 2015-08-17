@@ -9,9 +9,9 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
    * Tutorial 2: Building a small model in Aurelius (R)
    * Tutorial 3: Executing the models in hadrian-standalone (JVM)
 
-<img src="https://github.com/opendatagroup/hadrian/wiki/images/hadrian_small.jpg" align="right" hspace="10">
-
 ### Hadrian (Java/Scala/JVM)
+
+<img src="https://github.com/opendatagroup/hadrian/wiki/images/hadrian_small.jpg" align="right" hspace="10">
 
 **Hadrian** is a complete implementation of PFA in **Scala**, which can be accessed through any JVM language, principally **Java**. It focuses on model deployment, so it is flexible (can run in restricted environments) and fast.
 
@@ -31,9 +31,9 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 <br clear="right">
 
-<img src="https://github.com/opendatagroup/hadrian/wiki/images/titus_small.jpg" align="right" hspace="10">
-
 ### Titus (Python)
+
+<img src="https://github.com/opendatagroup/hadrian/wiki/images/titus_small.jpg" align="right" hspace="10">
 
 **Titus** is a complete, independent implementation of PFA in pure **Python**. It focuses on model development, so it includes model producers and PFA manipulation tools in addition to runtime execution.
 
@@ -61,9 +61,9 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 <br clear="right">
 
-<img src="https://github.com/opendatagroup/hadrian/wiki/images/aurelius_small.jpg" align="right" hspace="10">
-
 ### Aurelius (R)
+
+<img src="https://github.com/opendatagroup/hadrian/wiki/images/aurelius_small.jpg" align="right" hspace="10">
 
 **Aurelius** is a toolkit for generating PFA in the **R programming language**. It focuses on porting models to PFA from their R equivalents. To validate or execute scoring engines, Aurelius sends them to Titus through [rPython](https://cran.r-project.org/web/packages/rPython/index.html) (so both must be installed).
 
@@ -77,9 +77,9 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 <br clear="right">
 
-<img src="https://github.com/opendatagroup/hadrian/wiki/images/antinous_small.jpg" align="right" hspace="10">
-
 ### Antinous (Model development in Jython)
+
+<img src="https://github.com/opendatagroup/hadrian/wiki/images/antinous_small.jpg" align="right" hspace="10">
 
 **Antinous** is a model-producer plugin for Hadrian that allows **Jython** code to be executed anywhere a PFA scoring engine would go. It also has a library of model producing algorithms.
 
