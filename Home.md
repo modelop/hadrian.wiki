@@ -15,7 +15,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 **Hadrian** is a complete implementation of PFA in **Scala**, which can be accessed through any JVM language, principally **Java**. It focuses on model deployment, so it is flexible (can run in restricted environments) and fast.
 
-   * [Complete API reference](http://opendatagroup.github.io/hadrian/hadrian-0.7.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine) (Scaladoc)
+   * [Complete API reference](http://opendatagroup.github.io/hadrian/hadrian-0.7.2/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine) (Scaladoc)
    * Using Hadrian directly
      * [Loading, validating, and executing PFA](Hadrian-Basic-Use) on the Scala command prompt
      * Hadrian's internal data format and serialization
@@ -37,7 +37,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 **Titus** is a complete, independent implementation of PFA in pure **Python**. It focuses on model development, so it includes model producers and PFA manipulation tools in addition to runtime execution.
 
-   * [Complete API reference](http://opendatagroup.github.io/hadrian/titus-0.7.1/) (Sphinx)
+   * [Complete API reference](http://opendatagroup.github.io/hadrian/titus-0.7.2/titus.html#titus.genpy.PFAEngine) (Sphinx)
    * Loading, validating, and executing PFA in Titus
    * PFA development tools
      * PrettyPFA is a more human-readable syntax that converts into PFA: use this to write PFA "code"
