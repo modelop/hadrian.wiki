@@ -8,6 +8,18 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
    * [Tutorial 1](Tutorial-Small-Model-Titus): Building and testing a small model in Titus (Python)
    * Tutorial 2: Building a small model in Aurelius (R)
    * Tutorial 3: Executing the models in hadrian-standalone (JVM)
+   * Basic models (in Titus PrettyPFA)
+     * [Association rules](Basic-association-rules)
+     * [Baseline models](Basic-baseline-models)
+     * [Clustering models](Basic-clustering-models)
+     * [Decision tree](Basic-decision-tree)
+     * [Naive bayes.py](Basic-naive-bayes.py)
+     * [Nearest neighbors](Basic-nearest-neighbors)
+     * [Neural network](Basic-neural-network)
+     * [Random forest](Basic-random-forest)
+     * [Regression](Basic-regression)
+     * [Ruleset](Basic-ruleset)
+     * [Scorecard](Basic-scorecard)
 
 ### Hadrian (Java/Scala/JVM)
 
