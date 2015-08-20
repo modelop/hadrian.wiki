@@ -43,7 +43,7 @@ else
     return "virginica";
 ```
 
-Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do that with Titus on a Python prompt. The if-statements are in the "action" section; the "input" and "output" define the form of the data that this scoring engine expects and produces.
+Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do that with Titus on a Python prompt. The if-statements are in the "action" section; the "input" and "output" define the form of the data that this scoring engine expects and produces. (The format for declaring PFA data types is exactly the same as [Avro](https://avro.apache.org/docs/1.7.7/spec.html), a well-known serialization library that declares schemas in JSON.)
 
 ```python
 pfaDocument = {
@@ -132,8 +132,7 @@ pfaDocument = titus.prettypfa.jsonNode('''
 input: record(sepal_length_cm: double,
               sepal_width_cm: double,
               petal_length_cm: double,
-              petal_width_cm: double,
-              class: string)
+              petal_width_cm: double)
 output: string
 action:
   if (input.petal_length_cm < 2.5)
