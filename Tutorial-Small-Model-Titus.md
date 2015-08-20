@@ -43,7 +43,7 @@ else
     return "virginica";
 ```
 
-Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do that with Titus on a Python prompt. The if-statements are in the "action" section; the "input" and "output" define the form of the data that this scoring engine expects and produces. (The format for declaring PFA data types is exactly the same as [Avro](https://avro.apache.org/docs/1.7.7/spec.html), a well-known serialization library that declares schemas in JSON.)
+Unlike the C syntax above, PFA is entirely expressed in JSON. Below is an example of how to do that with Titus on a Python prompt. The if-statements are in the "action" section; the "input" and "output" define the form of the data that this scoring engine expects and produces. (The format for declaring PFA data types is exactly the same as [Avro](https://avro.apache.org/docs/1.7.7/spec.html), a well-known serialization library that declares schemas in JSON.)
 
 ```python
 pfaDocument = {
@@ -102,7 +102,7 @@ for datum in dataset:
 print "accuracy", numCorrect/numTotal
 ```
 
-A JSON-based syntax is not particularly easy to write by hand, but it is more convenient to generate automatically. This is important because most data mining models are built by programs, not by hand. Here's an example of randomly generating an if-statement tree:
+A JSON-based syntax is not particularly easy to write by hand, but it is more convenient to generate automatically. This is important because most data mining models are built by programs, not by hand. Below is an example of randomly generating an if-statement tree:
 
 ```python
 import random
@@ -126,7 +126,7 @@ engine, = PFAEngine.fromJson(pfaDocument)
 
 Most of the above code is choosing the fields and split points; the PFA is built by making a Python dictionary with three keys: `"if"`, `"then"`, and `"else"`. If you were generating C code, you'd have to worry about generating parentheses, curly brackets, and semicolons, and the script would be easily broken by future changes.
 
-But not everything is built algorithmically; some parts of a PFA document, such as pre- and post-processing, are usually written by hand. For these parts, there are compilers that turn human-readable code into PFA. The most useful have been R-to-PFA (in Aurelius) and PrettyPFA (in Titus). Here's an example of building the small model in PrettyPFA.
+But not everything is built algorithmically; some parts of a PFA document, such as pre- and post-processing, are usually written by hand. For these parts, there are compilers that turn human-readable code into PFA. The most useful have been R-to-PFA (in Aurelius) and PrettyPFA (in Titus). Below is an example of building the small model in PrettyPFA.
 
 ```python
 import titus.prettypfa
@@ -156,5 +156,106 @@ However, there's still one thing wrong with our example: the model is expressed 
 
 ## Model as data
 
-haer
+Imagine trying to express a large decision tree as if-statements, or worse yet, a random forest: the code section would becomes very large. That's not a problem for code generation: we can use our `makeTree` function to generate arbitrarily large trees, but it is a problem for compiling it as bytecode. Some compilers would be too long or use too much memory to compile a huge code block; others (like Java) have built-in limitations on the size of the code block (64 kilobytes). Adding pre- or post-processing code around the large block would be cumbersome. And finally, the model would be immutable because PFA code is not allowed to modify itself (for security reasons).
+
+The solution to this is to put the declarative model data in a non-code section of the PFA. In practice, this section is usually the largest: a typical PFA file has one or two lines of code and gigabytes of model data. Below is an example for our small model.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+input: record(sepal_length_cm: double,
+              sepal_width_cm: double,
+              petal_length_cm: double,
+              petal_width_cm: double)
+output: string
+cells:
+  rules(array(record(field: string,
+                     cut: double,
+                     result: string))) = [
+    {field: "petal_length_cm", cut: 2.5, result: "Iris-setosa"},
+    {field: "petal_length_cm", cut: 4.8, result: "Iris-versicolor"},
+    {field: "petal_width_cm", cut: 1.7, result: "Iris-versicolor"},
+    {field: "none", cut: -1, result: "Iris-virginica"}
+  ]
+
+action:
+  var result = "";
+
+  for (index = 0; result == ""; index = index + 1) {
+    var rule = rules[index];
+
+    var fieldValue =
+      if (rule.field == "sepal_length_cm") input.sepal_length_cm
+      else if (rule.field == "sepal_width_cm") input.sepal_width_cm
+      else if (rule.field == "petal_length_cm") input.petal_length_cm
+      else if (rule.field == "petal_width_cm") input.petal_width_cm
+      else -1.0;
+
+    if (rule.field == "none"  ||  fieldValue < rule.cut)
+      result = rule.result;
+  };
+
+  result
+''')
+engine, = PFAEngine.fromJson(pfaDocument)
+```
+
+asdfasdf
+
+
+
+
+better
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+types:
+  Input = record(sepal_length_cm: double,
+                 sepal_width_cm: double,
+                 petal_length_cm: double,
+                 petal_width_cm: double);
+
+  Output = string;
+
+  Rule = union(record(Decision,
+                      field: enum([slen, swid, plen, pwid], Fields),
+                      cut: double,
+                      result: Output),
+               Output);
+
+input: Input
+output: Output
+cells:
+  rules(array(Rule)) = [
+    {Decision: {field: plen, cut: 2.5, result: "Iris-setosa"}},
+    {Decision: {field: plen, cut: 4.8, result: "Iris-versicolor"}},
+    {Decision: {field: pwid, cut: 1.7, result: "Iris-versicolor"}},
+    {string: "Iris-virginica"}
+  ]
+
+action:
+  var result = "";
+
+  for (index = 0; result == ""; index = index + 1)
+    cast(rules[index]) {
+      as(decision: Decision) {
+        var fieldValue =
+          if (decision.field == Fields@slen) input.sepal_length_cm
+          else if (decision.field == Fields@swid) input.sepal_width_cm
+          else if (decision.field == Fields@plen) input.petal_length_cm
+          else input.petal_width_cm;
+
+        if (fieldValue < decision.cut)
+          result = decision.result;
+      }
+
+      as(output: Output) {
+        result = output;
+      }
+    };
+
+  result
+''')
+engine, = PFAEngine.fromJson(pfaDocument)
+```
+
 
