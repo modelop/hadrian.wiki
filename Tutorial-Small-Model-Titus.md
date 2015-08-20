@@ -156,7 +156,7 @@ However, there's still one thing wrong with our example: the model is expressed 
 
 ## Model as data
 
-Imagine trying to express a large decision tree as if-statements, or worse yet, a random forest: the code section would becomes very large. That's not a problem for code generation: we can use our `makeTree` function to generate arbitrarily large trees, but it is a problem for compiling it as bytecode. Some compilers would be too long or use too much memory to compile a huge code block; others (like Java) have built-in limitations on the size of the code block (64 kilobytes). Adding pre- or post-processing code around the large block would be cumbersome. And finally, the model would be immutable because PFA code is not allowed to modify itself (for security reasons).
+Imagine trying to express a large decision tree as if-statements, or worse yet, a random forest: the code section would become very large. That's not a problem for code generation because we can use our `makeTree` function to generate arbitrarily large trees, but it is a problem for compiling it as bytecode. Some compilers would take too long or use too much memory to compile a huge code block; others (like Java) have built-in limitations on the size of the code block (64 kilobytes). Adding pre- or post-processing code around the large block would be cumbersome. And finally, the model would be immutable because PFA code is not allowed to modify itself (for security reasons).
 
 The solution to this is to put the declarative model data in a non-code section of the PFA. In practice, this section is usually the largest: a typical PFA file has one or two lines of code and gigabytes of model data. Below is an example for our small model.
 
