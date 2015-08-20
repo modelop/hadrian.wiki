@@ -13,7 +13,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Baseline models](Basic-baseline-models)
      * [Clustering models](Basic-clustering-models)
      * [Decision tree](Basic-decision-tree)
-     * [Naive bayes.py](Basic-naive-bayes.py)
+     * [Naive bayes](Basic-naive-bayes)
      * [Nearest neighbors](Basic-nearest-neighbors)
      * [Neural network](Basic-neural-network)
      * [Random forest](Basic-random-forest)
