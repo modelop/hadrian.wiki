@@ -226,9 +226,9 @@ At this point, PFA is beginning to look like a general purpose programming langu
 
    * _All_ persistent state is confined to the "cells" and "pools" sections.
    * _All_ data, including model parameters and intermediate values like moving windows are rigorously typed and replaceable but not in-place mutable.
-   * The functions available for programming are limited to those that perform calculations; they cannot manipulate the larger system, including the data stream. (Data must be fed into a PFA model, as in our examples above.)
+   * The functions available for programming are limited to those that perform calculations; they cannot manipulate the larger system, including the data stream. (Data must be fed into a PFA model, as in the Python for-loop examples above.)
 
-It is better to think of PFA as a domain specific mini-language focused on data transformations. PFA by itself is unrestrictive, but whenever you encode a specific model in it, the data types you define make it restrictive. That is, the JSON that you insert into a cell or pool has to satisfy the form that you specify, and the code is checked to ensure that it can work with anything of that form.
+It is better to think of PFA as a domain specific mini-language focused on data transformations. PFA by itself is unrestrictive, but whenever you encode a specific model in it, the data types you define make it restrictive. That is, the JSON that you insert into a cell or pool has to satisfy the form that you specify, and the code is type-checked to ensure that it can work with anything of that form.
 
 The example given above was simplified for pedagogical reasons; a more realistic version might look like the following:
 
@@ -284,7 +284,64 @@ action:
 engine, = PFAEngine.fromJson(pfaDocument)
 ```
 
-Here, the `Output` type is declared in one place, so that it can be replaced and changes propagate through PFA's type inference. A `Rule` has two cases that was kludged by `{field: "none", cut: -1, result: "Iris-virginica"}` the first time but is better handled here: it is a union of a `Decision` type and an `Output` type (data values can be either of these two). The `field` is an enumeration to ensure that unhandled values are never allowed. The PFA code has to handle both cases of the union: it does so using a `cast-as` structure, which ensures that a variable can never be incorrectly cast. (This is equivalent to type-safe pattern matching, and the same mechanism is used to handle missing data, where `null` is a stand-in for missing.)
+Here, the `Output` type is declared in one place, so that it can be replaced and changes propagate through PFA's type inference. A `Rule` has two cases that was kludged by `{field: "none", cut: -1, result: "Iris-virginica"}` the first time but is better handled here: it is a union of a `Decision` type and an `Output` type (data values can be either of these two). The `field` is an enumeration to ensure that unhandled values are never allowed. The PFA code has to handle both cases of the union: it does so using a `cast-as` structure, which ensures that a variable can never be incorrectly cast. (This is equivalent to type-safe pattern matching, and the same mechanism is used to handle missing data.)
 
+But now that we've seen some of PFA's generality, you may be thinking, "I just want to score a standard tree model. Do I really have to write the program myself?" The answer is "No."
 
+## Model in a library call
+
+PFA has hundreds of functions for handling typical statistical calculations, and these calls are factorized into small pieces so that they can be interchanged in a variety of ways. The "action" section for a typical PFA file contains one or two lines of code (depending on how many pre- and post-processing steps there are).
+
+You can search for relevant functions using the [scoringengine.org function library page](http://scoringengine.org/docs/library/) or by leafing through the [PFA specification (PDF)](http://github.com/scoringengine/pfa/blob/master/pfa-specification.pdf?raw=true).
+
+Decision trees are handled by functions in the `model.tree.*` library; our tutorial example boils down to the PFA code below.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+types:
+  Input = record(sepal_length_cm: double,
+                 sepal_width_cm: double,
+                 petal_length_cm: double,
+                 petal_width_cm: double);
+
+  Output = string;
+
+  TreeNode = record(TreeNode,
+                    field: enum([sepal_length_cm, sepal_width_cm,
+                                 petal_length_cm, petal_width_cm]),
+                    operator: string,
+                    value: double,
+                    pass: union(TreeNode, Output),
+                    fail: union(TreeNode, Output))
+
+input: Input
+output: Output
+cells:
+  tree(TreeNode) =
+    {field: "petal_length_cm",
+     operator: "<",
+     value: 2.5,
+     pass: {string: "Iris-setosa"},
+     fail: {TreeNode:
+       {field: "petal_length_cm",
+        operator: "<",
+        value: 4.8,
+        pass: {string: "Iris-versicolor"},
+        fail: {TreeNode:
+          {field: "petal_width_cm",
+           operator: "<",
+           value: 1.7,
+           pass: {string: "Iris-versicolor"},
+           fail: {string: "Iris-virginica"}
+          }}
+       }}
+    }
+
+action:
+  model.tree.simpleWalk(input, tree, fcn(d: Input, t: TreeNode -> boolean) {
+    model.tree.simpleTest(d, t)
+  })
+''')
+engine, = PFAEngine.fromJson(pfaDocument)
+```
 
