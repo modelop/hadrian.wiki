@@ -167,10 +167,12 @@ input: record(sepal_length_cm: double,
               petal_length_cm: double,
               petal_width_cm: double)
 output: string
+types:
+  Rules = array(record(field: string,
+                       cut: double,
+                       result: string))
 cells:
-  rules(array(record(field: string,
-                     cut: double,
-                     result: string))) = [
+  rules(Rules) = [
     {field: "petal_length_cm", cut: 2.5, result: "Iris-setosa"},
     {field: "petal_length_cm", cut: 4.8, result: "Iris-versicolor"},
     {field: "petal_width_cm", cut: 1.7, result: "Iris-versicolor"},
@@ -199,12 +201,36 @@ action:
 engine, = PFAEngine.fromJson(pfaDocument)
 ```
 
-asdfasdf
+All of the information about which fields to split on and what cut points to use are in a JSON data structure called "rules". Like everything in PFA, the rules have a well-defined data type: an array (ordered sequence) of records (objects) with a "field" (string), "cut" (double), and a "result" (string). The code walks over this structure to interpret and apply these rules, but all of the choices are stored in the declarative structure.
 
+Typically, one would write a PrettyPFA "skeleton" that has all of the human-authored code and an empty spot where the model parameters would go, then fill it up algorithmically. For instance, if we had set
 
+```
+  rules(Rules) = []
+```
 
+above, we could fill it with Python code like the following.
 
-better
+```python
+pfaDocument["cells"]["rules"]["init"] = [
+    {"field": "petal_length_cm", "cut": 2.5, "result": "Iris-setosa"},
+    {"field": "petal_length_cm", "cut": 4.8, "result": "Iris-versicolor"},
+    {"field": "petal_width_cm", "cut": 1.7, "result": "Iris-versicolor"},
+    {"field": "none", "cut": -1, "result": "Iris-virginica"}
+  ]
+```
+
+Another feature of model data is that it is mutable. Anything in the "cells" (global variables) section or "pools" (global environments or namespaces) section can be changed at runtime with PFA code. This makes the same section useful for intermediate values, such as moving windows, moving averages, and cumulative sums. PFA makes no distinctions between "model parameters" and "intermediate values," what they mean is determined entirely by how you use them.
+
+At this point, PFA is beginning to look like a general purpose programming language, but it is curtailed in specific ways to aid in statistical modeling.
+
+   * _All_ persistent state is confined to the "cells" and "pools" sections.
+   * _All_ data, including model parameters and intermediate values like moving windows are rigorously typed and replaceable but not in-place mutable.
+   * The functions available for programming are limited to those that perform calculations; they cannot manipulate the larger system, including the data stream. (Data must be fed into a PFA model, as in our examples above.)
+
+It is better to think of PFA as a domain specific mini-language focused on data transformations. PFA by itself is unrestrictive, but whenever you encode a specific model in it, the data types you define make it restrictive. That is, the JSON that you insert into a cell or pool has to satisfy the form that you specify, and the code is checked to ensure that it can work with anything of that form.
+
+The example given above was simplified for pedagogical reasons; a more realistic version might look like the following:
 
 ```python
 pfaDocument = titus.prettypfa.jsonNode('''
@@ -257,5 +283,8 @@ action:
 ''')
 engine, = PFAEngine.fromJson(pfaDocument)
 ```
+
+Here, the `Output` type is declared in one place, so that it can be replaced and changes propagate through PFA's type inference. A `Rule` has two cases that was kludged by `{field: "none", cut: -1, result: "Iris-virginica"}` the first time but is better handled here: it is a union of a `Decision` type and an `Output` type (data values can be either of these two). The `field` is an enumeration to ensure that unhandled values are never allowed. The PFA code has to handle both cases of the union: it does so using a `cast-as` structure, which ensures that a variable can never be incorrectly cast. (This is equivalent to type-safe pattern matching, and the same mechanism is used to handle missing data, where `null` is a stand-in for missing.)
+
 
 
