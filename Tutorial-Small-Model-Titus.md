@@ -107,11 +107,14 @@ A JSON-based syntax is not particularly easy to write by hand, but it is more co
 ```python
 import random
 
+classes = ["Iris-setosa", "Iris-versicolor", "Iris-virginica"]
+fields = ["sepal_length_cm", "sepal_width_cm", "petal_length_cm", "petal_width_cm"]
+
 def makeTree(depth):
     if depth == 0:
-        return {"string": random.choice(["Iris-setosa", "Iris-versicolor", "Iris-virginica"])}
+        return {"string": random.choice(classes)}
     else:
-        field = random.choice(["sepal_length_cm", "sepal_width_cm", "petal_length_cm", "petal_width_cm"])
+        field = random.choice(fields)
         split = abs(random.gauss(3.46, 1.97))
         return {"if": {"<": ["input." + field, split]},
                 "then": makeTree(depth - 1),
