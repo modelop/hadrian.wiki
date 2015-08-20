@@ -2,7 +2,7 @@
 
 This wiki provides documentation for the Hadrian ecosystem of tools.
 
-### Installation and first steps
+### First steps
 
    * **[How to install](Installation)**: start here!
    * [Tutorial 1](Tutorial-Small-Model-Titus): Building and testing a small model in Titus (Python)

@@ -345,3 +345,19 @@ action:
 engine, = PFAEngine.fromJson(pfaDocument)
 ```
 
+The rules are encoded in a data structure with specific field names: "field" (enum), "operator" (string), "value" (double), "pass" (another `TreeNode` or the `Output`), and "fail" (another `TreeNode` or the `Output`). The use of unions allows us to build a finite tree: every walk through the tree is guaranteed to end on some `Output`.
+
+The code is a one-line expression (expanded to three lines for clarity) involving two library functions:
+
+   * `model.tree.simpleWalk` is an algorithm for walking down a tree by repeatedly applying a test function at each node. If the test function yields `true`, it follows the "pass" branch, and if the test function yields `false`, it follows the "fail" branch. This function requires our data structure to have "pass" and "fail" fields, but it does not preclude additional fields.
+   * `model.tree.simpleTest` is an algorithm for testing a tree node. It requires our data structure to have "field", "operator", and "value" branches, but does not preclude additional fields.
+
+To use these two functions together, we need a data structure with all five fields. If you want, you can add additional fields, either to store metadata from the model-building phase (e.g. partial scores at each tree node) or to use them in the scoring process (e.g. returning a partial score if a field value is missing). You could put linear regressions or other models on the leaves if you wish: they don't have to be strings. (In fact, a regression tree would require numerical leaves, and a multivariate regression tree would require arrays of numbers at each leaf.)
+
+You could replace the `model.tree.simpleTest` with a `model.tree.compoundTest`, a `model.tree.surrogateTest`, or a user-defined function. You could replace the `model.tree.simpleWalk` with a `model.tree.missingWalk` or a user-defined function. Complexity is opt-in.
+
+## Next steps
+
+Naturally, this flexibility can be bewildering: where should you start? How would you know that a `model.tree.simpleWalk` and a `model.tree.simpleTest` should be glued together like the above to produce a standard decision tree? To answer these questions, we provide a "Basic models" section on the Hadrian wiki. Most of the standard models that might be covered in a data mining course are demonstrated there, using Titus and PrettyPFA.
+
+If, on the other hand, you're interested in building models with Aurelius in R (without delving into their internals) or productionalizing them with Hadrian on the JVM, see the second and third tutorials.
