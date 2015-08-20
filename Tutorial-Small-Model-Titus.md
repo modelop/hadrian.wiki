@@ -22,13 +22,13 @@ Suppose, for instance, that you want to convert this decision tree to PFA:
 
 and score it with [iris.csv](data/iris.csv). There are several ways we can do this:
 
-   1. express the decision tree splits as PFA if-statements;
+   1. express the decision tree splits as PFA code (if-statements);
    2. express the decision tree splits as model data and write PFA code to walk over that model data;
    3. express the decision tree splits as a PFA tree, such that the tree-walking library functions recognize them and know how to walk over them.
 
 Usually, we would only consider the third option, but the progression illustrates some basic facts about PFA.
 
-## Model as PFA if-statements
+## Model as code
 
 This method is like hard-coding a model in a traditional programming language: we'll be writing code like the following.
 
@@ -43,7 +43,7 @@ else
     return "virginica";
 ```
 
-Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do that with Titus on a Python prompt.
+Unlike the C syntax above, PFA is entirely expressed in JSON. Here's how to do that with Titus on a Python prompt. The if-statements are in the "action" section; the "input" and "output" define the form of the data that this scoring engine expects and produces.
 
 ```python
 pfaDocument = {
@@ -129,8 +129,7 @@ But not everything is built algorithmically; some parts of a PFA document, such 
 import titus.prettypfa
 
 pfaDocument = titus.prettypfa.jsonNode('''
-input: record(Iris,
-              sepal_length_cm: double,
+input: record(sepal_length_cm: double,
               sepal_width_cm: double,
               petal_length_cm: double,
               petal_width_cm: double,
@@ -156,3 +155,4 @@ However, there's still one thing wrong with our example: the model is expressed 
 ## Model as data
 
 haer
+
