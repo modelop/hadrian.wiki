@@ -154,6 +154,7 @@ PFA-Inspector> json count myModel {pass: {string: bad}, ...}
 PFA-Inspector> json count myModel {pass: {string: _}, ...}
 167 matches
 PFA-Inspector> json count myModel ( {pass: {string: _}, ...} | {fail: {string: _}, ...} )
+195 matches
 ```
 
 All of the above treats the `myModel.pfa` file as pure JSON. To also interpret it as PFA, we use subcommands from the "pfa" gadget.
