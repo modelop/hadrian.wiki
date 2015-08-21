@@ -67,10 +67,8 @@ class Datum(object):
 def attemptSplit(field, data):
     bestGain = None
     bestSplit = None
-
     values = sorted(set(getattr(x, field) for x in data))
     splits = [(low + high)/2.0 for low, high in zip(values[:-1], values[1:])]
-
     for split in splits:
         gainPass = 0.0
         gainFail = 0.0
@@ -80,19 +78,15 @@ def attemptSplit(field, data):
             if numer > 0.0:
                 p = numer / float(denom)
                 gainPass -= p * math.log(p, 2)
-
             numer = sum(x.truth == truth for x in data if getattr(x, field) >= split)
             denom = sum(getattr(x, field) >= split for x in data)
             if numer > 0.0:
                 p = numer / float(denom)
                 gainFail -= p * math.log(p, 2)
-
         gain = gainPass + gainFail
-
         if bestGain is None or gain > bestGain:
             bestGain = gain
             bestSplit = split
-
     if bestGain is None:
         return 0.0, 0.0
     else:
@@ -112,17 +106,14 @@ def predominant(data):
 def makeTree(data, depth):
     field = random.choice(["sepal_length", "sepal_width", "petal_length", "petal_width"])
     gain, split = attemptSplit(field, data)
-
     dataPass = [x for x in data if getattr(x, field) < split]
     dataFail = [x for x in data if getattr(x, field) >= split]
-
     if depth == 0:
         branchPass = {"string": predominant(dataPass)}
         branchFail = {"string": predominant(dataFail)}
     else:
         branchPass = makeTree(dataPass, depth - 1)
         branchFail = makeTree(dataFail, depth - 1)
-
     return {"TreeNode": {"field": field,
                          "operator": "<",
                          "value": split,
