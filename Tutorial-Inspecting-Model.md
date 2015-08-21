@@ -162,15 +162,18 @@ All of the above treats the `myModel.pfa` file as pure JSON. To also interpret i
 ```
 PFA-Inspector> pfa valid myModel
 PFA document is syntactically and semantically valid
+
 PFA-Inspector> pfa input myModel
 record(Input,
        x1: string,
        x2: union(null,
                  double))
+
 PFA-Inspector> pfa output myModel
 record(Output,
        winner: string,
        breakdown: map(double))
+
 PFA-Inspector> pfa types myModel
 Derived:
     record(Derived,
@@ -205,6 +208,7 @@ TreeNode:
                        string),
            fail: union(TreeNode,
                        string))
+
 PFA-Inspector> pfa calls myModel
 (action): (string), /, a.count, a.len, a.map, a.mode, attr, cell, let, model.tree.simpleTest, model.tree.simpleWalk, new (object), s.lower, u.imputeX2
 (begin): 
