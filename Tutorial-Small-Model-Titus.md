@@ -1,4 +1,4 @@
-# Tutorial 1: small model in Titus
+# Tutorial 1: small model in Titus (Python)
 
 ## Before you begin...
 
@@ -10,6 +10,8 @@ Launch a Python prompt and import `PFAEngine` to verify the installation:
     Type "help", "copyright", "credits" or "license" for more information.
     >>> from titus.genpy import PFAEngine
 
+And download the [Iris dataset](/public/data/iris.csv).
+
 ## Small model
 
 To get started, let's assume you have some extremely simple model to convert to PFA. Usually, models are built algorithmically, but building one manually will help us focus on the core functionality. Model building algorithms are diverse and specialized.
@@ -20,7 +22,7 @@ Suppose, for instance, that you want to convert this decision tree to PFA:
 <img src="https://github.com/opendatagroup/hadrian/wiki/images/IrisDataDecisionTreeDepth3.png" vspace="20">
 </center>
 
-and score it with [iris.csv](data/iris.csv). There are several ways we can do this:
+and score it with the Iris dataset. There are several ways we can do this:
 
    1. express the decision tree splits as PFA code (if-statements);
    2. express the decision tree splits as model data and write PFA code to walk over that model data;

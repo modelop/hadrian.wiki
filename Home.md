@@ -6,8 +6,9 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
    * **[How to install](Installation)**: start here!
    * **[Tutorial 1](Tutorial-Small-Model-Titus)**: Building and testing a small model in Titus (Python)
-   * **Tutorial 2**: Building a small model in Aurelius (R)
-   * **Tutorial 3**: Executing the models in hadrian-standalone (JVM)
+   * **[Tutorial 2](Tutorial-Small-Model-R)**: Building a small model in Aurelius (R)
+   * **Tutorial 3**: Inspecting a model in PFA-Inspector (commandline)
+   * **Tutorial 4**: Executing a model in hadrian-standalone (JVM)
    * **Basic models** (in Titus PrettyPFA)
      * [Association rules](Basic-association-rules)
      * [Baseline models](Basic-baseline-models)
