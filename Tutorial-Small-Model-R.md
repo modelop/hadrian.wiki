@@ -38,7 +38,7 @@ If you can't load Titus in a Python prompt, R won't be able to load Titus, eithe
 
 ## First small model
 
-This tutorial follows up on the previous one, in which we converted the following decision tree to PFA using Titus in Python:
+This tutorial follows up on the [previous one](Tutorial-Small-Model-Titus), in which we converted the following decision tree to PFA using Titus in Python:
 
 <center>
 <img src="https://github.com/opendatagroup/hadrian/wiki/images/IrisDataDecisionTreeDepth3.png" vspace="20">
