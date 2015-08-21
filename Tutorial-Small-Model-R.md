@@ -98,9 +98,9 @@ engine$action(list(sepal_length_cm = 5.1,
                    petal_width_cm = 0.2))
 ```
 
-This only works if you have Titus, rPython, and RJSONIO installed.
+This only works if you have Titus, rPython, and RJSONIO installed (see above).
 
-Just as you could manipulate JSON-like objects in Python because they were nested Python `dict`, `list`, strings, numbers, and `True`, `False`, `None`, you can manipulate JSON-like objects in R because they are named lists, unnamed lists, character arrays, numbers, and `TRUE`, `FALSE`, `NULL`. The `pfa.config` function turns R code into these lists-of-lists and the engines made by `pfa.engine` expect data in that form.
+Just as you could manipulate JSON-like objects in Python because they were nested Python `dict`, `list`, strings, numbers, and `True`, `False`, `None`, you can manipulate JSON-like objects in R because they are named lists, unnamed lists, character arrays, numbers, and `TRUE`, `FALSE`, `NULL` (no vectors, data frames, environments, or other types of R objects!). The `pfa.config` function turns R code into these lists-of-lists and the engines made by `pfa.engine` expect data in that form.
 
 This tests the engine against the Iris dataset that is built into R.
 
@@ -180,7 +180,7 @@ Although everything inside of the `expression` is syntactically valid R code, th
    * List indexes in PFA start with 0, not with 1 as in R.
    * PFA types don't make a distinction between double brackets (`[[` and `]]`) and single brackets (`[` and `]`). You may use them interchangeably.
 
-## Big model
+## Converting models from popular R libraries
 
 The primary use of Aurelius is to convert models from R packages into PFA. Each R package represents its model parameters differently, so Aurelius needs functions for each model type, and currently `glm`, `glmnet`, `randomForest`, and `gbm` are covered. More are being added.
 
