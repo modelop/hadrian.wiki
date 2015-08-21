@@ -182,7 +182,14 @@ Although everything inside of the `expression` is syntactically valid R code, th
 
 ## Converting models from popular R libraries
 
-The primary use of Aurelius is to convert models from R packages into PFA. Each R package represents its model parameters differently, so Aurelius needs functions for each model type, and currently `glm`, `glmnet`, `randomForest`, and `gbm` are covered. More are being added.
+The primary use of Aurelius is to convert models from R libraries into PFA. Each R package represents its model parameters differently, so Aurelius needs functions for each model type, and currently
+
+   * [glm](https://cran.r-project.org/web/packages/glm/index.html)
+   * [glmnet](https://cran.r-project.org/web/packages/glmnet/index.html)
+   * [gbm](https://cran.r-project.org/web/packages/gbm/index.html)
+   * [randomForest](https://cran.r-project.org/web/packages/randomForest/index.html)
+
+are covered. More are being added.
 
 In this part of the tutorial, we will generate some fake data, build a random forest model on it, and convert that to PFA.
 
