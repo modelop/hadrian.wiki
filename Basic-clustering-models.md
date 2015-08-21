@@ -69,10 +69,8 @@ while len(clusters) > 1:
                 distance = d
                 besti = i
                 bestj = j
-
     if distance > DISTANCE_CUTOFF:
         break
-
     clusters.append(clusters[besti] + clusters[bestj])
     del clusters[bestj]
     del clusters[besti]
