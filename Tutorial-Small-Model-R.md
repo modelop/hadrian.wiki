@@ -184,10 +184,10 @@ Although everything inside of the `expression` is syntactically valid R code, th
 
 The primary use of Aurelius is to convert models from R libraries into PFA. Each R package represents its model parameters differently, so Aurelius needs functions for each model type, and currently
 
-   * [glm](https://cran.r-project.org/web/packages/glm/index.html)
+   * [glm](https://stat.ethz.ch/R-manual/R-patched/library/stats/html/glm.html)
    * [glmnet](https://cran.r-project.org/web/packages/glmnet/index.html)
-   * [gbm](https://cran.r-project.org/web/packages/gbm/index.html)
    * [randomForest](https://cran.r-project.org/web/packages/randomForest/index.html)
+   * [gbm](https://cran.r-project.org/web/packages/gbm/index.html)
 
 are covered. More are being added.
 
