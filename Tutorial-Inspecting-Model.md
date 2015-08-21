@@ -12,7 +12,7 @@ Launch a Python prompt and import `PFAEngine` to verify the installation:
 
 Then close the Python prompt. You won't need it for this tutorial.
 
-If you completed [Tutorial 2](Tutorial-Small-Model-R), you would have created a `myModel.pfa` that we'll use in this tutorial. If you haven't, [download it here](/public/model/myModel.pfa).
+If you completed [Tutorial 2](Tutorial-Small-Model-R), you would have created a `myModel.pfa` that we'll use in this tutorial. If you haven't, [download it here](https://github.com/opendatagroup/hadrian/wiki/model/myModel.pfa).
 
 ## Titus scripts
 

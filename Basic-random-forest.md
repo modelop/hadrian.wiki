@@ -15,7 +15,7 @@ Launch a Python prompt and import the following:
     >>> import titus.prettypfa
     >>> from titus.genpy import PFAEngine
 
-And download the [Iris dataset](/public/data/iris.csv).
+And download the [Iris dataset](https://github.com/opendatagroup/hadrian/wiki/data/iris.csv).
 
 ## The basic form
 

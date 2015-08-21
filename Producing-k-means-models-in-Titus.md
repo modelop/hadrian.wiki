@@ -10,7 +10,7 @@ Launch a Python prompt and import `titus.producer.kmeans`, `titus.producer.tools
     >>> import titus.producer.tools as t
     >>> import numpy as np
 
-Download the [Iris dataset](/public/data/iris.csv), which we use for examples.  The first line contains field names (so strip it off with `1:`), the last column contains flower classifications (so strip it off with `:-1`), and the remaining numbers should be converted to `np.double`).  The dataset has 150 rows and 4 columns.
+Download the [Iris dataset](https://github.com/opendatagroup/hadrian/wiki/data/iris.csv), which we use for examples.  The first line contains field names (so strip it off with `1:`), the last column contains flower classifications (so strip it off with `:-1`), and the remaining numbers should be converted to `np.double`).  The dataset has 150 rows and 4 columns.
 
     >>> import csv
     >>> iris = list(csv.reader(open("iris.csv")))

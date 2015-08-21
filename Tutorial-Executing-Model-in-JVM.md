@@ -35,7 +35,7 @@ Check the JAR by printing its help message.
     option is provided, the final state is written to a file at the end of
     input.
 
-If you completed [Tutorial 2](Tutorial-Small-Model-R), you would have created `myModel.pfa` and `myData.jsons` that we'll use in this tutorial. If you haven't, download [myModel.pfa](/public/model/myModel.pfa) and download [myData.jsons](/public/model/myData.jsons).
+If you completed [Tutorial 2](Tutorial-Small-Model-R), you would have created `myModel.pfa` and `myData.jsons` that we'll use in this tutorial. If you haven't, download [myModel.pfa](https://github.com/opendatagroup/hadrian/wiki/model/myModel.pfa) and download [myData.jsons](https://github.com/opendatagroup/hadrian/wiki/data/myData.jsons).
 
 ## Executing a scoring engine
 
