@@ -54,7 +54,8 @@ pfaDocument["cells"]["codebook"]["init"] = codebook
 
 ## Test it!
 
-```engine, = PFAEngine.fromJson(pfaDocument)
+```python
+engine, = PFAEngine.fromJson(pfaDocument)
 
 for point in codebook:
     print "{0:70s} -> {1}".format(point, engine.action(point))
