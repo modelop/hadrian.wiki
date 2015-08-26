@@ -85,7 +85,9 @@ output: string
 cells:
   window(array(string)) = []
 action:
-  a.mode(window to fcn(old: array(string) -> array(string)) a.cycle(old, input, <<WINDOW_SIZE>>))
+  a.mode(window to fcn(old: array(string) -> array(string)) {
+    a.cycle(old, input, <<WINDOW_SIZE>>)
+  })
 ''', WINDOW_SIZE=6)
 engine, = PFAEngine.fromJson(pfaDocument)
 
