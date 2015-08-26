@@ -9,7 +9,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
    * **[Tutorial 2](Tutorial-Small-Model-R)**: Building a small model in Aurelius (R)
    * **[Tutorial 3](Tutorial-Inspecting-Model)**: Inspecting a model in PFA-Inspector (commandline)
    * **[Tutorial 4](Tutorial-Executing-Model-in-JVM)**: Executing a model in hadrian-standalone (JVM)
-   * **Basic models** (in Titus PrettyPFA)
+   * **Basic models**: simple examples in Titus PrettyPFA
      * [Association rules](Basic-association-rules)
      * [Baseline models](Basic-baseline-models)
      * [Clustering models](Basic-clustering-models)
@@ -21,6 +21,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Regression](Basic-regression)
      * [Ruleset](Basic-ruleset)
      * [Scorecard](Basic-scorecard)
+   * **[Moving windows](Moving-windows)**: How to add moving windows to your preprocssing.
 
 ### Hadrian (Java/Scala/JVM)
 
