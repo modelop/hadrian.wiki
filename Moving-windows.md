@@ -97,6 +97,146 @@ for x in "hello", "hello", "one", "two", "three", "three", "three", "hello":
 
 ## Jumping event-based windows
 
+A jumping event-based window is like the sliding case, except that we don't need a fancy function like `a.cycle` to do the update. We do, however, need to make this an emit-type engine so that it only returns results when a window is full.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+input: double
+output: double
+cells:
+  window(array(double)) = []
+method: emit
+action:
+  window to fcn(old: array(double) -> array(double)) {
+    if (a.len(old) + 1 > <<WINDOW_SIZE>>) {
+      emit(a.mean(old));
+      new(array(double), input)
+    }
+    else
+      a.append(old, input)
+  }
+''', WINDOW_SIZE=20)
+engine, = PFAEngine.fromJson(pfaDocument)
+
+for actual in range(100):
+    bumpy = actual + random.gauss(0, 5)
+    def emit(smooth):
+        print "{0:6.3f}".format(smooth - actual),
+    engine.emit = emit
+    print "{0:6.3f} ".format(bumpy - actual),
+    engine.action(bumpy)
+    print
+```
+
+If the jumping window were used for preprocsssing, scoring could only take place at the end of each window boundary.
+
 ## Sliding time-based windows
 
+For sliding time-based windows, we have to do the equivalent of `a.cycle` manually, since a library function wouldn't know which field to query.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+types:
+  WindowItem = record(time: double,
+                      x: double,
+                      WindowItem)
+input: WindowItem
+output: double
+cells:
+  window(array(WindowItem)) = []
+action:
+  var updated = window to fcn(old: array(WindowItem) -> array(WindowItem)) {
+    var new = a.append(old, input);
+    while ((a.last(new)["time"]) - (a.head(new)["time"]) > <<WINDOW_WIDTH>>)
+      new = a.tail(new);
+    new
+  };
+  a.mean(a.map(updated, fcn(w: WindowItem -> double) w.x))
+''', WINDOW_WIDTH=1.5)
+engine, = PFAEngine.fromJson(pfaDocument)
+
+for actual in xrange(100):
+    bumpy = actual + random.gauss(0, 5)
+    smooth = engine.action({"time": actual/10.0, "x": bumpy})
+    print "{0:6.3f} {1:6.3f}".format(bumpy - actual, smooth - actual)
+```
+
 ## Jumping time-based windows
+
+Jumping time-based windows case could be implemented two ways: (1) with maximum time differences, as above, and (2) as time-bins, locked to a universal clock. The second case might split a group of points simply because it falls across an arbitrary time division, but it is easier to coordinate as a global standard.
+
+Below is an example with maximum time differences.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+types:
+  WindowItem = record(time: double,
+                      x: double,
+                      WindowItem)
+input: WindowItem
+output: double
+cells:
+  window(array(WindowItem)) = []
+method: emit
+action:
+  window to fcn(old: array(WindowItem) -> array(WindowItem)) {
+    if (a.len(old) > 0  &&  (input["time"]) - (a.head(old)["time"]) > <<WINDOW_WIDTH>>) {
+      emit(a.mean(a.map(old, fcn(w: WindowItem -> double) w.x)));
+      new(array(WindowItem), input)
+    }
+    else
+      a.append(old, input)
+  }
+''', WINDOW_WIDTH=1.5)
+engine, = PFAEngine.fromJson(pfaDocument)
+
+for actual in range(100):
+    bumpy = actual + random.gauss(0, 5)
+    def emit(smooth):
+        print "{0:6.3f}".format(smooth - actual),
+    engine.emit = emit
+    print "{0:6.3f} ".format(bumpy - actual),
+    engine.action({"time": actual/10.0, "x": bumpy})
+    print
+```
+
+And below is an example with a universal time bin.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+types:
+  WindowItem = record(time: double,
+                      x: double,
+                      WindowItem)
+input: WindowItem
+output: double
+cells:
+  window(array(WindowItem)) = []
+method: emit
+action:
+  window to fcn(old: array(WindowItem) -> array(WindowItem)) {
+    if (a.len(old) > 0) {
+      var thisBin = m.round((input["time"]) / <<WINDOW_WIDTH>>);
+      var thatBin = m.round((a.head(old)["time"]) / <<WINDOW_WIDTH>>);
+      if (thisBin != thatBin) {
+        emit(a.mean(a.map(old, fcn(w: WindowItem -> double) w.x)));
+        new(array(WindowItem), input)
+      }
+      else
+        a.append(old, input)
+    }
+    else
+      a.append(old, input)
+  }
+''', WINDOW_WIDTH=1.5)
+engine, = PFAEngine.fromJson(pfaDocument)
+
+for actual in range(100):
+    bumpy = actual + random.gauss(0, 5)
+    def emit(smooth):
+        print "{0:6.3f}".format(smooth - actual),
+    engine.emit = emit
+    print "{0:6.3f} ".format(bumpy - actual),
+    engine.action({"time": actual/10.0, "x": bumpy})
+    print
+```
