@@ -22,6 +22,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Ruleset](Basic-ruleset)
      * [Scorecard](Basic-scorecard)
    * **[Moving windows](Moving-windows)**: How to add moving windows to your preprocssing
+   * **[Segmentation](Segmentation)**: How to subdivide a model into segments
 
 ### Hadrian (Java/Scala/JVM)
 
