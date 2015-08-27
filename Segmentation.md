@@ -15,6 +15,8 @@ Launch a Python prompt and import the following:
 
 ## Benefits of segmented models
 
-Segmentation is a simple way to add flexibility to a model: the space of one or more features is partitioned into segments and submodels are independently trained for each segment. 
+Segmentation is a simple way to add flexibility to a model: the space of one or more features is partitioned into segments and submodels are independently trained for each segment. Since the submodels can be scored independently, they can be distributed to different computers in a cluster, either because the full model is too large for any one computer or because the submodels' parameters can change, and changes among independent processors do not need to be kept consistent across the distributed cluster.
+
+
 
 
