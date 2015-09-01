@@ -96,6 +96,76 @@ You might think the counter should be 1000 because 10 engines each updated it 10
 
 **Any updates to shared, mutable state should be performed in a transaction.**
 
+Here's an example:
 
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+input: null
+output: null
+cells:
+  counter(int, shared: true) = 0
+action:
+  counter to fcn(old: int -> int) old + 1;
+  null
+''')
+
+engines = PFAEngine.fromJson(pfaDocument, multiplicity=10)
+threads = map(EngineThread, engines)
+for t in threads: t.start()
+
+print engines[0].cells["counter"].value
+```
+
+Now the value should be 1000. The transaction function (defined inline here, but it could be a user-defined function) defines a collection of operations that should be treated as atomic: no two transactions are allowed to run at the same time.
+
+## Concurrency issues you would ordinarily have to worry about
+
+In generic programming, the above could be accomplished by locks, put PFA implementations apply the locks for you, behind the scenes. Furthermore, traditional locks wouldn't let any engines read the value while another is writing it: PFA allows any number of engines to read a value at any time, though they may get an old value if it's in the process of a transaction. Read more about PFA concurrency handling [here](http://scoringengine.org/docs/tutorial3/#concurrent-access-of-shared-data).
+
+This kind of blocking of write access in a generic programming language would lead to the possibility of [deadlock](https://en.wikipedia.org/wiki/Deadlock). PFA excludes this possibility by denying the "circular wait" condition: transactions may not initiate other transactions (even through a function call of a function call: the call graph is deeply checked).
+
+Below is an example of a scoring engine that is denied by Titus (as well as Hadrian and any fully-compliant PFA implementation). It should fail with an "inline function in cell-to or pool-to invokes a cell-to" `PFAInitializationError`.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+input: null
+output: null
+cells:
+  resourceA(int, shared: true) = 0;
+  resourceB(int, shared: true) = 0;
+action:
+  resourceA to fcn(a: int -> int) {
+    resourceB to fcn(b: int -> int) b + 1;
+    a + 1;
+  };
+  null
+''')
+```
+
+Here is another, whose circular access goes through several layers of indirection. Now the error should be "inline function in cell-to or pool-to invokes function "u.obfuscate1", which has side-effects".
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+input: null
+output: null
+cells:
+  resourceA(int, shared: true) = 0;
+  resourceB(int, shared: true) = 0;
+action:
+  resourceA to fcn(a: int -> int) {
+    u.obfuscate1();
+    a + 1;
+  };
+  null
+fcns:
+  obfuscate1 = fcn(-> null) u.obfuscate2();
+  obfuscate2 = fcn(-> null) u.obfuscate3();
+  obfuscate3 = fcn(-> null) u.obfuscate4();
+  obfuscate4 = fcn(-> null) {
+    resourceB to fcn(b: int -> int) b + 1;
+    null
+  }
+''')
+```
 
 
