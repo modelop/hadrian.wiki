@@ -16,7 +16,7 @@ Launch a Python prompt and import the following:
 
 ## Running multiple scoring engines simultaneously
 
-As a first illustration, let's make the simplest scoring engine possible (smallest number of bytes in a valid PFA file),
+As a first illustration, let's make a simple scoring engine (incidentally, the smallest possible number of bytes for a valid PFA file),
 
 ```python
 pfaDocument = titus.prettypfa.jsonNode('''
@@ -57,9 +57,9 @@ for t in threads: t.start()
 print output
 ```
 
-These scoring engines ran at the same time, but they didn't conflict because they don't share data. Even if they share the same read-only data, they can't conflict, so our next example should involve mutable state.
+Although the scoring engines ran at the same time, they produced exactly the same output that they would have if run separately. The same would be true if they shared read-only data; we only get into (potential) trouble if multiple scoring engines share mutable state.
 
-## Multiple mutable scoring engines with shared data
+## Multiple scoring engines with shared mutable state
 
 Let's have them share a counter and try to update it.
 
@@ -92,9 +92,11 @@ for t in threads: t.start()
 print engines[0].cells["counter"].value
 ```
 
-You might think the counter should be 1000 because 10 engines each updated it 100 times. (I get a value of about 100-200 with my computer's thread-switching.) The problem is that the "get counter value" and "update counter value" operations can be interleaved, such that a scoring engine's value can be out of date before it add one to it.
+You might think that this counter should reach 1000 because 10 engines each updated it 100 times. (I get values of about 100-200 in subsequent runs with my computer's thread-switching.) The problem is that the "get counter value" and "update counter value" operations can be interleaved, such that a scoring engine's `currentValue` can be out of date before it can add 1 to it.
 
-**Any updates to shared, mutable state should be performed in a transaction.**
+**Any updates to shared, mutable state should be performed in transactions.**
+
+A transaction is a function passed to a cell that takes the old value and returns a new value. The steps involved in the update may be as simple or as complicated as necessary. The purpose of the function is to define the beginning and the end of a set of operations that can't be interrupted.
 
 Here's an example:
 
@@ -116,13 +118,13 @@ for t in threads: t.start()
 print engines[0].cells["counter"].value
 ```
 
-Now the value should be 1000. The transaction function (defined inline here, but it could be a user-defined function) defines a collection of operations that should be treated as atomic: no two transactions are allowed to run at the same time.
+Now the value should be 1000. The transaction function is declared inline in this example, though it could be a named user-defined function (or even a library function, if one is applicable). Transactions are treated as atomic: no two transactions are allowed to operate on the same cell at the same time.
 
 ## Concurrency issues you would ordinarily have to worry about
 
-In generic programming, the above could be accomplished by locks, put PFA implementations apply the locks for you, behind the scenes. Furthermore, traditional locks wouldn't let any engines read the value while another is writing it: PFA allows any number of engines to read a value at any time, though they may get an old value if it's in the process of a transaction. Read more about PFA concurrency handling [here](http://scoringengine.org/docs/tutorial3/#concurrent-access-of-shared-data).
+In a generic programming language, the above could be accomplished by locks, but PFA implementations (like Titus and Hadrian) apply the locks for you. Furthermore, locks in a generic programming language would also block reading, but PFA cell-reading is never blocked; only writing. (This is possible because PFA values are all immutable, so cells are updated by replacement only after the new value is fully constructed. The old value is available for reading throughout the transaction. Read more about PFA concurrency handling [here](http://scoringengine.org/docs/tutorial3/#concurrent-access-of-shared-data).)
 
-This kind of blocking of write access in a generic programming language would lead to the possibility of [deadlock](https://en.wikipedia.org/wiki/Deadlock). PFA excludes this possibility by denying the "circular wait" condition: transactions may not initiate other transactions (even through a function call of a function call: the call graph is deeply checked).
+This kind of write-access blocking would lead to the possibility of [deadlock](https://en.wikipedia.org/wiki/Deadlock) in a generic programming language. PFA excludes this possibility by denying the "circular wait" condition: transactions are not allowed to initiate other transactions (even through a function call of a function call: the call graph is deeply checked).
 
 Below is an example of a scoring engine that is denied by Titus (as well as Hadrian and any fully-compliant PFA implementation). It should fail with an "inline function in cell-to or pool-to invokes a cell-to" `PFAInitializationError`.
 
