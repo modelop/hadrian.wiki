@@ -201,7 +201,77 @@ threads = map(EngineThread, engines)
 for t in threads: t.start()
 ```
 
-Even though no two engines ever wanted to update the same counter in the above example, each write had to wait for the previous to finish.
+Even though no two engines ever wanted to update the same counter in the above example, each write had to wait for the previous to finish. It works, but it doesn't scale to very large maps.
 
+The following example uses a _pool_, which differs from a _cell_ with map type in that it allows concurrent writes to different items in the map. Its behavior is nearly the same: a single scoring engine can't tell the difference, but the global order of operations will differ because they're not forced to be sequential.
 
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+input: string
+output: null
+pools:
+  // difference #1: counters has type int, rather than map(int).
+  counters(int, shared: true) =
+    {"0": 0, "1": 0, "2": 0, "3": 0, "4": 0,
+     "5": 0, "6": 0, "7": 0, "8": 0, "9": 0}
+action:
+  // difference #2: an init value is needed to handle new keys at runtime.
+  counters[input] to fcn(old: int -> int) old + 1 init 0;
+  null
+''')
 
+engines = PFAEngine.fromJson(pfaDocument, multiplicity=10)
+threads = map(EngineThread, engines)
+for t in threads: t.start()
+```
+
+This is why segmentation usually uses pools: if the number of segments is large and the submodels are mutable, a pool of type X will have dramatically better performance than a cell of type map(X). As long as different scoring engines are unlikely to want to write to the same pool item at the same time, they can run in parallel.
+
+## Design considerations for PFA data structures
+
+The above restrictions, especially the rejection of the "circular wait" condition, force the following good practice in data structure design: related parts should be local. That is, if two parts of a data structure must be updated in lock-step, such as the numerator and denominator of some ratio, they should be close to each other in the data structure tree and can never be in different cells or different pool items.
+
+For instance, the following bad practice (common in ad-hoc data analysis code) cannot be implemented in a consistent way.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+input: record(index: int, x: double)
+output: double
+cells:
+  numer(array(double), shared: true) = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  denom(array(double), shared: true) = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+action:
+  numer[input.index] to fcn(old: double -> double) old + input.x;
+  denom[input.index] to fcn(old: double -> double) old + 1.0;
+  numer[input.index] / denom[input.index]
+''')
+```
+
+The numerators can be consistently updated, the denominators can be consistently updated, but there's never any guarantee that the numerators are in sync with the denominators. Another scoring engine may increment the numerators while this scoring engine is still working on the denominators. (At the end of the run, after all operations have been applied, they're consistent, but not necessarily at any point along the way.)
+
+The intended behavior can be implemented by putting the associated numerator items and denominator items close to each other, like this:
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+types:
+  Ratio = record(Ratio, numer: double, denom: double)
+input: record(index: int, x: double)
+output: double
+cells:
+  ratios(array(Ratio), shared: true) = [
+    {numer: 0, denom: 0}, {numer: 0, denom: 0},
+    {numer: 0, denom: 0}, {numer: 0, denom: 0},
+    {numer: 0, denom: 0}, {numer: 0, denom: 0},
+    {numer: 0, denom: 0}, {numer: 0, denom: 0},
+    {numer: 0, denom: 0}, {numer: 0, denom: 0}]
+action:
+  var r = ratios[input.index] to fcn(old: Ratio -> Ratio) {
+    new(Ratio, numer: old.numer + input.x, denom: old.denom + 1.0)
+  };
+  r[input.index, "numer"] / r[input.index, "denom"]
+''')
+```
+
+Now the same transaction includes both the numerator-update and the denominator-update, so it will always be consistent.
+
+This style not only allows us to guarantee consistency, it also encourages the use of named records and fields (good for self-documentation), it encourages the use of functional programming (`a.map`, `a.reduce`, `map.map`, and friends), which makes better use of value-immutability, and it avoids "long distance effects" that plague programs based on synchronized lists.
