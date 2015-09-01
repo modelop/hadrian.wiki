@@ -168,4 +168,40 @@ fcns:
 ''')
 ```
 
+## Granularity of transactions
+
+Even if a transaction operates on a small part of a data structure, such as one item in the "counters" map below, write access to any other part of that data structure has to wait.
+
+```python
+pfaDocument = titus.prettypfa.jsonNode('''
+input: string
+output: null
+cells:
+  counters(map(int), shared: true) =
+    {"0": 0, "1": 0, "2": 0, "3": 0, "4": 0,
+     "5": 0, "6": 0, "7": 0, "8": 0, "9": 0}
+action:
+  counters[input] to fcn(old: int -> int) old + 1;
+  null
+''')
+
+engines = PFAEngine.fromJson(pfaDocument, multiplicity=10)
+
+class EngineThread(threading.Thread):
+    def __init__(self, engine):
+        super(EngineThread, self).__init__()
+        self.engine = engine
+    def run(self):
+        instance = str(self.engine.instance)
+        for i in xrange(100):
+            self.engine.action(instance)
+
+threads = map(EngineThread, engines)
+
+for t in threads: t.start()
+```
+
+Even though no two engines ever wanted to update the same counter in the above example, each write had to wait for the previous to finish.
+
+
 
