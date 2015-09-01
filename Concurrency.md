@@ -32,7 +32,7 @@ and make ten of them.
 engines = PFAEngine.fromJson(pfaDocument, multiplicity=10)
 ```
 
-To run them at the same time, we need to put them into threads. (Don't worry about Python's global interpreter lock: even though this aspect of the Python implementation prevents us from maximizing all processors on a machine, we can still demonstrate concurrency issues.)
+To run them at the same time, we need to put them into threads. (Don't worry about Python's [global interpreter lock](https://wiki.python.org/moin/GlobalInterpreterLock): even though this aspect of the Python implementation prevents us from maximizing all processors on a machine, we can still demonstrate concurrency issues.)
 
 ```python
 output = []
