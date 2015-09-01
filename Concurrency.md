@@ -49,7 +49,7 @@ class EngineThread(threading.Thread):
 threads = map(EngineThread, engines)
 ```
 
-Run them all and look at the output. The exact order of numbers depends on a race condition (which thread ran at which time), but they should be pretty well mixed.
+Run them all and look at the output. The exact order of the numbers in the output depends on a race condition (which thread ran at what time), but they should be pretty well mixed.
 
 ```python
 for t in threads: t.start()
