@@ -20,13 +20,20 @@ A node is represented by a map from attributes to values. Unlike node labels, wh
 
 The type of node is determined by the existence of one (and only one) of the following attributes.
 
-| Name | Description | Type |
-|:-----|:------------|:-----|
-| `file-source` | input is a file handle, which may be a physical file or a named pipe in UNIX | see [File Source](#file-source) below |
+| Name | Description | Other restrictions |
+|:-----|:------------|:-------------------|
+| `file-source` | source is a file handle, which may be a physical file or a named pipe in UNIX | see [File Source](#file-source) below |
+| `pfa-engine` | processor is a PFA scoring engine, which may be an external file or embedded in the topology | see [PFA Engine](#pfa-engine) below |
+| `jar-engine` | processor is Java bytecode in an external JAR | see [JAR Engine](#jar-engine) below |
+| `shell-engine` | processor is an external process, connected through standard input/standard output | see [Shell Engine](#shell-engine) below |
 
 ## File Source
 
-asdf
+## PFA Engine
+
+## JAR Engine
+
+## Shell Engine
 
 
 
