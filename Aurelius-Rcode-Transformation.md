@@ -43,15 +43,35 @@ Aurelius uses the following _subset_ of R's data structures to represent JSON.
 |:-----------------|:----------------|
 | NULL | null |
 | TRUE | true |
-| FALSE | FALSE |
+| FALSE | false |
 | scalar number | number (integer or floating-point) |
 | character vector | string |
 | unnamed list | JSON array (ordered, surrounded in square brackets) |
 | named list | JSON object (unordered pairs in curly brackets) |
 
-
+Note that data frames, environments, and non-scalars (vectors of length > 1) have no equivalent in Aurelius's JSON representation. If the `json` function encounters an unrecognized object, it will raise an error.
 
 # Avro schema specification
+
+All types in PFA are encoded in [Avro schemas](https://avro.apache.org/docs/1.7.7/spec.html), which are also embedded in JSON. You could create type specifications by producing the corresponding JSON in list-of-lists form or you can use the following convenience functions.
+
+| Avro type | Raw list-of-lists | Aurelius expression |
+|:----------|:------------------|:--------------------|
+| null | `"null"` | `avro.null` |
+| boolean | `"boolean"` | `avro.boolean` |
+| int | `"int"` | `avro.int` |
+| long | `"long"` | `avro.long` |
+| float | `"float"` | `avro.float` |
+| double | `"double"` | `avro.double` |
+| string | `"string"` | `avro.string` |
+| bytes | `"bytes"` | `avro.bytes` |
+| array | `{"type": "array", "items": "int"}` | `avro.array(avro.int)` |
+| map | `{"type": "map", "values": "int"}` | `avro.map(avro.int)` |
+| fixed | `{"type": "fixed", "name": "SomeName", "namespace": "com.wowzers", "size": 16}` | `avro.fixed(16, "SomeName", "com.wowzers")` |
+| enum | `{"type": "enum", "name": "SomeName", "namespace": "com.wowzers", "symbols": ["one", "two", "three"]}` | `avro.enum(list("one", "two", "three"), "SomeName", "com.wowzers")` |
+| record | `{"type": "record", "name": "SomeName", "namespace": "com.wowzers", "fields": [{"name": "one", "type": "int"}, {"name": "two", "type": "double"}, {"name": "three", "type": "string"}]}` | `avro.record(list(one = avro.int, two = avro.double, three = avro.string), "SomeName", "com.wowzers")` |
+
+The `name` and `namespace` parameters are optional. If a `name` is not provided, Aurelius will generate a unique name.
 
 # Code transformations
 
