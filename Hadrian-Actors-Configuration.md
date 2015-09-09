@@ -22,7 +22,7 @@ The type of node is determined by the existence of one (and only one) of the fol
 
 | Name | Description | Type |
 |:-----|:------------|:-----|
-| `file-source` | input is a file handle, which may be a physical file or a named pipe in UNIX | see [File Source](#File-Source) below |
+| `file-source` | input is a file handle, which may be a physical file or a named pipe in UNIX | see [File Source](#file-source) below |
 
 ## File Source
 
