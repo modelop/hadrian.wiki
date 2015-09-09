@@ -27,6 +27,8 @@ Every node must have a `node` attribute, which must have one of the following va
 | `jar-engine` | processor is Java bytecode in an external JAR | see [JAR Engine](#jar-engine) |
 | `shell-engine` | processor is an external process, connected through standard input/standard output | see [Shell Engine](#shell-engine) |
 
+Extensions provide entirely new types of sources and processors (rather than additional attributes to the below).
+
 ## File Source
 
 If the `node` is `file-source`, then the other attributes are as follows.
@@ -119,6 +121,13 @@ An internal link has the following attributes.
 | `limitBuffer` | "none" or positive integer | "none" | If a number, set a limit on the number of records that can accumulate in a destination queue before dropping data; used to control peak memory use |
 | `watchMemory` | boolean or "count" | false | If true, generate reports of memory used by data waiting in this queue at runtime; if "count", avoid the potentially expensive memory calculation and just count the number of records |
 
+An external file has the following attributes.
 
+| Name | Type | Required/Default | Description |
+|:-----|:-----|:-----------------|:------------|
+| `file` | string | **required** | Output file name or named pipe |
+| `format` | "avro", "json", or "json+schema" | **required** | Output data format; "json+schema" prints the schema on the first line for future reference |
+| `limitSeconds` | "none" or positive number | "none" | Maximum length of time to write data to this file (for diagnostics) |
+| `limitRecords` | "none" or positive integer | "none" | Maximum number of records to write to this file (for diagnostics) |
 
-
+Extensions provide entirely new types of destinations (rather than additional attributes to the above).
