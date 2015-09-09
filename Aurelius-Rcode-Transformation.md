@@ -70,7 +70,7 @@ All types in PFA are encoded in [Avro schemas](https://avro.apache.org/docs/1.7.
 | fixed | `{"type": "fixed", "name": "SomeName", "namespace": "com.wowzers", "size": 16}` | `avro.fixed(16, "SomeName", "com.wowzers")` |
 | enum | `{"type": "enum", "name": "SomeName", "namespace": "com.wowzers", "symbols": ["one", "two", "three"]}` | `avro.enum(list("one", "two", "three"), "SomeName", "com.wowzers")` |
 | record | `{"type": "record", "name": "SomeName", "namespace": "com.wowzers", "fields": [{"name": "one", "type": "int"}, {"name": "two", "type": "double"}, {"name": "three", "type": "string"}]}` | `avro.record(list(one = avro.int, two = avro.double, three = avro.string), "SomeName", "com.wowzers")` |
-| union | `["null", "int", "string"]` | avro.union(avro.null, avro.int, avro.string) |
+| union | `["null", "int", "string"]` | `avro.union(avro.null, avro.int, avro.string)` |
 
 The `name` and `namespace` parameters are optional. If a `name` is not provided, Aurelius will generate a unique name.
 
