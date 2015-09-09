@@ -107,12 +107,24 @@ The table below shows how each expression is transformed.
 | `some <<- 3` | `{"cell", "to": 3}` | direct cell assignment |
 | `some <<- function(old = avro.int -> avro.int) old + 1` | `{"cell": "some", "to": {"params": [{"old": "int"}], "ret": "int", "do": {"+": ["old", 1]}}` | cell transaction update |
 | `some[thing] <<- function(old = avro.int -> avro.int) old + 1 <- 0` | `{"pool": "some", "path": ["thing"], "to": {"params": [{"old": "int"}], "ret": "int", "do": {"+": ["old", 1]}, "init": 0}` | pool update with initializer |
+| **FIXME** | `{"pool": "some", "del": "thing"}` | remove item from pool |
 | `if (predicate) result` | `{"if": "predicate", "then": "result"}` | if-then |
 | `if (predicate) result else alternate` | `{"if": "predicate", "then": "result", "else": "alternate"}` | if-then-else |
-| `while (predicate) loopbody` | `{"while": "predicate", "do": "loopbody"} | while loop |
+| `while (predicate) loopbody` | `{"while": "predicate", "do": "loopbody"}` | while loop |
 | **FIXME** | `{"do": "loopbody", "until": "posttest"}` | post-test loop |
-| `for (i in start:end) loopbody` | `{"for": {"i": "start"}, "while": {"<=": ["i", "end"]}, "step": {"i": {"+": ["i", 1]}}}` | for loop (special case) |
-
+| `for (i in start:end) loopbody` | `{"for": {"i": "start"}, "while": {"<=": ["i", "end"]}, "step": {"i": {"+": ["i", 1]}}, "do": "loopbody"}` | for loop (special case) |
+| `for (x in myArray) loopbody` | `{"foreach": "x", "in": "myArray", "do": "loopbody"}` | loop over array elements |
+| `for (k.v in myMap) loopbody` | `{"forkey": "k", "forval": "v", "in": "myMap", "do": "loopbody"}` | loop over key-value pairs of map |
+| **FIXME** | `{"cast": "myvar", "cases": [{"as": "int", "named": "x", "do": "x"}, {"as": "string", "named": "x", "do": {"a.len": "x"}}]}` | type-safe down-casting |
+| **FIXME** | `{"upcast": "myvar", "as": "double"}` | up-casting |
+| `if (!is.null(x <- myvar)) result else alternate` | `{"ifnotnull": {"x": "myvar"}, "then": "result", "else": "alternate"}` | type-safe null check |
+| **FIXME** | `{"pack": [{"byte": 12}, {"unsigned short": 12}]}` | serialization to bytes |
+| **FIXME** | `{"unpack": "myvar", "format": [{"x": "byte"}, {"y": "unsigned short"}], "then": "result", "else": "alternate"}` | deserialization from bytes |
+| **FIXME** | `{"doc": "random text"}` | comments in JSON |
+| `stop("some reason")` | `{"error": "some reason"}` | user-defined error |
+| `try(expression)` | `{"try": "expression"}` | catch exceptions and return null instead |
+| `log("message")` | `{"log": "message"}` | write to log file (if any) |
+| `print("message")` | |
 
 # Non-code elements
 
