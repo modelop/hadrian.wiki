@@ -1,10 +1,10 @@
 # Overview
 
-PFA is produced by Aurelius in four stages: (1) a model is converted into a list-of-lists data structure, (2) code is written in R syntax and wrapped in `expression`, (3) `pfa.config` gathers all pieces of the scoring engine and produces a list-of-lists corresponding to the final PFA file, (4) `json` converts the list-of-lists to a serialized JSON string or output file.
+PFA is produced by Aurelius in four stages: (1) a model is converted into a list-of-lists data structure, (2) code is written in R syntax and wrapped in `expression`, (3) `pfa.config` gathers all pieces of the scoring engine and produces a list-of-lists corresponding to the final PFA file, and (4) `json` converts the list-of-lists to a serialized JSON string or output file.
 
 At no point does Aurelius check the validity of the resulting PFA file; use Hadrian, Titus, or Titus-in-Aurelius (`pfa.engine`) for this crucial test.
 
-The "code written in R syntax" cannot use arbitrary R functions. Only unary and binary operators (e.g. `+`, `-`, `==`, `<`, which are functions in R and PFA) are automatically converted to their counterparts. Functions called in prefix notation (e.g. `log(x)`, `print(x)`) must use PFA functions. Moreover, indexes, if used, start at zero (PFA convention), not one (R convention).
+The "code written in R syntax" cannot use arbitrary R functions. Only unary and binary operators (e.g. `+`, `-`, `==`, `<`, which are functions in R and PFA) are automatically converted to their counterparts. Functions called in prefix notation (e.g. `log(x)`, `print(x)`) must use PFA function names. Moreover, indexes, if used, start at zero (PFA convention), not one (R convention).
 
 Some valid R syntax is "overloaded" with new meanings to supply information needed by PFA, such as type annotations. For instance, a function must be notated like this:
 
@@ -25,7 +25,7 @@ print(json(pfaExpression))
 [1] {"if": {"<": ["x", 5]}, "then": 0, "else" 1}
 ```
 
-to hard-code a `threshold` in the PFA expression.
+to hard-code a `threshold` in the PFA expression. The replacement is assumed to already be in list-of-lists format, so if you're substituting code, convert it with `pfa.expr` first. (The number `5` in this example is so simple that its list-of-lists format is also `5`. Note that strings in PFA's list-of-lists are `list("hello")` rather than `"hello"` to avoid confusion with a variable named `hello`.)
 
 Any type annotations encountered in the R code are treated as R expressions, evaluated immediately. For instance,
 
@@ -33,9 +33,23 @@ Any type annotations encountered in the R code are treated as R expressions, eva
 pfaExpression <- pfa.expr(quote(new(type(), "[]")))
 ```
 
-calls the `type()` function to generate an Avro schema. Think of R-to-PFA as compilation: a compiler evaluates types during compilation and generates code that evaluates values at runtime. The same is true in the R-to-PFA conversion.
+calls the `type()` function to generate the type annotation in list-of-lists format. Think of the R-to-PFA process as compilation: a compiler evaluates types during compilation and generates code that evaluates values at runtime. The same is true in the R-to-PFA conversion.
 
 # JSON as lists-of-lists
+
+Aurelius uses the following _subset_ of R's data structures to represent JSON.
+
+| R data structure | JSON equivalent |
+|:-----------------|:----------------|
+| NULL | null |
+| TRUE | true |
+| FALSE | FALSE |
+| scalar number | number (integer or floating-point) |
+| character vector | string |
+| unnamed list | JSON array (ordered, surrounded in square brackets) |
+| named list | JSON object (unordered pairs in curly brackets) |
+
+
 
 # Avro schema specification
 
