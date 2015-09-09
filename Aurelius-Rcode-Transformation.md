@@ -82,11 +82,20 @@ The table below shows how each expression is transformed.
 
 | R code | PFA equivalent | Interpretation |
 |:-------|:---------------|:---------------|
-| `12`, `3.14` | `12`, `3.14` | literal numbers |
-| `"hello"` | `{"string": "hello"}` | literal string |
 | `NULL`, `TRUE`, `FALSE` | `null`, `true`, `false` | literal null and boolean |
-| `function(. = avro.int) { 3.14 }` | `{"params": [], "ret": "int", "do": 3.14}` | Zero-parameter function |
-| `function(x = avro.int -> avro.double) { x + 0.1 }` | `{"params": [{"x": "int"}], "ret": "double", "do": {"+": ["x", 0.1]}}` | General function |
+| `12`, `3.14` | `12`, `3.14` | literal numbers |
+| `new(avro.double, 3)` | `{"double": 3} | ensure floating-point |
+| `"hello"` | `{"string": "hello"}` | literal string |
+| `new(avro.array(avro.int), "[]")` | `{"type": {"type": "array", "items": "int"}, "value": []}` | complex literal from JSON string |
+| **FIXME** | `{"base64": "AH9AJhY="}` | literal Base64 |
+| `myvar` | `"myvar"` | variable reference |
+|         | `{"cell": "myvar"}` | cell reference |
+|         | `{"pool": "myvar"}` | pool reference |
+|         | `{"fcn": "myvar"}` | function reference |
+| `new(avro.array(avro.int), x, y, z)` | `{"type": {"type": "array", "items": "int"}, "new": ["x", "y", "z"]}` | create array from variables |
+| `new(avro.map(avro.int), field1 = x, field2 = y)` | `{"type": {"type": "map", "values": "int"}, "new": {"field1": "x", "field2": "y"}}` | create map or record from variables |
+| `function(. = avro.int) { 3.14 }` | `{"params": [], "ret": "int", "do": 3.14}` | zero-parameter function |
+| `function(x = avro.int -> avro.double) { x + 0.1 }` | `{"params": [{"x": "int"}], "ret": "double", "do": {"+": ["x", 0.1]}}` | general function |
 
 
 
