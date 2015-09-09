@@ -98,9 +98,9 @@ The table below shows how each expression is transformed.
 | `{ 1; 2; 3 }` | `{"do": [1, 2, 3]}` | grouping or limiting scope (returns value of last expression) |
 | `x <- 3` | `{"let": {"x": 3}}` | initial assignment |
 |          | `{"set": {"x": 3}}` | subsequent reassignment |
-| `some[thing]` or `some[[thing]]` | `{"attr": "some", "path": ["thing"]}` | dereferencing |
-|                 | `{"cell": "some", "path": ["thing"]}` | if "some" is a cell |
-|                 | `{"pool": "some", "path": ["thing"]}` | if "some" is a pool |
+| `some[thing]` or `some[[thing]]` | `{"attr": "some", "path": ["thing"]}` | dereferencing variable |
+|                 | `{"cell": "some", "path": ["thing"]}` | dereferencing cell |
+|                 | `{"pool": "some", "path": ["thing"]}` | dereferencing pool |
 | `function(. = avro.int) { 3.14 }` | `{"params": [], "ret": "int", "do": 3.14}` | zero-parameter function |
 | `function(x = avro.int -> avro.double) { x + 0.1 }` | `{"params": [{"x": "int"}], "ret": "double", "do": {"+": ["x", 0.1]}}` | general function |
 | `some <<- 3` | `{"cell", "to": 3}` | direct cell assignment |
