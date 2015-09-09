@@ -40,6 +40,24 @@ If the `node` is `file-source`, then the other attributes are as follows.
 
 ## PFA Engine
 
+If the `node` is `pfa-engine`, then the other attributes are as follows.
+
+| Name | Type | Required/Default | Description |
+|:-----|:-----|:-----------------|:------------|
+| `pfa` | string or embedded PFA | **required** | If a string, the string is interpreted as a file name or URL for loading the PFA document. Otherwise, this is taken to be a literal PFA document embedded within the topology. |
+| `options` | map | empty map | If provided, override the PFA file's options with a given set |
+| `multiplicity` | positive integer | 1 | If greater than 1, produce a suite of scoring engines that share data |
+| `saveState` | [see below](#save-state) | null | Configures PFA to make intermittent snapshots |
+| `watchMemory` | boolean | false | If true, generate reports of used memory at runtime |
+| `destinations` | [destinations](#destinations) | empty list | Where to send the results |
+
+### Save State
+
+| Name | Type | Required/Default | Description |
+|:-----|:-----|:-----------------|:------------|
+| `baseName` | string | **required** | Prefix for all output snapshot files |
+| `freqSeconds` | null or positive integer | null | If positive integer _N_, save the files every _N_ seconds; if null, do not save files |
+
 ## JAR Engine
 
 ## Shell Engine
