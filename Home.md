@@ -84,7 +84,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 **Aurelius** is a toolkit for generating PFA in the **R programming language**. It focuses on porting models to PFA from their R equivalents. To validate or execute scoring engines, Aurelius sends them to Titus through [rPython](https://cran.r-project.org/web/packages/rPython/index.html) (so both must be installed).
 
    * Complete API reference
-   * R-to-PFA code reference
+   * [R-to-PFA code reference](Aurelius-Rcode-Transformation)
    * Converting R models
      * glm
      * glmnet
