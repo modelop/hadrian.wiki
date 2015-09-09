@@ -30,10 +30,11 @@ to hard-code a `threshold` in the PFA expression. The replacement is assumed to 
 Any type annotations encountered in the R code are treated as R expressions, evaluated immediately. For instance,
 
 ```R
-pfaExpression <- pfa.expr(quote(new(type(), "[]")))
+gettype <- function() avro.array(avro.int)
+pfaExpression <- pfa.expr(quote(new(gettype(), "[]")))
 ```
 
-calls the `type()` function to generate the type annotation in list-of-lists format. Think of the R-to-PFA process as compilation: a compiler evaluates types during compilation and generates code that evaluates values at runtime. The same is true in the R-to-PFA conversion.
+calls the `gettype()` function to generate the type annotation in list-of-lists format. Think of the R-to-PFA process as compilation: a compiler evaluates types during compilation and generates code that evaluates values at runtime. The same is true in the R-to-PFA conversion.
 
 # JSON as lists-of-lists
 
