@@ -98,8 +98,7 @@ The table below shows how each expression is transformed.
 | `{ 1; 2; 3 }` | `{"do": [1, 2, 3]}` | grouping or limiting scope (returns value of last expression) |
 | `x <- 3` | `{"let": {"x": 3}}` | initial assignment |
 |          | `{"set": {"x": 3}}` | subsequent reassignment |
-| `some[thing]` | `{"attr": "some", "path": ["thing"]}` | dereferencing |
-| `some[[thing]]` | |
+| `some[thing]` or `some[[thing]]` | `{"attr": "some", "path": ["thing"]}` | dereferencing |
 |                 | `{"cell": "some", "path": ["thing"]}` | if "some" is a cell |
 |                 | `{"pool": "some", "path": ["thing"]}` | if "some" is a pool |
 | `function(. = avro.int) { 3.14 }` | `{"params": [], "ret": "int", "do": 3.14}` | zero-parameter function |
