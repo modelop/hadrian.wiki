@@ -48,7 +48,7 @@ If the `node` is `pfa-engine`, then the other attributes are as follows. The inp
 | `options` | map | empty map | If provided, override the PFA file's options with a given set |
 | `multiplicity` | positive integer | 1 | If greater than 1, produce a suite of scoring engines that share data |
 | `saveState` | [see below](#save-state) | null | Configures PFA to make intermittent snapshots |
-| `watchMemory` | boolean | false | If true, generate reports of used memory at runtime |
+| `watchMemory` | boolean | false | If true, generate reports of memory used by this engine's cells and pools at runtime |
 | `destinations` | [destinations](#destinations) | empty list | Where to send the results |
 
 ### Save State
@@ -108,6 +108,16 @@ If the `node` is `shell-engine`, then the other attributes are as follows. If th
 
 ## Destinations
 
+The format for configuring destinations is the same for all nodes. The destinations is a list of maps with one of the following formats: (a) internal link, (b) external file, or (c) extended output.
+
+An internal link has the following attributes.
+
+| Name | Type | Required/Default | Description |
+|:-----|:-----|:-----------------|:------------|
+| `to` | string | **required** | Label of node where the output should be sent |
+| `hashKeys` | list of strings | empty list | Keys in the data record used to determine which instance of a multiplicity group to send the record to: data with the same hash key values are always sent to the same instance |
+| `limitBuffer` | "none" or positive integer | "none" | If a number, set a limit on the number of records that can accumulate in a destination queue before dropping data; used to control peak memory use |
+| `watchMemory` | boolean or "count" | false | If true, generate reports of memory used by data waiting in this queue at runtime; if "count", avoid the potentially expensive memory calculation and just count the number of records |
 
 
 
