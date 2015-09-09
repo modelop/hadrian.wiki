@@ -40,7 +40,7 @@ If the `node` is `file-source`, then the other attributes are as follows.
 
 ## PFA Engine
 
-If the `node` is `pfa-engine`, then the other attributes are as follows. The input and output schemas are drawn from the PFA file or embedded PFA, so no input/output attributes are necessary at this level.
+If the `node` is `pfa-engine`, then the other attributes are as follows. The input and output schemas are drawn from the PFA file or embedded PFA, so no input/output attributes are necessary at this level. PFA engines may have method = map, emit, or fold. Multiple outputs from an emit engine will _all_ be passed on to the destination.
 
 | Name | Type | Required/Default | Description |
 |:-----|:-----|:-----------------|:------------|
@@ -60,7 +60,7 @@ If the `node` is `pfa-engine`, then the other attributes are as follows. The inp
 
 ## JAR Engine
 
-If the `node` is `jar-engine`, then the other attributes are as follows. If the external code violates input/output schema expectations, a runtime error will ensue.
+If the `node` is `jar-engine`, then the other attributes are as follows. If the external code violates input/output schema expectations, a runtime error will ensue. JAR engines can only emulate method = map type engines.
 
 | Name | Type | Required/Default | Description |
 |:-----|:-----|:-----------------|:------------|
@@ -93,6 +93,18 @@ The external code should expect and produce the following types. This choice of 
 | union | `Any` |
 
 ## Shell Engine
+
+If the `node` is `shell-engine`, then the other attributes are as follows. If the external code violates input/output schema expectations, a runtime error will ensue. Shell engines may emulate method = map or emit, since any lines of standard output are passed on to the destination. Standard error from the process is sent to the Hadrian-Actors logfile.
+
+| Name | Type | Required/Default | Description |
+|:-----|:-----|:-----------------|:------------|
+| `cmd` | list of strings | **required** | Command to start the external process |
+| `dir` | null or string | null | Initial working directory |
+| `env` | map of strings | empty map | Initial environment variables |
+| `input` | [Avro](https://avro.apache.org/docs/1.7.7/spec.html) | **required** | Expected schema, passed to the command as lines of JSON on standard input |
+| `output` | [Avro](https://avro.apache.org/docs/1.7.7/spec.html) | **required** | Expected schema, obtained from the command as lines of JSON on standard output |
+| `multiplicity` | positive integer | 1 | Number of subprocesses to fork |
+| `destinations` | [destinations](#destinations) | empty list | Where to send the results |
 
 ## Destinations
 
