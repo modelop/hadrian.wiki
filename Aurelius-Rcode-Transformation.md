@@ -132,9 +132,9 @@ The `pfa.config` function wraps up everything involved in a scoring engine into 
 
 | Name | Type | Description |
 |:-----|:-----|:------------|
-| input **(required)** | Avro list-of-lists | input schema |
-| output **(required)** | Avro list-of-lists | output schema |
-| action **(required)** | R expression | what the scoring engine does for each input |
+| input | Avro list-of-lists | input schema **(required)** |
+| output | Avro list-of-lists | output schema **(required)** |
+| action | R expression | what the scoring engine does for each input **(required)** |
 | name | string | optional name |
 | method | "map", "emit", "fold" | general behavior |
 | begin | R expression | what the scoring engine does at startup |
@@ -151,10 +151,22 @@ The `pfa.config` function wraps up everything involved in a scoring engine into 
 | options | JSON object as list-of-lists | implementation-specific compilation/runtime options that can be overridden by the executable environment |
 | env | R environment | R variables used for substituting unknown symbols |
 
+The `pfa.cell` function wraps up everything needed to describe a PFA cell (global variable). Its parameters are the following.
 
-`pfa.cell`, `pfa.pool`
+| Name | Type | Default | Description |
+|:-----|:-----|:--------|:------------|
+| type | Avro as list-of-lists | **(required)** | data type of the global variable |
+| init | JSON as list-of-lists | **(required)** | initial value, usually from a converted R model |
+| source | "embedded", "json" | "embedded" | if "embedded", init is the actual value; if "json", init is a URL pointing to a file containing the actual value |
+| shared | logical | FALSE | if TRUE, share the global variable across linked scoring engines |
+| rollback | logical | FALSE | if TRUE, roll back the global variable if processing a record raises an uncaught exception |
 
+The `pfa.pool` function wraps up everything needed to describe a PFA pool (global environment: a mutable map of variables). Its parameters are the following.
 
-
-
-
+| Name | Type | Default | Description |
+|:-----|:-----|:--------|:------------|
+| type | Avro as list-of-lists | **(required)** | data type of the environment |
+| init | JSON as list-of-lists | **(required)** | initial value, usually from a converted R model, always a JSON object (named list) |
+| source | "embedded", "json" | "embedded" | if "embedded", init is the actual value; if "json", init is a URL pointing to a file containing the actual value |
+| shared | logical | FALSE | if TRUE, share the environment across linked scoring engines |
+| rollback | logical | FALSE | if TRUE, roll back the environment if processing a record raises an uncaught exception |
