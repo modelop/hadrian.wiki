@@ -10,30 +10,41 @@ The topology language can be extended by programs that include the Hadrian-Actor
 
 # Configuration language
 
-A Hadrian-Actors topology may be expressed as JSON or YAML. No special YAML features are used (YAML files are converted into JSON before processing). In this documentation, I refer to JSON objects (sets of key-value pairs) as "maps" and JSON arrays (ordered sequences) as "lists".
+A Hadrian-Actors topology may be expressed as JSON or YAML. No special YAML features are used (YAML files are converted into JSON before processing). In this documentation, I refer to JSON objects (sets of key-value pairs) as "maps" and JSON arrays (ordered sequences) as "lists". Primitive types are "string", "number", "boolean", and "null". Schemas follow the [Avro specification](https://avro.apache.org/docs/1.7.7/spec.html).
 
 The top level of a configuration file is a map from user-supplied node labels to node configuration blocks. You may have as many nodes as you wish, and nodes do not need to be connected to anything (though they're not useful unless they are).
 
 ## Nodes
 
-A node is represented by a map from attributes to values. Unlike node labels, which may be any string, node attributes must be one of the built-in or extended name-type combinations.
+A node is represented by a map from attributes to values. Unlike node labels, which may be any string, node attributes must be one of the built-in or extended name, allowed value combinations.
 
-The type of node is determined by the existence of one (and only one) of the following attributes.
+Every node must have a `node` attribute, which must have one of the following values.
 
-| Name | Description | Other restrictions |
-|:-----|:------------|:-------------------|
-| `file-source` | source is a file handle, which may be a physical file or a named pipe in UNIX | see [File Source](#file-source) below |
-| `pfa-engine` | processor is a PFA scoring engine, which may be an external file or embedded in the topology | see [PFA Engine](#pfa-engine) below |
-| `jar-engine` | processor is Java bytecode in an external JAR | see [JAR Engine](#jar-engine) below |
-| `shell-engine` | processor is an external process, connected through standard input/standard output | see [Shell Engine](#shell-engine) below |
+| Value | Description | Details |
+|:------|:------------|:--------|
+| `file-source` | source is a file handle, which may be a physical file or a named pipe in UNIX | see [File Source](#file-source) |
+| `pfa-engine` | processor is a PFA scoring engine, which may be an external file or embedded in the topology | see [PFA Engine](#pfa-engine) |
+| `jar-engine` | processor is Java bytecode in an external JAR | see [JAR Engine](#jar-engine) |
+| `shell-engine` | processor is an external process, connected through standard input/standard output | see [Shell Engine](#shell-engine) |
 
 ## File Source
+
+If the `node` is `file-source`, then the other attributes are as follows.
+
+| Name | Type | Required/Default | Description |
+|:-----|:-----|:-----------------|:------------|
+| `fileName` | string | **required** | Name of the external file or named pipe |
+| `type` | [Avro](https://avro.apache.org/docs/1.7.7/spec.html) | **required** | How to interpret the data (verified at startup or cast at runtime) |
+| `format` | string | **required** | "avro" for Avro input data and "json" for JSON-object-per-line data |
+| `destinations` | [destinations](#destinations) | empty list | Where to send the data |
 
 ## PFA Engine
 
 ## JAR Engine
 
 ## Shell Engine
+
+## Destinations
 
 
 
