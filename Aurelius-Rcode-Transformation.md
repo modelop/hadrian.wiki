@@ -55,8 +55,8 @@ Note that data frames, environments, and non-scalars (vectors of length > 1) hav
 
 All types in PFA are encoded in [Avro schemas](https://avro.apache.org/docs/1.7.7/spec.html), which are also embedded in JSON. You could create type specifications by producing the corresponding JSON in list-of-lists form or you can use the following convenience functions.
 
-| Avro type | Raw list-of-lists | Aurelius expression |
-|:----------|:------------------|:--------------------|
+| Avro type | JSON | Aurelius generator |
+|:----------|:-----|:-------------------|
 | null | `"null"` | `avro.null` |
 | boolean | `"boolean"` | `avro.boolean` |
 | int | `"int"` | `avro.int` |
@@ -70,8 +70,31 @@ All types in PFA are encoded in [Avro schemas](https://avro.apache.org/docs/1.7.
 | fixed | `{"type": "fixed", "name": "SomeName", "namespace": "com.wowzers", "size": 16}` | `avro.fixed(16, "SomeName", "com.wowzers")` |
 | enum | `{"type": "enum", "name": "SomeName", "namespace": "com.wowzers", "symbols": ["one", "two", "three"]}` | `avro.enum(list("one", "two", "three"), "SomeName", "com.wowzers")` |
 | record | `{"type": "record", "name": "SomeName", "namespace": "com.wowzers", "fields": [{"name": "one", "type": "int"}, {"name": "two", "type": "double"}, {"name": "three", "type": "string"}]}` | `avro.record(list(one = avro.int, two = avro.double, three = avro.string), "SomeName", "com.wowzers")` |
+| union | `["null", "int", "string"]` | avro.union(avro.null, avro.int, avro.string) |
 
 The `name` and `namespace` parameters are optional. If a `name` is not provided, Aurelius will generate a unique name.
 
 # Code transformations
+
+R code passed to `pfa.expr` must be wrapped in [R's `quote` function](https://stat.ethz.ch/R-manual/R-devel/library/base/html/substitute.html) and R code passed to arguments of `pfa.config` must be wrapped in [R's `expression` function](https://stat.ethz.ch/R-manual/R-devel/library/base/html/expression.html). The `quote` function only takes a single expression, but `expression` takes any number of expressions as comma-separated arguments. (Remember to put commas in the top level of your code!) The `quote` and `expression` functions are needed to keep R from evaluating the code right away.
+
+The table below shows how each expression is transformed.
+
+| R code | PFA equivalent | Interpretation |
+|:-------|:---------------|:---------------|
+| `12`, `3.14` | `12`, `3.14` | literal numbers |
+| `"hello"` | `{"string": "hello"}` | literal string |
+| `NULL`, `TRUE`, `FALSE` | `null`, `true`, `false` | literal null and boolean |
+| `function(. = avro.int) { 3.14 }` | `{"params": [], "ret": "int", "do": 3.14}` | Zero-parameter function |
+| `function(x = avro.int -> avro.double) { x + 0.1 }` | `{"params": [{"x": "int"}], "ret": "double", "do": {"+": ["x", 0.1]}}` | General function |
+
+
+
+# Non-code elements
+
+`pfa.cell`, `pfa.pool`
+
+
+
+
 
