@@ -18,9 +18,15 @@ The top level of a configuration file is a map from user-supplied node labels to
 
 A node is represented by a map from attributes to values. Unlike node labels, which may be any string, node attributes must be one of the built-in or extended name-type combinations.
 
+The type of node is determined by the existence of one (and only one) of the following attributes.
 
+| Name | Description | Type |
+|:-----|:------------|:-----|
+| `file-source` | input is a file handle, which may be a physical file or a named pipe in UNIX | see [File Source](#File-Source) below |
 
+## File Source
 
+asdf
 
 
 
