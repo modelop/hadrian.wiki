@@ -40,7 +40,7 @@ If the `node` is `file-source`, then the other attributes are as follows.
 
 ## PFA Engine
 
-If the `node` is `pfa-engine`, then the other attributes are as follows.
+If the `node` is `pfa-engine`, then the other attributes are as follows. The input and output schemas are drawn from the PFA file or embedded PFA, so no input/output attributes are necessary at this level.
 
 | Name | Type | Required/Default | Description |
 |:-----|:-----|:-----------------|:------------|
@@ -59,6 +59,38 @@ If the `node` is `pfa-engine`, then the other attributes are as follows.
 | `freqSeconds` | null or positive integer | null | If positive integer _N_, save the files every _N_ seconds; if null, do not save files |
 
 ## JAR Engine
+
+If the `node` is `jar-engine`, then the other attributes are as follows. If the external code violates input/output schema expectations, a runtime error will ensue.
+
+| Name | Type | Required/Default | Description |
+|:-----|:-----|:-----------------|:------------|
+| `jar` | string | **required** | File name or URL for loading the external JAR |
+| `className` | string | **required** | Fully qualified class within the external JAR |
+| `input` | [Avro](https://avro.apache.org/docs/1.7.7/spec.html) | **required** | Expected schema, see [Data Transformations](#data-transformations) below |
+| `output` | [Avro](https://avro.apache.org/docs/1.7.7/spec.html) | **required** | Expected schema, see [Data Transformations](#data-transformations) below |
+| `multiplicity` | positive integer | 1 | Number of instances to make of this class |
+| `destinations` | [destinations](#destinations) | empty list | Where to send the results |
+
+### Data transformations
+
+The external code should expect and produce the following types. This choice of types strongly favors code written in Scala over code written in Java, though it's not an absolute requirement.
+
+| Avro type | Scala type |
+|:----------|:-----------|
+| null | `AnyRef` with value `null` |
+| boolean | primitive `Boolean` |
+| int | primitive `Int` |
+| long | primitive `Long` |
+| float | primitive `Float` |
+| double | primitive `Double` |
+| bytes | `Array[Byte]` |
+| string | `String` |
+| fixed | `Array[Byte]` (of the appropriate length) |
+| enum | `String` (of an appropriate value) |
+| array | `Vector` (Scala immutable) |
+| map | `Map` (Scala immutable) |
+| record | case class in the JAR with a fully-qualified name that matches the Avro name of the record and constructor arguments/fields in the same order as in the Avro record |
+| union | `Any` |
 
 ## Shell Engine
 
