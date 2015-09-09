@@ -84,7 +84,7 @@ The table below shows how each expression is transformed.
 |:-------|:---------------|:---------------|
 | `NULL`, `TRUE`, `FALSE` | `null`, `true`, `false` | literal null and boolean |
 | `12`, `3.14` | `12`, `3.14` | literal numbers |
-| `new(avro.double, 3)` | `{"double": 3} | ensure floating-point |
+| `new(avro.double, 3)` | `{"double": 3}` | ensure floating-point |
 | `"hello"` | `{"string": "hello"}` | literal string |
 | `new(avro.array(avro.int), "[]")` | `{"type": {"type": "array", "items": "int"}, "value": []}` | complex literal from JSON string |
 | **FIXME** | `{"base64": "AH9AJhY="}` | literal Base64 |
@@ -92,10 +92,21 @@ The table below shows how each expression is transformed.
 |         | `{"cell": "myvar"}` | cell reference |
 |         | `{"pool": "myvar"}` | pool reference |
 |         | `{"fcn": "myvar"}` | function reference |
+| `anyfunc()`, `anyfunc(x)` | `{"anyfunc": []}`, `{"anyfunc": ["x"]}` | function calls |
 | `new(avro.array(avro.int), x, y, z)` | `{"type": {"type": "array", "items": "int"}, "new": ["x", "y", "z"]}` | create array from variables |
 | `new(avro.map(avro.int), field1 = x, field2 = y)` | `{"type": {"type": "map", "values": "int"}, "new": {"field1": "x", "field2": "y"}}` | create map or record from variables |
+| `{ 1; 2; 3 }` | `{"do": [1, 2, 3]}` | grouping or limiting scope (returns value of last expression) |
+| `x <- 3` | `{"let": {"x": 3}}` | initial assignment |
+|          | `{"set": {"x": 3}}` | subsequent reassignment |
+| `some[thing]` | `{"attr": "some", "path": ["thing"]}` | dereferencing |
+| `some[[thing]]` | |
+|                 | `{"cell": "some", "path": ["thing"]}` | if "some" is a cell |
+|                 | `{"pool": "some", "path": ["thing"]}` | if "some" is a pool |
 | `function(. = avro.int) { 3.14 }` | `{"params": [], "ret": "int", "do": 3.14}` | zero-parameter function |
 | `function(x = avro.int -> avro.double) { x + 0.1 }` | `{"params": [{"x": "int"}], "ret": "double", "do": {"+": ["x", 0.1]}}` | general function |
+| `some <<- 3` | `{"cell", "to": 3}` | direct cell assignment |
+| `some <<- function(old = avro.int -> avro.int) old + 1` | `{"cell": "some", "to": {"params": [{"old": "int"}], "ret": "int", "do": {"+": ["old", 1]}}` | cell transaction update |
+| `some[thing] <<- function(old = avro.int -> avro.int) old + 1 <- 0` | `{"pool": "some", "path": ["thing"], "to": {"params": [{"old": "int"}], "ret": "int", "do": {"+": ["old", 1]}, "init": 0}` | pool update with initializer |
 
 
 
