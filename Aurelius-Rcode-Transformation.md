@@ -105,7 +105,8 @@ The table below shows how each expression is transformed.
 | `function(. = avro.int) { 3.14 }` | `{"params": [], "ret": "int", "do": 3.14}` | zero-parameter function |
 | `function(x = avro.int -> avro.double) { x + 0.1 }` | `{"params": [{"x": "int"}], "ret": "double", "do": {"+": ["x", 0.1]}}` | general function |
 | `some <<- 3` | `{"cell", "to": 3}` | direct cell assignment |
-|              | `{"pool", "to": 3}` | direct pool assignment |
+| `some[thing] <<- 3` | `{"cell", "path": ["thing"], "to": 3}` | direct cell structure assignment |
+|                     | `{"pool", "path": ["thing"], "to": 3}` | direct pool structure assignment |
 | `some <<- function(old = avro.int -> avro.int) old + 1` | `{"cell": "some", "to": {"params": [{"old": "int"}], "ret": "int", "do": {"+": ["old", 1]}}` | cell transaction update |
 | `some[thing] <<- function(old = avro.int -> avro.int) old + 1 <- 0` | `{"pool": "some", "path": ["thing"], "to": {"params": [{"old": "int"}], "ret": "int", "do": {"+": ["old", 1]}, "init": 0}` | pool transaction update with initializer |
 | **FIXME** | `{"pool": "some", "del": "thing"}` | remove item from pool |
