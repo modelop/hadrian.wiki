@@ -128,6 +128,30 @@ The table below shows how each expression is transformed.
 
 # Non-code elements
 
+The `pfa.config` function wraps up everything involved in a scoring engine into one PFA file. Its parameters are the following.
+
+| Name | Type | Description |
+|:-----|:-----|:------------|
+| input **(required)** | Avro list-of-lists | input schema |
+| output **(required)** | Avro list-of-lists | output schema |
+| action **(required)** | R expression | what the scoring engine does for each input |
+| name | string | optional name |
+| method | "map", "emit", "fold" | general behavior |
+| begin | R expression | what the scoring engine does at startup |
+| end | R expression | what the scoring engine does at shutdown |
+| fcns | named list of R expressions, each encoding one function | user-defined functions available to action, begin, end, and merge |
+| zero | JSON as list-of-lists | initial tally for method = "fold" |
+| merge | R expression | what the scoring engine does to combine intermediate results from distributed folds |
+| cells | named list of PFA cells (see below) | global variables |
+| pools | named list of PFA pools (see below) | global environments |
+| randseed | integer | seed controlling _all_ random numbers in the scoring engine |
+| doc | string | optional documentation for the PFA file |
+| version | integer | optional version number for the PFA file |
+| metadata | named list of strings | optional parameters that are machine-mineable |
+| options | JSON object as list-of-lists | implementation-specific compilation/runtime options that can be overridden by the executable environment |
+| env | R environment | R variables used for substituting unknown symbols |
+
+
 `pfa.cell`, `pfa.pool`
 
 
