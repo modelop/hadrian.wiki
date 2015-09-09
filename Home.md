@@ -43,7 +43,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
        * Usage as a model producer: snapshot and Aurelius
      * hadrian-gae: Java servlet that runs PFA as a service in Google App Engine or any servlet container, such as Tomcat, JBoss, or WildFly: this is the backend for [scoringengine.org](http://scoringengine.org/)
      * hadrian-actors: actor-based network of interacting PFA scoring engines: use this for building data pipelines in a JVM
-       * Workflow configuration language
+       * [Workflow configuration language](Hadrian-Actors-Configuration)
 
 <br clear="right">
 
