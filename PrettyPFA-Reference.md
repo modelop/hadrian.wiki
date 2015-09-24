@@ -328,7 +328,7 @@ float | `{"float": 3.14}` | `float(3.14)`
 double | `{"double": 3.14}` | `double(3.14)`
 string | `{"string": "hello"}` | `string("hello")`
 bytes (in Base64) | `{"bytes": "aGVsbG8="}` | `bytes("aGVsbG8=")`
-anything else | `{"type": {"type": "array", "items": "int"}, "json": [1, 2, 3]}` | `json(array(int), [1, 2, 3])`
+anything else | `{"type": {"type": "array", "items": "int"}, "value": [1, 2, 3]}` | `json(array(int), [1, 2, 3])`
 
 The `json` function takes a type as its first argument and a (loosely interpreted) JSON value as its second.  It can only be used to create constants.
 
