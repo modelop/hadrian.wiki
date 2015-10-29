@@ -21,6 +21,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Regression](Basic-regression)
      * [Ruleset](Basic-ruleset)
      * [Scorecard](Basic-scorecard)
+     * [Gaussian Process](Basic-gaussian-process)
    * **[Moving windows](Moving-windows)**: How to add moving windows to your preprocessing
    * **[Segmentation](Segmentation)**: How to subdivide a model into segments
    * **[Concurrency](Concurrency)**: Running multiple scoring engines simultaneously

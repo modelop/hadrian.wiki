@@ -1,4 +1,4 @@
-# Basic clustering models
+# Basic Gaussian Process
 
 ## Before you begin...
 
@@ -58,7 +58,7 @@ y_pred = gp.predict(x_pred)
 
 In PFA, we use the [`model.reg.gaussianProcess`](http://dmg.org/pfa/docs/library/#fcn:model.reg.gaussianProcess) function from the regression library, which coincidentally has the same signature as interpolation functions like `interp.linear`. This is so that the same training set can be used for interpolation or for a Gaussian Process, which is like a fancy interpolation.
 
-The choice of "squared exponential" kernel corresponds to [`m.kernel.rbf`](http://dmg.org/pfa/docs/library/#fcn:m.kernel.rbf) in PFA. This function was introduced (and named) for use in SVM models, but it can be used anywhere. Even the metrics from the [`metric.*` library](http://dmg.org/pfa/docs/library/#lib:metric), or user-defined functions, are fair game.
+The choice of "squared exponential" kernel corresponds to [`m.kernel.rbf`](http://dmg.org/pfa/docs/library/#fcn:m.kernel.rbf) in PFA. This function was introduced (and named) for use in SVM models, but it can be used anywhere. Even the metrics from the [`metric.*`](http://dmg.org/pfa/docs/library/#lib:metric) library, or user-defined functions, are fair game.
 
 First, make a skeleton PFA document (in PrettyPFA) with all code applied but no model parameters.
 
@@ -98,7 +98,7 @@ for xi, yi in zip(x_pred, y_pred):
 
 ## Adding uncertainties to the training data
 
-In Scikit-Learn, we add uncertainties to the training data by introducing a "nugget," another array whose value is (uncertainty in y / y)^2.
+In Scikit-Learn, we add uncertainties to the training data by introducing a "nugget," another array whose value is (uncertainty in y / y)**2.
 
 ```python
 def f(x):
