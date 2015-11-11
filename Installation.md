@@ -12,7 +12,7 @@ Hadrian has these coordinates:
 
   * **Group id:** com.opendatagroup
   * **Artifact id:** hadrian
-  * **Version:** 0.7.1
+  * **Version:** 0.8.1
 
 in this repository: http://repository.opendatagroup.com/maven
 
@@ -21,7 +21,7 @@ In Maven, you can add Hadrian by including the following in your pom.xml's `<dep
     <dependency>
       <groupId>com.opendatagroup</groupId>
       <artifactId>hadrian</artifactId>
-      <version>0.7.1</version>
+      <version>0.8.1</version>
     </dependency>
 
 and the following in its `<repositories>` section (create one if necessary):
@@ -37,15 +37,14 @@ If you are using a different build system than Maven, use these coordinates in y
 
 ### Case 2: You want to use pre-built JAR files for one of the Hadrian containers
 
-The latest Hadrian version is 0.7.1. The latest JAR files can be found [here](http://opendatagroup.github.io/hadrian/jars-0.7.1/). In particular, use
+The latest Hadrian version is 0.8.1. The latest JAR files and sources can be found [here](https://github.com/opendatagroup/hadrian/releases/tag/0.8.1). In particular, use
 
-   * [hadrian-standalone-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-standalone-0.7.1-jar-with-dependencies.jar) to run PFA and Jython (Antinous) scoring engines on a commandline through standard input and standard output.
-   * [hadrian-standalone-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-standalone-0.7.1-exclude-antinous.jar) to run PFA only on a commandline (35 MB smaller; no Jython libraries).
-   * [hadrian-mr-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-mr-0.7.1-jar-with-dependencies.jar) to run PFA and Jython in Hadoop map-reduce.
-   * [hadrian-mr-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-mr-0.7.1-exclude-antinous.jar) to run PFA only in Hadoop map-reduce.
-   * [hadrian-actors-0.7.1-jar-with-dependencies.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-actors-0.7.1-jar-with-dependencies.jar) to run PFA and Jython in an actor-based workflow.
-   * [hadrian-actors-0.7.1-exclude-antinous.jar](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-actors-0.7.1-exclude-antinous.jar) to run PFA only in an actor-based workflow.
-   * [hadrian-gae-war-0.7.1.war](http://opendatagroup.github.io/hadrian/jars-0.7.1/hadrian-gae-war-0.7.1.war) to run PFA only in a Java servlet or Google App Engine.
+   * [hadrian-standalone-0.8.1-jar-with-dependencies.jar](https://github.com/opendatagroup/hadrian/releases/download/0.8.1/hadrian-standalone-0.8.1-jar-with-dependencies.jar) to run PFA and Jython (Antinous) scoring engines on a commandline through standard input and standard output.
+   * [hadrian-standalone-0.8.1-exclude-antinous.jar](https://github.com/opendatagroup/hadrian/releases/download/0.8.1/hadrian-standalone-0.8.1-exclude-antinous.jar) to run PFA only on a commandline (35 MB smaller; no Jython libraries).
+   * [hadrian-mr-0.8.1-jar-with-dependencies.jar](https://github.com/opendatagroup/hadrian/releases/download/0.8.1/hadrian-mr-0.8.1-jar-with-dependencies.jar) to run PFA and Jython in Hadoop map-reduce.
+   * [hadrian-mr-0.8.1-exclude-antinous.jar](https://github.com/opendatagroup/hadrian/releases/download/0.8.1/hadrian-mr-0.8.1-exclude-antinous.jar) to run PFA only in Hadoop map-reduce.
+   * [hadrian-actors-0.8.1.jar](https://github.com/opendatagroup/hadrian/releases/download/0.8.1/hadrian-actors-0.8.1.jar) to run PFA and Jython in an actor-based workflow.
+   * [hadrian-gae-0.8.1.war](https://github.com/opendatagroup/hadrian/releases/download/0.8.1/hadrian-gae-0.8.1.war) to run PFA only in a Java servlet or Google App Engine.
 
 ### Case 3: You want to recompile Hadrian
 
@@ -63,7 +62,7 @@ Navigate to the `hadrian` directory and run `mvn clean install`. Once that finis
 
 ### Case 4: You want to install Titus in Python
 
-Either [clone](https://github.com/opendatagroup/hadrian.git) or fork the [Hadrian repository](https://github.com/opendatagroup/hadrian). Make sure you have Python 2 installed (most operating systems and distributions do) as well as Python's Setuptools (e.g. by `sudo apt-get install python-setuptools` on Ubuntu). Navigate to the `titus` directory and run
+Either [clone](https://github.com/opendatagroup/hadrian.git) or fork the [Hadrian repository](https://github.com/opendatagroup/hadrian). Make sure you have Python 2.6 or 2.7 installed (most operating systems and distributions do) as well as Python's Setuptools (e.g. by `sudo apt-get install python-setuptools` on Ubuntu). Navigate to the `titus` directory and run
 
     sudo python setup.py install
 
@@ -92,11 +91,11 @@ If the installation failed with a complaint about `"python < 3.0"`, remove that 
 
 Download the latest package
 
-   * [aurelius_0.7.1.tar.gz](http://opendatagroup.github.io/hadrian/jars-0.7.1/aurelius_0.7.1.tar.gz)
+   * [aurelius_0.8.1.tar.gz](https://github.com/opendatagroup/hadrian/releases/download/0.8.1/aurelius_0.8.1.tar.gz)
 
 and install it in your R library with
 
-    R CMD INSTALL aurelius_0.7.1.tar.gz
+    R CMD INSTALL aurelius_0.8.1.tar.gz
 
 Now you should be able to
 
