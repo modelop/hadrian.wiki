@@ -99,3 +99,81 @@ engine, = PFAEngine.fromJson(pfaDocument)
 for point in dataset:
     print "{0:70s} -> {1}".format(point, engine.action(point))
 ```
+
+## Streaming clusters
+
+PFA is ordinarily used for making predictions from a fixed model because it describes a single-pass procedure. (The logic for multiple iterations on a dataset would be contained in the program that _runs_ the PFA, not the PFA itself.) Thus, the usual mode is to perform k-means or hierarchical clustering on a training dataset (which requires iterations) and then apply the resulting model to classify new data, as shown in the sections above.
+
+However, it is also possible to update clusters on the fly on a sliding window. The `model.cluster.*` library contains methods for seeding and updating clusters. The approach is to apply one k-means iteration to a window of data every time the window increments. Most of the data in that window is unchanged from one step to the next, so this procedure is similar to iteration, apart from the old data points that fall off one end of the window and new data points that are added to the other.
+
+The YAML file below describes a PFA engine based on this technique. (The subset of YAML used is equivalent to JSON, but easier to read, and it allows comments.)
+
+```yaml
+# input: get a 2D vector
+input: {type: array, items: double}
+
+# output: emit the current state of the clusters
+output:
+  type: array
+  items:
+    type: record
+    name: Cluster
+    fields:
+      - {name: center, type: {type: array, items: double}}
+
+# keep track of the dataset (window of size 100) and the clusters (initially empty)
+cells:
+  window:
+    type: {type: array, items: {type: array, items: double}}
+    init: []
+  clusters:
+    type: {type: array, items: Cluster}
+    init: []
+
+# for each input vector, apply this action...
+method: emit
+action:
+  # first, put the datum into the circular buffer (maintained by the a.cycle function)
+  - cell: window
+    to:
+      params: [{x: {type: array, items: {type: array, items: double}}}]
+      ret: {type: array, items: {type: array, items: double}}
+      do: {a.cycle: [x, input, 100]}
+
+  # next, update the clusters if the window has more than 100 entries
+  - if: {">=": [{a.len: {cell: window}}, 100]}
+    then:
+      emit:
+        cell: clusters
+        to:
+          params: [{oldClusters: {type: array, items: Cluster}}]
+          ret: {type: array, items: Cluster}
+          do:
+            if: {"==": [{a.len: oldClusters}, 0]}
+
+            # if there are no clusters yet, randomly select three data points to use as seeds
+            then:
+              model.cluster.randomSeeds:
+                - {cell: window}
+                - 3
+                - params: [{i: int}, {vec: {type: array, items: double}}]
+                  ret: Cluster
+                  do:
+                    new: {center: vec}
+                    type: Cluster
+
+            # if clusters already exist, apply one k-means iteration every time the window slides one place
+            # also, include the old centers in the mean with as much weight as the new window (100.0)
+            else:
+              model.cluster.kmeansIteration:
+                - {cell: window}
+                - oldClusters
+                - {fcnref: metric.simpleEuclidean}
+                - params: [{data: {type: array, items: {type: array, items: double}}}, {cluster: Cluster}]
+                  ret: Cluster
+                  do: {model.cluster.updateMean: [data, cluster, 100.0]}
+```
+
+The plot below shows what this looks like. Black points are data in the windows, which clearly belong to three clusters, and after a burn-in period (100 events), cluster centers are randomly seeded and then updated.
+
+
