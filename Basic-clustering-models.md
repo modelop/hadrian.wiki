@@ -109,10 +109,10 @@ However, it is also possible to update clusters on the fly on a sliding window. 
 The YAML file below describes a PFA engine based on this technique. (The subset of YAML used is equivalent to JSON, but easier to read, and it allows comments.)
 
 ```yaml
-# input: get a 2D vector
+# Input: get a 2D vector.
 input: {type: array, items: double}
 
-# output: emit the current state of the clusters
+# Output: emit the current state of the clusters.
 output:
   type: array
   items:
@@ -121,7 +121,7 @@ output:
     fields:
       - {name: center, type: {type: array, items: double}}
 
-# keep track of the dataset (window of size 100) and the clusters (initially empty)
+# Keep track of the dataset (window of size 100) and the clusters (initially empty).
 cells:
   window:
     type: {type: array, items: {type: array, items: double}}
@@ -130,17 +130,18 @@ cells:
     type: {type: array, items: Cluster}
     init: []
 
-# for each input vector, apply this action...
+# For each input vector, apply this action...
 method: emit
 action:
-  # first, put the datum into the circular buffer (maintained by the a.cycle function)
+  # First, put the datum into the circular buffer (maintained by the a.cycle
+  # function).
   - cell: window
     to:
       params: [{x: {type: array, items: {type: array, items: double}}}]
       ret: {type: array, items: {type: array, items: double}}
       do: {a.cycle: [x, input, 100]}
 
-  # next, update the clusters if the window has more than 100 entries
+  # Next, update the clusters if the window has more than 100 entries.
   - if: {">=": [{a.len: {cell: window}}, 100]}
     then:
       emit:
@@ -151,7 +152,8 @@ action:
           do:
             if: {"==": [{a.len: oldClusters}, 0]}
 
-            # if there are no clusters yet, randomly select three data points to use as seeds
+            # If there are no clusters yet, randomly select three data points
+            # to use as seeds.
             then:
               model.cluster.randomSeeds:
                 - {cell: window}
@@ -162,8 +164,9 @@ action:
                     new: {center: vec}
                     type: Cluster
 
-            # if clusters already exist, apply one k-means iteration every time the window slides one place
-            # also, include the old centers in the mean with as much weight as the new window (100.0)
+            # If clusters already exist, apply one k-means iteration every time
+            # the window slides one place. Also, include the old centers in the
+            # mean with as much weight as the new window (100.0).
             else:
               model.cluster.kmeansIteration:
                 - {cell: window}
@@ -176,4 +179,4 @@ action:
 
 The plot below shows what this looks like. Black points are data in the windows, which clearly belong to three clusters, and after a burn-in period (100 events), cluster centers are randomly seeded and then updated.
 
-
+<img src="https://github.com/opendatagroup/hadrian/wiki/images/streaming_clusters.gif">
