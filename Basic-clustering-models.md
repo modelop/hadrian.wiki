@@ -180,6 +180,8 @@ action:
                   do: {model.cluster.updateMean: [data, cluster, 100.0]}
 ```
 
-The plot below shows what this looks like. Black points are data in the windows, which clearly belong to three clusters, and after a burn-in period (100 events), cluster centers are randomly seeded and then updated.  (If the animation has stopped, reload this page or open the image in a new tab.)
+The plot below shows what this looks like. Black points are data in the windows, which clearly belong to three clusters, and after a burn-in period (100 events), cluster centers (red cross-hairs) are randomly seeded and then updated.
+
+If the animation has stopped, reload this page or open the image in a new tab.
 
 <img src="https://github.com/opendatagroup/hadrian/wiki/images/streaming_clusters.gif">
