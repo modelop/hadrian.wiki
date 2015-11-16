@@ -173,7 +173,9 @@ action:
                 - {cell: window}
                 - oldClusters
                 - {fcnref: metric.simpleEuclidean}
-                - params: [{data: {type: array, items: {type: array, items: double}}}, {cluster: Cluster}]
+                - params:
+                    - {data: {type: array, items: {type: array, items: double}}}
+                    - {cluster: Cluster}
                   ret: Cluster
                   do: {model.cluster.updateMean: [data, cluster, 100.0]}
 ```
