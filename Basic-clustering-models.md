@@ -121,7 +121,8 @@ output:
     fields:
       - {name: center, type: {type: array, items: double}}
 
-# Keep track of the dataset (window of size 100) and the clusters (initially empty).
+# Keep track of the dataset (window of size 100) and the clusters (initially
+# empty).
 cells:
   window:
     type: {type: array, items: {type: array, items: double}}
@@ -177,6 +178,6 @@ action:
                   do: {model.cluster.updateMean: [data, cluster, 100.0]}
 ```
 
-The plot below shows what this looks like. Black points are data in the windows, which clearly belong to three clusters, and after a burn-in period (100 events), cluster centers are randomly seeded and then updated.
+The plot below shows what this looks like. Black points are data in the windows, which clearly belong to three clusters, and after a burn-in period (100 events), cluster centers are randomly seeded and then updated.  (If the animation has stopped, reload this page or open the image in a new tab.)
 
 <img src="https://github.com/opendatagroup/hadrian/wiki/images/streaming_clusters.gif">
