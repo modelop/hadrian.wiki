@@ -10,7 +10,7 @@ Launch a Python prompt and import `PFAEngine` to verify the installation:
     Type "help", "copyright", "credits" or "license" for more information.
     >>> from titus.genpy import PFAEngine
 
-And download the [Iris dataset](https://github.com/opendatagroup/hadrian/wiki/data/iris.csv).
+Also download the [Iris dataset](https://github.com/opendatagroup/hadrian/wiki/data/iris.csv).
 
 ## Small model
 
