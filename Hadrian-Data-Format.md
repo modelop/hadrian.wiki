@@ -4,28 +4,28 @@ However, data has to be represented in some form for processing by PFA functions
 
 | Avro type | Hadrian's internal format |
 |:----------|:--------------------------|
-| null | `null` Java Object (`AnyRef`) |
-| boolean | `java.lang.Boolean` |
-| int | `java.lang.Integer` |
-| long | `java.lang.Long` |
-| float | `java.lang.Float` |
-| double | `java.lang.Double` |
-| string | Java `String` |
+| null | `null` Java [Object](http://docs.oracle.com/javase/7/docs/api/java/lang/Object.html) ([`AnyRef`](http://www.scala-lang.org/api/current/#scala.AnyRef)) |
+| boolean | [`java.lang.Boolean`](http://docs.oracle.com/javase/7/docs/api/java/lang/Boolean.html) |
+| int | [`java.lang.Integer`](http://docs.oracle.com/javase/7/docs/api/java/lang/Integer.html) |
+| long | [`java.lang.Long`](http://docs.oracle.com/javase/7/docs/api/java/lang/Long.html) |
+| float | [`java.lang.Float`](http://docs.oracle.com/javase/7/docs/api/java/lang/Float.html) |
+| double | [`java.lang.Double`](http://docs.oracle.com/javase/7/docs/api/java/lang/Double.html) |
+| string | Java [`String`](http://docs.oracle.com/javase/7/docs/api/java/lang/String.html) |
 | bytes | Java array of bytes |
-| array | `com.opendatagroup.hadrian.data.PFAArray[T]` |
-| map | `com.opendatagroup.hadrian.data.PFAMap[T]` |
-| record | subclass of `com.opendatagroup.hadrian.data.PFARecord` |
-| fixed | subclass of `com.opendatagroup.hadrian.data.PFAFixed` |
-| enum | subclass of `com.opendatagroup.hadrian.data.PFAEnumSymbols` |
+| array | [`com.opendatagroup.hadrian.data.PFAArray[T]`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.PFAArray) |
+| map | [`com.opendatagroup.hadrian.data.PFAMap[T]`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.PFAMap) |
+| record | subclass of [`com.opendatagroup.hadrian.data.PFARecord`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.PFAMap) |
+| fixed | subclass of [`com.opendatagroup.hadrian.data.PFAFixed`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.PFAFixed) |
+| enum | subclass of [`com.opendatagroup.hadrian.data.PFAEnumSymbols`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.PFAEnumSymbols) |
 | union | Java Object (`AnyRef`) |
 
-Input to a scoring engine's `action` method must be of this form, and output from that method will be of this form. This is not the format that the Avro library produces when you deserialize an Avro file (Hadrian uses a custom `org.apache.avro.specific.SpecificData` called `com.opendatagroup.hadrian.data.PFASpecificData`). However, it is a format that can be passed directly to the Avro library to serialize an Avro file.
+Input to a scoring engine's `action` method must be of this form, and output from that method will be of this form. This is not the format that the Avro library produces when you deserialize an Avro file (Hadrian uses a custom [`org.apache.avro.specific.SpecificData`](https://avro.apache.org/docs/1.7.7/api/java/org/apache/avro/specific/SpecificData.html) called [`com.opendatagroup.hadrian.data.PFASpecificData`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.PFASpecificData)). However, it is a format that can be passed directly to the Avro library to serialize an Avro file.
 
 ### Specialized subclasses
 
-Three of the above, `PFARecord`, `PFAFixed`, and `PFAEnumSymbols` are compiled specifically for each PFA engine class. (If you run `PFAEngine.fromJson` with `multiplicity > 1`, all of the scoring engines returned share the same class; if you run `PFAEngine.fromJson` multiple times, the scoring engines belong to different classes.) You must use the right subclass. Since these subclasses are compiled at runtime, they must be accessed through a special `ClassLoader`.
+Three of the above, `PFARecord`, `PFAFixed`, and `PFAEnumSymbols` are compiled specifically for each PFA engine class. (If you run the `fromJson` method of [`com.opendatagroup.hadrian.jvmcompiler.PFAEngine`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine$) with `multiplicity > 1`, all of the scoring engines returned share the same class; if you run it multiple times, the scoring engines belong to different classes.) You must use the right subclass. Since these subclasses are compiled at runtime, they must be accessed through a special [`java.lang.ClassLoader`](http://docs.oracle.com/javase/7/docs/api/java/lang/ClassLoader.html).
 
-Here is an example of creating a `PFARecord` for a given `engine` (of class `com.opendatagroup.hadrian.jvmcompiler.PFAEngine`) and a `recordType` (of class `com.opendatagroup.hadrian.datatype.AvroRecord`). Assume that the fields of this record have already been converted into the appropriate types and are stored, in field order, in an array of Objects called `fieldData`.
+Here is an example of creating a `PFARecord` for a given `engine` (of class [`com.opendatagroup.hadrian.jvmcompiler.PFAEngine`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine)) and a `recordType` (of class [`com.opendatagroup.hadrian.datatype.AvroRecord`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.datatype.AvroRecord)). Assume that the fields of this record have already been converted into the appropriate types and are stored, in field order, in an array of Objects called `fieldData`.
 
 ```scala
 val recordTypeName = recordType.fullName
@@ -37,7 +37,7 @@ constructor.newInstance(fieldData)
 
 Only the last line needs to be executed at runtime; the rest can be saved from an initialization phase. In fact, calling `constructor.setAccessible(true)` can speed up `constructor.newInstance(fieldData)` by skipping access checks at runtime.
 
-Here is an example of creating a `PFAFixed` from a given `engine` (of class `PFAEngine`) and a `fixedType` (of class `com.opendatagroup.hadrian.datatype.AvroFixed`). Assume that the data is stored as an array of byte primitives called `bytesData`.
+Here is an example of creating a `PFAFixed` from a given `engine` (of class `PFAEngine`) and a `fixedType` (of class [`com.opendatagroup.hadrian.datatype.AvroFixed`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.datatype.AvroFixed)). Assume that the data is stored as an array of byte primitives called `bytesData`.
 
 ```scala
 val fixedTypeName = fixedType.fullName
@@ -47,7 +47,7 @@ val constructor = subclass.getConstructor(classOf[Array[Byte]])
 constructor.newInstance(bytesData)
 ```
 
-Here is an example of creating a `PFAEnumSymbol` from a given `engine` (of class `PFAEngine`) and an `enumType` (of class `com.opendatagroup.hadrian.datatype.AvroEnum`). Assume that the data is given as a string called `symbolName`.
+Here is an example of creating a `PFAEnumSymbol` from a given `engine` (of class `PFAEngine`) and an `enumType` (of class [`com.opendatagroup.hadrian.datatype.AvroEnum`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.datatype.AvroEnum)). Assume that the data is given as a string called `symbolName`.
 
 ```scala
 val enumTypeName = enumType.fullName
@@ -60,14 +60,14 @@ constructor.newInstance(enumType.schema, symbolName)
 
 ### Container types: array and map
 
-`PFAArray[T]` and `PFAMap[T]` are templated classes that satisfy Java's `java.util.List[T]` and `java.util.Map[String, T]` interfaces, though most methods raise `UnsupportedOperationException`. They are backed by Scala collections, `Vector[T]` and `Map[String, T]`. The normal way to create a `PFAArray[T]` or `PFAMap[T]` is with a given vector `v` or map `m`:
+`PFAArray[T]` and `PFAMap[T]` are templated classes that satisfy Java's `java.util.List[T]` and `java.util.Map[String, T]` interfaces, though most methods raise [`UnsupportedOperationException`](http://docs.oracle.com/javase/7/docs/api/java/lang/UnsupportedOperationException.html). They are backed by Scala collections, [`Vector[T]`](http://www.scala-lang.org/api/current/#scala.collection.immutable.Vector) and [`Map[String, T]`](http://www.scala-lang.org/api/current/#scala.collection.immutable.Map). The normal way to create a `PFAArray[T]` or `PFAMap[T]` is with a given vector `v` or map `m`:
 
 ```scala
 PFAArray.fromVector(v)
 PFAMap.fromMap(m)
 ```
 
-However, they can also be constructed using in-place operations using the Java interfaces (`sizeHint` is an integer hint for preallocation and `arrayType`, `mapType` are instances of `com.opendatagroup.hadrian.datatype.AvroArray` and `com.opendatagroup.hadrian.datatype.AvroMap`):
+However, they can also be constructed using in-place operations using the Java interfaces (`sizeHint` is an integer hint for preallocation and `arrayType`, `mapType` are instances of [`com.opendatagroup.hadrian.datatype.AvroArray`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.datatype.AvroArray) and [`com.opendatagroup.hadrian.datatype.AvroMap`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.datatype.AvroMap)):
 
 ```scala
 val array = PFAArray.empty(sizeHint, arrayType.schema)
@@ -79,14 +79,14 @@ map.put(key1, value1)
 map.put(key2, value2)
 ```
 
-To get a usable collection, call the `array.toVector` or `map.toMap` methods. In the building phase, `PFAArray[T]` and `PFAMap[T]` are backed by `scala.collection.mutable.Builder[T, Vector[T]]` and `scala.collection.mutable.Builder[(String, T), Map[String, T]]` for performance when progressively accumulating data. Once `array.toVector` or `map.toMap` has been called, they are backed by collections. The `array.toVector` and `map.toMap` operations should be considered rapid because they're already lazy-cached.
+To get a usable collection, call the `array.toVector` or `map.toMap` methods. In the building phase, `PFAArray[T]` and `PFAMap[T]` are backed by [`scala.collection.mutable.Builder[T, Vector[T]]`](http://www.scala-lang.org/api/current/#scala.collection.mutable.Builder) and [`scala.collection.mutable.Builder[(String, T), Map[String, T]]`](http://www.scala-lang.org/api/current/#scala.collection.mutable.Builder) for performance when progressively accumulating data. Once `array.toVector` or `map.toMap` has been called, they are backed by collections. The `array.toVector` and `map.toMap` operations should be considered rapid because they're already lazy-cached.
 
 Note that `PFAArray[T]` takes primitive types `T` for booleans (`Boolean`), integers (`Int`), longs (`Long`), floats (`Float`), and doubles (`Double`), but `PFAMap[T]` takes boxed primitive types `T` for booleans (`java.lang.Boolean`), integers (`java.lang.Integer`), longs (`java.lang.Long`), floats (`java.lang.Float`), and doubles (`java.lang.Double`). These quirks were forced by the way that the Avro library loads data.
 
-Additionally, `PFAArray[T]` has a mutable `metadata` field (of type `Map[String, Any]`) for optimizations. Some data mining models run faster if their input data are organized differently from a flat list. For instance, `model.neighbor.nearestK` can be optimized by storing the training dataset as a KD-tree, rather than a list. With the `lib.model.neighbor.nearestK.kdtree` option set to `true`, Hadrian will build the KD-tree and attach it to the `PFAArray[T]` as `metadata`. On subsequent calls, `model.neighbor.nearestK` will search the tree, rather than the array, replacing an O(n) algorithm with an O(log(n)) one. This is safe from inconsistencies because arrays are immutable in PFA.
+Additionally, `PFAArray[T]` has a mutable `metadata` field (of type `Map[String, Any]`) for optimizations. Some data mining models run faster if their input data are organized differently from a flat list. For instance, [`model.neighbor.nearestK`](http://dmg.org/pfa/docs/library/#fcn:model.neighbor.nearestK) can be optimized by storing the training dataset as a KD-tree, rather than a list. With the `lib.model.neighbor.nearestK.kdtree` option set to `true`, Hadrian will build the KD-tree and attach it to the `PFAArray[T]` as `metadata`. On subsequent calls, `model.neighbor.nearestK` will search the tree, rather than the array, replacing an O(n) algorithm with an O(log(n)) one. This is safe from inconsistencies because arrays are immutable in PFA.
 
 ### Example translators
 
-Hadrian has a few built-in translator routines, which translate data from a form appropriate for one engine class to another engine class (`com.opendatagroup.hadrian.data.PFADataTranslator`), from data deserialized by the Avro library to data appropriate for an engine class (`com.opendatagroup.hadrian.data.AvroDataTranslator`), and to and from Scala code (`com.opendatagroup.hadrian.data.ScalaDataTranslator`). All three minimize the effort needed to translate at runtime by saving constructors and skipping unnecessary translations (for example, from `java.lang.Integer` to `java.lang.Integer` or arrays of these, etc.).
+Hadrian has a few built-in translator routines, which translate data from a form appropriate for one engine class to another engine class ([`com.opendatagroup.hadrian.data.PFADataTranslator`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.PFADataTranslator)), from data deserialized by the Avro library to data appropriate for an engine class ([`com.opendatagroup.hadrian.data.AvroDataTranslator`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.AvroDataTranslator)), and to and from Scala code ([`com.opendatagroup.hadrian.data.ScalaDataTranslator`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.ScalaDataTranslator)). All three minimize the effort needed to translate at runtime by saving constructors and skipping unnecessary translations (for example, from `java.lang.Integer` to `java.lang.Integer` or arrays of these, etc.).
 
-Antinous also has translator routines, which translate from PFA to Jython (`com.opendatagroup.antinous.translate.PFAToJythonDataTranslator`), the reverse (`com.opendatagroup.antinous.translate.JythonToPFADataTranslator`), and data deserialized by the Avro library to Jython (`com.opendatagroup.antinous.translate.AvroToJythonDataTranslator`). They follow the same pattern as Hadrian's translators, but additionally have to deal with the problem of grafting the Avro type system onto Python's built-in type system.
+Antinous also has translator routines, which translate from PFA to Jython ([`com.opendatagroup.antinous.translate.PFAToJythonDataTranslator`](https://github.com/opendatagroup/hadrian/blob/0.8.1/antinous/src/main/scala/com/opendatagroup/antinous/translate.scala#L74)), the reverse ([`com.opendatagroup.antinous.translate.JythonToPFADataTranslator`](https://github.com/opendatagroup/hadrian/blob/0.8.1/antinous/src/main/scala/com/opendatagroup/antinous/translate.scala#L407)), and data deserialized by the Avro library to Jython ([`com.opendatagroup.antinous.translate.AvroToJythonDataTranslator`](https://github.com/opendatagroup/hadrian/blob/0.8.1/antinous/src/main/scala/com/opendatagroup/antinous/translate.scala#L244)). They follow the same pattern as Hadrian's translators, but additionally have to deal with the problem of grafting the Avro type system onto Python's built-in type system.
