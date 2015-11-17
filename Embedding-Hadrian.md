@@ -356,12 +356,12 @@ Now the output of sbt run should be:
 
    * Many Hadrian wrappers should load multiple instances of a PFA engine and parallelize them. The parallelization technique varies from one environment to another, but multiple engines are produced with
 
-```scala
-val engines = PFAEngine.fromJson(new FileInputStream(pfaEngineName),
-                                 multiplicity = numberOfEngines)
-```
+     ```scala
+     val engines = PFAEngine.fromJson(new FileInputStream(pfaEngineName),
+                                      multiplicity = numberOfEngines)
+     ```
 
-(Drop the `.head` and now `engines` has type `Seq[PFAEngine]`.)
+     (Drop the `.head` and now `engines` has type `Seq[PFAEngine]`.)
 
    * You may want to add a choice of serialization/deserialization methods, or pass data with no serialization whatsoever. For instance, Antinous exchanges PFA data with Jython, in which each element is transformed, but not serialized.
 
