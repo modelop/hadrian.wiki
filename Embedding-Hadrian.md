@@ -43,6 +43,107 @@ Run `sbt` in the `minihadrian` directory (close and restart it if it had been ru
 
 ### Adding a PFA engine reader
 
+Add command-line argument handling and load a PFA file in `minihadrian.scala`:
+
+```scala
+import java.io.FileInputStream
+import com.opendatagroup.hadrian.jvmcompiler.PFAEngine
+
+object MiniHadrian {
+  def main(args: Array[String]) {
+    // read command-line arguments
+    val Array(pfaEngineName, inputDataName, outputDataName) = args
+
+    // load the PFA file into a scoring engine
+    val engine = PFAEngine.fromJson(new FileInputStream(pfaEngineName)).head
+
+    // print something about it to the screen
+    engine.callGraph("(action)").foreach(println)
+  }
+}
+```
+
+Then re-run it in sbt:
+
+    > run simpleIrisModel.pfa iris.csv results.csv
+    [info] Compiling 1 Scala source to /tmp/minihadrian/target/scala-2.10/classes...
+    [info] Running MiniHadrian simpleIrisModel.pfa iris.csv results.csv
+    model.tree.simpleWalk
+    model.tree.simpleTest
+    attr
+    cell
+    new (object)
+    let
+    (string)
+    [success] Total time: 10 s, completed Nov 17, 2015 3:17:01 PM
+
+If you see this, then your MiniHadrian is loading the PFA file (and telling you which functions the `action` method would call, if we called it).
+
+### Running the PFA engine on input data
+
+Now add code to evaluate the model for each input data record, printing the results to the screen.
+
+```scala
+import java.io.FileInputStream
+import com.opendatagroup.hadrian.jvmcompiler.PFAEngine
+
+object MiniHadrian {
+  def main(args: Array[String]) {
+    // read command-line arguments
+    val Array(pfaEngineName, inputDataName, outputDataName) = args
+
+    // load the PFA file into a scoring engine
+    val engine = PFAEngine.fromJson(new FileInputStream(pfaEngineName)).head
+
+    // make an iterator for the input data
+    val inputData = engine.csvInputIterator(new FileInputStream(inputDataName))
+
+    // run the engine over the input data
+    while (inputData.hasNext)
+      println(engine.action(inputData.next()))
+
+  }
+}
+```
+
+and re-run it in sbt (same arguments, longer output).
+
+### Writing to the output file
+
+Now add the output code:
+
+```scala
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import com.opendatagroup.hadrian.jvmcompiler.PFAEngine
+
+object MiniHadrian {
+  def main(args: Array[String]) {
+    // read command-line arguments
+    val Array(pfaEngineName, inputDataName, outputDataName) = args
+
+    // load the PFA file into a scoring engine
+    val engine = PFAEngine.fromJson(new FileInputStream(pfaEngineName)).head
+
+    // make an iterator for the input data
+    val inputData = engine.csvInputIterator(new FileInputStream(inputDataName))
+
+    // make an appender for the output data
+    val outputData = engine.csvOutputDataStream(new FileOutputStream(outputDataName))
+
+    // run the engine over the input data
+    while (inputData.hasNext)
+      outputData.append(engine.action(inputData.next()))
+
+    // remember to close the output stream so that it flushes!
+    outputData.close()
+  }
+}
+```
+
+and re-run it in sbt (same arguments, no visible output; the output goes to `results.csv`).
+
+### Checklist item #1: handle emit
 
 
 
