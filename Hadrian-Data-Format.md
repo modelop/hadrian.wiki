@@ -37,8 +37,25 @@ constructor.newInstance(fieldData)
 
 Only the last line needs to be executed at runtime; the rest can be saved from an initialization phase. In fact, calling `constructor.setAccessible(true)` can speed up `constructor.newInstance(fieldData)` by skipping access checks at runtime.
 
+Here is an example of creating a `PFAFixed` from a given `engine` (of class `PFAEngine`) and a `fixedType` (of class `com.opendatagroup.hadrian.datatype.AvroFixed`). Assume that the data is stored as an array of byte primitives called `bytesData`.
 
+```scala
+val fixedTypeName = fixedType.fullName
+val classLoader = engine.classLoader
+val subclass = classLoader.loadClass(fixedTypeName)
+val constructor = subclass.getConstructor(classOf[Array[Byte]])
+constructor.newInstance(bytesData)
+```
 
+Here is an example of creating a `PFAEnumSymbol` from a given `engine` (of class `PFAEngine`) and an `enumType` (of class `com.opendatagroup.hadrian.datatype.AvroEnum`). Assume that the data is given as a string called `symbolName`.
+
+```scala
+val enumTypeName = enumType.fullName
+val classLoader = engine.classLoader
+val subclass = classLoader.loadClass(enumTypeName)
+val constructor = subclass.getConstructor(classOf[org.apache.avro.Schema], classOf[String])
+constructor.newInstance(enumType.schema, symbolName)
+```
 
 
 
