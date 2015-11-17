@@ -36,7 +36,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
    * Using Hadrian directly
      * [Loading, validating, and executing PFA](Hadrian-Basic-Use) on the Scala command prompt
      * [Hadrian's internal data format and serialization](Hadrian-Data-Format)
-     * Analysis of a PFA engine, including call graphs, and mutability checks, and memory use
+     * [Analysis of a PFA engine](Hadrian-Analyzing-Engine), including call graphs, and mutability checks, and memory use
      * Embedding Hadrian in your Java or Scala program
    * Ready-to-use Hadrian wrappers:
      * hadrian-standalone: command-line program that reads data from standard input and writes it to standard output: use this for testing or a simple shell-based workflow
