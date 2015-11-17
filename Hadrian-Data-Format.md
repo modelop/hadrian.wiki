@@ -1,3 +1,5 @@
+## Hadrian's internal data representation
+
 PFA by itself does not define a data representation, only a type system (Avro's type system). Hadrian, as a software library rather than an application, does not require data to be serialized in a particular format. Three input formats are defined so far (Avro, JSON, and CSV), but applications using the library are encouraged to use their own input formats: anything that is appropriate for the workflow that Hadrian is to be embedded in.
 
 However, data has to be represented in some form for processing by PFA functions. This is the data format used internally by Hadrian.
@@ -90,3 +92,32 @@ Additionally, `PFAArray[T]` has a mutable `metadata` field (of type `Map[String,
 Hadrian has a few built-in translator routines, which translate data from a form appropriate for one engine class to another engine class ([`com.opendatagroup.hadrian.data.PFADataTranslator`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.PFADataTranslator)), from data deserialized by the Avro library to data appropriate for an engine class ([`com.opendatagroup.hadrian.data.AvroDataTranslator`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.AvroDataTranslator)), and to and from Scala code ([`com.opendatagroup.hadrian.data.ScalaDataTranslator`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.ScalaDataTranslator)). All three minimize the effort needed to translate at runtime by saving constructors and skipping unnecessary translations (for example, from `java.lang.Integer` to `java.lang.Integer` or arrays of these, etc.).
 
 Antinous also has translator routines, which translate from PFA to Jython ([`com.opendatagroup.antinous.translate.PFAToJythonDataTranslator`](https://github.com/opendatagroup/hadrian/blob/0.8.1/antinous/src/main/scala/com/opendatagroup/antinous/translate.scala#L74)), the reverse ([`com.opendatagroup.antinous.translate.JythonToPFADataTranslator`](https://github.com/opendatagroup/hadrian/blob/0.8.1/antinous/src/main/scala/com/opendatagroup/antinous/translate.scala#L407)), and data deserialized by the Avro library to Jython ([`com.opendatagroup.antinous.translate.AvroToJythonDataTranslator`](https://github.com/opendatagroup/hadrian/blob/0.8.1/antinous/src/main/scala/com/opendatagroup/antinous/translate.scala#L244)). They follow the same pattern as Hadrian's translators, but additionally have to deal with the problem of grafting the Avro type system onto Python's built-in type system.
+
+## Built-in serialization methods
+
+The Hadrian library provides a few data serialization/deserialization methods out-of-the-box. Some are specific to a given `PFAEngine` class, others are generic, deserializing data that could be translated with `PFADataTranslator` and then used as input to `action` or for serializing any data directly.
+
+The specific methods are all member functions of the `PFAEngine` class. The results of each input method can be directly passed to `PFAEngine.action` and the output of `PFAEngine.action` (or `emit`) can be directly passed to each output method.
+
+   * `avroInputIterator` reads a raw Avro file as a [`java.io.InputStream`](http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html) and yields data as a [`java.util.Iterator`](http://docs.oracle.com/javase/7/docs/api/java/util/Iterator.html).
+   * `jsonInputIterator` reads a file in which each line is a complete JSON document representing one input datum, again as a `java.io.InputStream`, producing a `java.util.Iterator`. If the input is a [`scala.collection.Iterator[String]`](http://www.scala-lang.org/api/current/#scala.collection.Iterator), then the output is a `scala.collection.Iterator[X]`.
+   * `csvInputIterator` uses [Apache Commons CSV](https://commons.apache.org/proper/commons-csv/) to read a CSV file as record data. The engine's input type must be a record containing only primitives, to conform with CSV's limitations.
+   * `jsonInput` loads one complete JSON document representing one datum. This function must be called repeatedly, since it does not operate on streams or iterators, and it is less efficient than the iterator version.
+   * `avroOutputDataStream` creates an Avro data sink on a given [`java.io.OutputStream`](http://docs.oracle.com/javase/7/docs/api/java/io/OutputStream.html) that has `append` and `close` methods for writing data.
+   * `jsonOutputDataStream` does the same for JSON, printing one complete JSON document per line.
+   * `csvOutputDataStream` does the same for CSV, assuming that the engine's output type is a record containing only primitives.
+   * `fromPFAData` is a specialized `PFADataTranslator` attached to the `PFAEngine`. Use this to convert data from one scoring engine's output to another's input (i.e. chaining models).
+   * `fromGenericAvroData` is a specialized `AvroDataTranslator` attached to the `PFAEngine`. Use this to convert data deserialized by the Avro library into data that can be sent to `action`.
+
+The following functions are generic, not associated with any PFA engine class. To use them for input, be sure to run the data through the specific PFA engine's `PFAEngine.fromPFAData` first. Any can be used for output. They are all in the [`com.opendatagroup.hadrian.data`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.data.package) package.
+
+   * `fromJson` converts one datum from a complete JSON document.
+   * `fromAvro` converts one datum from Avro (as part of a stream or an RPC call, not an Avro file with header).
+   * `toJson` converts one datum to a complete JSON document.
+   * `toAvro` converts one datum to Avro (again, as part of a stream or an RPC call, not an Avro file with header).
+   * `avroInputIterator` streams an Avro file like the `PFAEngine` method with the same name, but produces generic data that must be translated with `PFAEngine.fromPFAData`.
+   * `jsonInputIterator` streams a file of one-JSON-per-line like the `PFAEngine` method with the same name, but produces generic data that must be translated with `PFAEngine.fromPFAData`.
+   * `csvInputIterator` streams a CSV file like the `PFAEngine` method with the same name, but produces generic data that must be translated with `PFAEngine.fromPFAData`.
+   * `avroOutputDataStream` streams an Avro file exactly like the `PFAEngine` method with the same name.
+   * `jsonOutputDataStream` streams a one-JSON-per-line file exactly like the `PFAEngine` method with the same name.
+   * `csvOutputDataStream` streams a CSV file exactly like the `PFAEngine` method with the same name.
