@@ -145,5 +145,51 @@ and re-run it in sbt (same arguments, no visible output; the output goes to `res
 
 ### Checklist item #1: handle emit
 
+One easily overlooked case is handling for emit-type engines. With MiniHadrian as defined above, map-type and fold-type engines would work properly, but emit-type engines would run and produce nulls, rather than output data. Our test example is a map-type engine, so we wouldn't notice the oversight.
+
+The modification below solves that issue.
+
+```scala
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import com.opendatagroup.hadrian.jvmcompiler.PFAEngine
+import com.opendatagroup.hadrian.jvmcompiler.PFAEmitEngine
+
+object MiniHadrian {
+  def main(args: Array[String]) {
+    // read command-line arguments
+    val Array(pfaEngineName, inputDataName, outputDataName) = args
+
+    // load the PFA file into a scoring engine
+    val engine = PFAEngine.fromJson(new FileInputStream(pfaEngineName)).head
+
+    // make an iterator for the input data
+    val inputData = engine.csvInputIterator(new FileInputStream(inputDataName))
+
+    // make an appender for the output data
+    val outputData = engine.csvOutputDataStream(new FileOutputStream(outputDataName))
+
+    // run the engine over the input data
+    engine match {
+      case emitEngine: PFAEmitEngine[_, _] =>
+        emitEngine.emit = {x: AnyRef => outputData.append(x)}
+        while (inputData.hasNext)
+          engine.action(inputData.next())
+
+      case _ =>
+        while (inputData.hasNext)
+          outputData.append(engine.action(inputData.next()))
+    }
+
+    // remember to close the output stream so that it flushes!
+    outputData.close()
+  }
+}
+```
+
+
+
+
+
 
 
