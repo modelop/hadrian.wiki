@@ -354,7 +354,7 @@ Now the output of sbt run should be:
 
 ### Checklist item #N: bells and whistles
 
-Many Hadrian wrappers should load multiple instances of a PFA engine and parallelize them. The parallelization technique varies from one environment to another, but multiple engines are produced with
+   * Many Hadrian wrappers should load multiple instances of a PFA engine and parallelize them. The parallelization technique varies from one environment to another, but multiple engines are produced with
 
 ```scala
 val engines = PFAEngine.fromJson(new FileInputStream(pfaEngineName),
@@ -363,8 +363,14 @@ val engines = PFAEngine.fromJson(new FileInputStream(pfaEngineName),
 
 (Drop the `.head` and now `engines` has type `Seq[PFAEngine]`.)
 
+   * You may want to add a choice of serialization/deserialization methods, or pass data with no serialization whatsoever. For instance, Antinous exchanges PFA data with Jython, in which each element is transformed, but not serialized.
 
+   * You may want to add the option of loading PFA from YAML files. The static method is `fromYaml` rather than `fromJson`.
 
+   * You may want to take regular snapshots of the scoring engine's state.
 
+   * You may want to revert its state at specific times (e.g. reducer engines in Hadrian-MR revert the state whenever they encounter a new map-reduce key, so that engine instances can be reused without polluting one reducer with persistent state from another).
 
+   * You may want to add the ability to call PFA user-defined functions from the outside system.
 
+   * You may want to associate PFA persistent state (cells and pools) with an external database, possibly spanning a distributed network.
