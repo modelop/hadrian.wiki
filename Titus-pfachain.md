@@ -105,7 +105,7 @@ Mon Nov 30 17:12:02 2015 Verifying PFA validity
 Mon Nov 30 17:12:02 2015 Done
 ```
 
-The following tests them in [Hadrian-Standalone](Hadrian-Standalone).
+The following tests `everything.pfa` in [Hadrian-Standalone](Hadrian-Standalone).
 
 ```
 % java -jar hadrian-standalone-0.8.1-jar-with-dependencies.jar -i json -o json everything.pfa
