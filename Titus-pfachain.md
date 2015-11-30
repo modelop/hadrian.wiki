@@ -38,4 +38,87 @@ optional arguments:
 
 ## Example
 
-TODO
+The following example combines three PFA engines (`first.pfa`, `second.pfa`, `third.pfa`) into a linear chain (`everything.pfa`). The `first.pfa` creates a record and fills it based on integer input:
+
+```json
+{"input": "int",
+ "output": {"type": "record",
+            "name": "Output",
+            "fields": [{"name": "one", "type": "int"},
+                       {"name": "two", "type": "double"},
+                       {"name": "three", "type": "string"}]},
+ "action":
+   {"type": "Output",
+    "new": {"one": "input", "two": "input", "three": {"s.int": "input"}}}}
+```
+
+The `second.pfa` reads that record and emits the string part three times. This branches the workflow such that `third.pfa` will need to be executed three times.
+
+```json
+{"input": {"type": "record",
+           "name": "Output",
+           "fields": [{"name": "one", "type": "int"},
+                      {"name": "two", "type": "double"},
+                      {"name": "three", "type": "string"}]},
+ "output": "string",
+ "method": "emit",
+ "action": [
+   {"emit": "input.three"},
+   {"emit": "input.three"},
+   {"emit": "input.three"}]}
+```
+
+The `third.pfa` introduces a user-defined function that needs to be renamed to avoid potential namespace conflicts with the other two engines.
+
+```json
+{"input": "string",
+ "output": "string",
+ "action": {"u.hello": "input"},
+ "fcns": {
+   "hello": {"params": [{"x": "string"}],
+             "ret": "string",
+             "do": {"s.concat": [["Hello, "], "x"]}}}}
+```
+
+The following command verifies that `first.pfa`, `second.pfa`, and `third.pfa` are compatible, combines them with emit-handling and namespace protection into `everything.pfa`, and writes verbose output (useful for large PFA files).
+
+```
+% pfachain first.pfa second.pfa third.pfa everything.pfa --verbose
+Loading first.pfa as step 1
+Loading second.pfa as step 2
+Loading third.pfa as step 3
+Mon Nov 30 17:12:02 2015 Converting all inputs to ASTs
+Mon Nov 30 17:12:02 2015     step 1
+Mon Nov 30 17:12:02 2015     step 2
+Mon Nov 30 17:12:02 2015     step 3
+Mon Nov 30 17:12:02 2015 Changing type names to avoid collisions
+Mon Nov 30 17:12:02 2015 Verifying that input/output schemas match along the chain
+Mon Nov 30 17:12:02 2015 Adding [name, instance, metadata, actionsStarted, actionsFinished, version] as model parameters
+Mon Nov 30 17:12:02 2015 Converting scoring engine algorithm
+Mon Nov 30 17:12:02 2015     step 1: Engine_1
+Mon Nov 30 17:12:02 2015     step 2: Engine_2
+Mon Nov 30 17:12:02 2015     step 3: Engine_3
+Mon Nov 30 17:12:02 2015 Create types for model parameters
+Mon Nov 30 17:12:02 2015 Resolving all types
+Mon Nov 30 17:12:02 2015 Converting the model parameters themselves
+Mon Nov 30 17:12:02 2015 Verifying PFA validity
+Mon Nov 30 17:12:02 2015 Done
+```
+
+The following tests them in [Hadrian-Standalone](Hadrian-Standalone).
+
+```
+% java -jar ~/odg/pfa-trunk/hadrian-standalone/target/hadrian-standalone-TRUNK-jar-with-dependencies.jar -i json -o json everything.pfa
+1
+2
+3
+"Hello, 1"
+"Hello, 1"
+"Hello, 1"
+"Hello, 2"
+"Hello, 2"
+"Hello, 2"
+"Hello, 3"
+"Hello, 3"
+"Hello, 3"
+```
