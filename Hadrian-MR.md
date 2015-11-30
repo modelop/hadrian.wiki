@@ -70,7 +70,7 @@ Thus, the following mapper output schema (reducer input schema) would partition 
     {"key": {"type": "record",
              "name": "Key",
              "fields": [{"name": "groupby", "type": "string", "doc": "country"},
-                        {"name": "time", "type": "double", "doc": "time", "order": "ascending"}]},
+                        {"name": "time", "type": "double", "order": "ascending"}]},
      "value": {"type": "record",
                "name": "Value",
                "fields": [{"name": "time", "type": "double"},
