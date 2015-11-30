@@ -1,10 +1,10 @@
 Hadrian-Actors is an application that wraps the Hadrian software library as a PFA multi-processor. It can load many PFA files as a directed acyclic graph of connected scoring engines that pass input and output from one to another. It is configured by a topology file that describes these interconnections and implements the scoring engines as actors with message-passing.
 
-The syntax of the topology file is 
+The syntax of the topology file is [described here](Hadrian-Actors-Configuration). External PFA files, embedded PFA files, external JAR and shell processes are all supported, as well as Avro and JSON input formats (one JSON document per line).
 
 ## Before you begin...
 
-Download the [pre-built Hadrian-Actors JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) with dependencies. This article was tested with Hadrian 0.8.1; newer versions should work with no modification.
+Download the [pre-built Hadrian-Actors JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) and its dependencies (the hadrian-standalone-jar-with-dependencies would suffice: just put them both on the same classpath). This article was tested with Hadrian 0.8.2; newer versions should work with no modification.
 
 ## Help document
 
@@ -32,5 +32,4 @@ shell command.  At any stage, results can be saved to a file or named
 pipe.
 ```
 
-
-
+For details, see the [documentation of the topology file](Hadrian-Actors-Configuration).
