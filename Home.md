@@ -43,7 +43,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Hadrian-Standalone](Hadrian-Standalone): command-line program that reads data from standard input and writes it to standard output: use this for testing or a simple shell-based workflow
      * [Hadrian-MR](Hadrian-MR): Hadoop executable that runs two PFA files as mapper and reducer. Has built-in secondary sort: use this for running fast Hadoop jobs with no compilation
        * Usage as a model producer: snapshot and Aurelius
-     * Hadrian-GAE: Java servlet that runs PFA as a service in Google App Engine or any servlet container, such as Tomcat, JBoss, or WildFly: this is the backend for [scoringengine.org](http://scoringengine.org/)
+     * [Hadrian-GAE](Hadrian-GAE): Java servlet that runs PFA as a service in Google App Engine or any servlet container, such as Tomcat, JBoss, or WildFly: this is the backend for [scoringengine.org](http://scoringengine.org/)
      * Hadrian-Actors: actor-based network of interacting PFA scoring engines: use this for building data pipelines in a JVM
        * [Workflow configuration language](Hadrian-Actors-Configuration)
 
