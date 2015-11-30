@@ -108,7 +108,7 @@ Mon Nov 30 17:12:02 2015 Done
 The following tests them in [Hadrian-Standalone](Hadrian-Standalone).
 
 ```
-% java -jar ~/odg/pfa-trunk/hadrian-standalone/target/hadrian-standalone-TRUNK-jar-with-dependencies.jar -i json -o json everything.pfa
+% java -jar hadrian-standalone-0.8.1-jar-with-dependencies.jar -i json -o json everything.pfa
 1
 2
 3
