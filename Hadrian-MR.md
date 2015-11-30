@@ -65,4 +65,14 @@ In all cases, the reducer scoring engines start fresh with each new key and are 
 
 Hadrian-MR performs a secondary sort if the key is a record. The whole record is used for sorting, following the usual Avro rules for sorting records (including the "ascending", "descending", and "ignore" specifications for record fields and sort precedence by field order). Only the "groupby" field is used for partitioning.
 
+Thus, the following mapper output schema (reducer input schema) would partition by "country" and sort by "time":
 
+    {"key": {"type": "record",
+             "name": "Key",
+             "fields": [{"name": "groupby", "type": "string", "doc": "country"},
+                        {"name": "time", "type": "double", "doc": "time", "order": "ascending"}]},
+     "value": {"type": "record",
+               "name": "Value",
+               "fields": [{"name": "time", "type": "double"},
+                          ...
+                         ]}}
