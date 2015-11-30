@@ -10,7 +10,8 @@ This script is typically only used for testing a scoring engine consumer. A part
 
 A good place to start is pfarandom's own help text, which will always show the latest options.
 
-```usage: pfarandom [-h] [--check] [--exception EXCEPTION] [--name NAME]
+```
+usage: pfarandom [-h] [--check] [--exception EXCEPTION] [--name NAME]
                  [--randseed RANDSEED] [--doc DOC] [--version VERSION]
                  [--metadata METADATA] [--options OPTIONS]
                  input output [fileName]
@@ -44,7 +45,8 @@ optional arguments:
 
 Create a simple `input.avsc` (integers) and a complex `output.avsc` (records), then test-run it in [Hadrian-Standalone](Hadrian-Standalone).
 
-```% cat > input.avsc
+```
+% cat > input.avsc
 "int"
 % cat > output.avsc
 {"type": "record",
