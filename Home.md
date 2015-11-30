@@ -14,6 +14,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Baseline models](Basic-baseline-models)
      * [Clustering models](Basic-clustering-models)
      * [Decision tree](Basic-decision-tree)
+     * [Gaussian Process](Basic-gaussian-process)
      * [Naive bayes](Basic-naive-bayes)
      * [Nearest neighbors](Basic-nearest-neighbors)
      * [Neural network](Basic-neural-network)
@@ -21,7 +22,6 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Regression](Basic-regression)
      * [Ruleset](Basic-ruleset)
      * [Scorecard](Basic-scorecard)
-     * [Gaussian Process](Basic-gaussian-process)
    * **[Moving windows](Moving-windows)**: How to add moving windows to your preprocessing
    * **[Segmentation](Segmentation)**: How to subdivide a model into segments
    * **[Concurrency](Concurrency)**: Running multiple scoring engines simultaneously
@@ -44,7 +44,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Hadrian-MR](Hadrian-MR): Hadoop executable that runs two PFA files as mapper and reducer. Has built-in secondary sort: use this for running fast Hadoop jobs with no compilation
        * Usage as a model producer: snapshot and Aurelius
      * [Hadrian-GAE](Hadrian-GAE): Java servlet that runs PFA as a service in Google App Engine or any servlet container, such as Tomcat, JBoss, or WildFly: this is the backend for [scoringengine.org](http://scoringengine.org/)
-     * Hadrian-Actors: actor-based network of interacting PFA scoring engines: use this for building data pipelines in a JVM
+     * [Hadrian-Actors](Hadrian-Actors): actor-based network of interacting PFA scoring engines: use this for building data pipelines in a JVM
        * [Workflow configuration language](Hadrian-Actors-Configuration)
 
 <br clear="right">
