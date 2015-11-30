@@ -74,7 +74,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
    * Ready-to-use Titus scripts:
      * pfainspector: command-line tool (with history and tab-complete) for inspecting PFA documents (or other JSON): use this to diagnose faulty PFA
      * pfachain: turns a linear sequence of PFA files into a combined PFA file, with schema-checking and renaming to avoid namespace collisions
-     * pfaexternalize: moves large data blocks from a PFA file into external JSON for faster loading (uses [ijson](https://pypi.python.org/pypi/ijson))
+     * [pfaexternalize](Titus-pfaexternalize): moves large data blocks from a PFA file into external JSON for faster loading (uses [ijson](https://pypi.python.org/pypi/ijson))
      * [pfarandom](Titus-pfarandom): given an input and output schema, creates a PFA file to fit these schama (the PFA file ignores input and generates random outputs)
 
 <br clear="right">
