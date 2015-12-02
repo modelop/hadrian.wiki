@@ -85,8 +85,24 @@ The `titus.producer.tools` package defines the following functions that use patt
 
 In practice, the most useful functions are `findRef` and `findAllRef`, since you'll usually be looking for a placeholder structure in a PFA document and wanting to replace it with real values. The next most common are `index` and `indexes`, which allow for navigation to the parent of a node.
 
-## Other utility functions
+## Index functions
 
+The same `titus.producer.tools` module has functions for working with indexes. The indexes returned by the above are tuples naming a path from the JSON root to the desired element, such as `('action', 3, 'log', '+')`, which could be extracted from the original haystack with
 
+    haystack["action"][3]["log"]["+"]
 
+However, this is cumbersome. The following functions simplify access.
 
+   * `get(haystack, index)` returns a reference to the element, given an index (unpacking each level for you).
+
+   * `assign(haystack, index, replacement)` changes an object in-place (like assignment, but using the tuple-index).
+
+   * `assigned(haystack, index, replacement)` returns a modified copy of the whole structure without affecting the original.
+
+   * `assignAt(pattern, haystack, replacement)` performs an in-place `assign` at every index implied by the `pattern`.
+
+   * `assignedAt(pattern, haystack, replacement)` returns an `assigned` copy at every index implied by the `pattern`.
+
+   * `remove(haystack, index)` removes an element at the given index in-place.
+
+   * `removed(haystack, index)` returns a modified copy of the whole structure without affecting the original.
