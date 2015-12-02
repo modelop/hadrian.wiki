@@ -26,7 +26,7 @@ The `titus.pmml.reader` module has several functions for converting PMML:
 
 ## Trivial PMML document
 
-The simplest PMML document allowed by its XSD is
+The simplest PMML document allowed by [its specification](http://dmg.org/pmml/v4-2-1/GeneralStructure.html) is
 
 ```xml
 >>> pmmlDocument = '''
@@ -39,7 +39,7 @@ The simplest PMML document allowed by its XSD is
 '''
 ```
 
-though it's not clear what such a document ought to do. The `pmmlToNode` converts it into a scoring engine that asserts an input schema but produces nothing:
+though it's not clear what such a document ought to do. The `pmmlToNode` function converts it into a scoring engine that asserts an input schema but produces nothing:
 
 ```python
 >>> look(pmmlToNode(pmmlDocument))
@@ -80,7 +80,7 @@ To make the PMML do something, we should give it a model. The simplest model is 
 '''
 ```
 
-This translates to a PFA document that performs these two transformations.
+This translates to a PFA document that performs the two transformations.
 
 ```python
 >>> pfaDocument = pmmlToNode(pmmlDocument)
@@ -127,7 +127,7 @@ action,0,/,1                           {"m.sqrt": [4.0]}
 2.0
 ```
 
-PMML preprocessing transformations are converted into chains of PFA function applications. All of PMML's built-in functions are supported.
+PMML preprocessing transformations are converted into chains of PFA function applications. Most of PMML's built-in functions are supported (exceptions are date conversions and aggregations).
 
 ```xml
 >>> pmmlDocument = '''
@@ -411,4 +411,4 @@ u'leaf-3'
 u'leaf-4'
 ```
 
-Implementing additional models would simply require a traversal over the appropriate PMML XML tags and conversion to the corresponding PFA JSON.
+Implementing additional models would simply require a traversal over the appropriate PMML XML tags and conversion to the corresponding PFA JSON. The infrastructure in `titus.pmml.*` provides a glue for such conversions, to convert PMML preprocessing transformations and PMML models in the same framework.
