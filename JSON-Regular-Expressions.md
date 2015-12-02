@@ -27,7 +27,7 @@ When you do `from titus.producer.tools import *`, you get a Python-based DSL for
 | GT | `GT(3.14)` | `# > 3.14` | number greater than specified value |
 | GE | `GE(3.14)` | `# >= 3.14` | number greater than or equal to specified value |
 | Approx | `Approx(3.14, 0.01)` | `3.14 +- 0.01` | number with a two-sided range |
-| RegEx | `RegEx("some.*string")` | `/some.*string/` | strings by (ordinary) regular expression |
+| RegEx | `RegEx("some.*string")` | `/some.*string/` | strings by (ordinary) regular expression with [Python regex syntax](https://docs.python.org/2/library/re.html#regular-expression-syntax) |
 |       | `RegEx("some.*string", flags="i")` | `/some.*string/i` | Python regular expression [flags](https://docs.python.org/2/library/re.html#re.I) |
 |       | `RegEx("from", "to")` | `/from/to/` | regular expression with replacement text (only used by functions that change the JSON) |
 | Start | `Start(1, 2, 3)` | `[1, 2, 3, ...]` | JSON array that begins with specified values, may contain non-trivial patterns |
