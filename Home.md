@@ -64,7 +64,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
        * [Titus functions](PrettyPFA-Titus-Functions) that produce PFA from PrettyPFA
        * [PrettyPFA complete reference](PrettyPFA-Reference) that shows how to produce any PFA structure from a PrettyPFA document
      * PFA navigation
-     * JSON regular expressions: find and change parts of a PFA document with a declarative DSL
+     * [JSON regular expressions](JSON-Regular-Expressions): find and change parts of a PFA document declaratively
      * Convert PMML into PFA
    * Model producers in Titus
      * [CUSUM tutorial](Producing-CUSUM-models-in-Titus): an example of building a model primarily with PrettyPFA
