@@ -37,8 +37,26 @@ When you do `from titus.producer.tools import *`, you get a Python-based DSL for
 | Or | `Or(p1, p2, p3)` | `(p1 | p2 | p3)` | matches if any sub-pattern matches (pfainspector needs group) |
 | And | `And(p1, p2, p3)` | `(p1 & p2 & p3)` | matches if all sub-patterns match (pfainspector needs group) |
 
+Among these pattern elements, the most useful tend to be the explicit match (`None`, `True`, `False`, numbers, strings, Python lists and dicts), `Min`, and `Any`. Many PFA structures are JSON objects with a few known keys, the rest unknown, so `Min` is disproportionately useful. `Any` is often used as an easy (if under-specified) placeholder.
 
+## Functions that use patterns
 
+The `json` gadget of the pfainspector uses JSON patterns in the `count`, `index`, `find`, and `change` subcommands (see pfainspector help text for details).
+
+The `titus.producer.tools` package defines the following functions that use patterns.
+
+   * `search(pattern, haystack)` returns a generator that yields `(index, Match)` pairs. That is, if you do
+
+         for i, m in search({"+": [2, 2]}, pfaDocument):
+             print i, m
+
+      you will print out indexes like `('action', 3, 'log', '+')` and `Match` objects. If you do
+
+          list(search({"+": [2, 2]}, pfaDocument))
+
+      you'll get a list of all of them at once. `Match` objects have an `original` field with a copy of the matched structure, a `modified` field with `RegEx` substitutions (if any), and a `groups` field that provides a dict from `Group` name to matched groups within the original match.
+
+   * `searchFirst(pattern, haystack)` returns the first such pair or `None` if there weren't any.
 
 
 
