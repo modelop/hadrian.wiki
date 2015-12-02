@@ -19,8 +19,13 @@ When you do `from titus.producer.tools import *`, you get a Python-based DSL for
 | str | `"hello"` | `"hello"` | exact string in JSON |
 | list | `[1, True, "hello"]` | `[1, true, "hello"]` | exact array in JSON, may contain non-trivial patterns |
 | dict | `{"one": 1, "two": None}` | `{one: 1, "two": null}` | exact object in JSON, may contain non-trivial patterns in the _values_ (not _keys_) |
-| Any | `Any()` | `_` | anything: any structure or leaf node |
+| Any | `Any()` | `_` _(underscore)_ | anything: any structure or leaf node |
 |     | `Any(int, str)` | _(no equivalent)_ | specified Python classes |
+|     | `Any(int, long, float)` | `#` _(hash sign)_ | any number |
+| LT | `LT(3.14)` | `# < 3.14` | number less than specified value |
+| LE | `LE(3.14)` | `# <= 3.14` | number less than or equal to specified value |
+| GT | `GT(3.14)` | `# > 3.14` | number greater than specified value |
+| GE | `GE(3.14)` | `# >= 3.14` | number greater than or equal to specified value |
 
 
 
