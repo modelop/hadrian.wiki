@@ -33,7 +33,9 @@ When you do `from titus.producer.tools import *`, you get a Python-based DSL for
 | Start | `Start(1, 2, 3)` | `[1, 2, 3, ...]` | JSON array that begins with specified values, may contain non-trivial patterns |
 | End | `End(8, 9, 10)` | `[..., 8, 9, 10]` | JSON array that ends with specified values, may contain non-trivial patterns |
 | Min | `Min(key1=value1, key2=value2)` | `{key1: value1, "key2": value2, ...}` | JSON object that contains _at least_ a given set of key-value pairs, which may contain non-trivial _values_ (not _keys_) |
-
+| Group | `Group(name=pattern)` | `(pattern)` | associates a pattern with a given name in Python or number in pfainspector (matched patterns are labeled by numbers starting with 1) |
+| Or | `Or(p1, p2, p3)` | `(p1 | p2 | p3)` | matches if any sub-pattern matches (pfainspector needs group) |
+| And | `And(p1, p2, p3)` | `(p1 & p2 & p3)` | matches if all sub-patterns match (pfainspector needs group) |
 
 
 
