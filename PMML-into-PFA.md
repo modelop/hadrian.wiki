@@ -24,12 +24,12 @@ The `titus.pmml.reader` module has several functions for converting PMML:
    * `pmmlToNode` returns a Python structure representing the JSON, which is more convenient for examination and manipulation
    * `pmmlToAst` returns an [EngineConfig](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.pfaast.EngineConfig.html#titus.pfaast.EngineConfig) (PFA abstract syntax tree), which is convenient for context-sensitive traversals or transformations.
 
-## Trivial PMML documents
+## Trivial PMML document
 
 The simplest PMML document allowed by its XSD is
 
 ```xml
-pmmlDocument = '''
+>>> pmmlDocument = '''
 <PMML version="4.2">
     <Header copyright=""/>
     <DataDictionary>
@@ -39,10 +39,92 @@ pmmlDocument = '''
 '''
 ```
 
+though it's not clear what such a document ought to do. The `pmmlToNode` converts it into a scoring engine that asserts an input schema but produces nothing:
 
+```
+>>> look(pmmlToNode(pmmlDocument))
+index                          data
+------------------------------------------------------------
+                               {
+name                             "name": "Engine_1",
+input                            "input": {
+input,fields                       "fields": [{"type": "double", "name": "x"}],
+input,type                         "type": "record",
+input,name                         "name": "DataDictionary"
+                                 },
+output                           "output": "null",
+method                           "method": "map",
+action                           "action": [null]
+                               }
+```
 
+## Basic transformations
 
+To make the PMML do something, we should give it a model. The simplest model is a baseline z-score, which transforms data by subtracting a mean and dividing by a variance.
 
+```xml
+>>> pmmlDocument = '''
+<PMML version="4.2">
+    <Header copyright=""/>
+    <DataDictionary>
+        <DataField name="x" optype="continuous" dataType="double" />
+    </DataDictionary>
+    <BaselineModel>
+        <TestDistributions field="x" testStatistic="zValue">
+            <Baseline>
+                <GaussianDistribution mean="1" variance="4"/>
+            </Baseline>
+        </TestDistributions>
+    </BaselineModel>
+</PMML>
+'''
+```
 
+This translates to a PFA document that performs these two transformations.
+
+```
+>>> pfaDocument = pmmlToNode(pmmlDocument)
+>>> look(pfaDocument)
+index                          data
+------------------------------------------------------------
+                               {
+name                             "name": "Engine_2",
+input                            "input": {
+input,fields                       "fields": [{"type": "double", "name": "x"}],
+input,type                         "type": "record",
+input,name                         "name": "DataDictionary"
+                                 },
+output                           "output": "double",
+method                           "method": "map",
+action                           "action": [
+action,0                           {
+action,0,/                           "/": [
+action,0,/,0                           {
+action,0,/,0,-                           "-": [
+action,0,/,0,-,0                           {
+action,0,/,0,-,0,attr                        "attr": "input",
+action,0,/,0,-,0,path                        "path": [{"string": "x"}]
+                                           },
+action,0,/,0,-,1                           1.0
+                                         ]
+                                       },
+action,0,/,1                           {"m.sqrt": [4.0]}
+                                     ]
+                                   }
+                                 ]
+                               }
+>>> 
+>>> engine, = PFAEngine.fromJson(pfaDocument)
+>>> engine.action({"x": 1})
+0.0
+>>> engine.action({"x": 2})
+0.5
+>>> engine.action({"x": 3})
+1.0
+>>> engine.action({"x": 4})
+1.5
+>>> engine.action({"x": 5})
+2.0
+```
 
 
