@@ -58,6 +58,34 @@ The `titus.producer.tools` package defines the following functions that use patt
 
    * `searchFirst(pattern, haystack)` returns the first such pair or `None` if there weren't any.
 
+   * `index(pattern, haystack)` returns the index only (or `None`). This index is a tuple describing a path through the JSON tree from root to the desired element.
+
+   * `indexes(pattern, haystack)` returns a generator that yields indexes.
+
+   * `contains(pattern, haystack)` returns `True` or `False`, only reporting whether the pattern exists in the `haystack`.
+
+   * `count(pattern, haystack)` returns the number of occurrences of the pattern in the `haystack`. Note that if a pattern matches a structure and also substructures within it, generators will iterate over both cases and this function will count both of them.
+
+   * `findRef(pattern, haystack)` returns the actual Python reference--- not a copy--- of the matched object. Having a reference allows you to change objects in place, like this:
+
+         findRef({"+": [2, 2]}, pfaDocument)["+"] = [3, 3]
+
+     to change `2 + 2` into `3 + 3`.
+
+   * `findCopy(pattern, haystack)` returns a deep copy that has no dependence on the original Python structure. Changing this copy in-place does not alter the original.
+
+   * `findAllRef(pattern, haystack)` returns a generator that iterates over references. For instance,
+
+         for ref in findAllRef({"+": [2, 2]}, pfaDocument):
+             ref["+"] = [3, 3]
+
+     changes all instances of `2 + 2` into `3 + 3`.
+
+    * `findAllCopy(pattern, haystack)` returns a generator that iterates over copies.
+
+In practice, the most useful functions are `findRef` and `findAllRef`, since you'll usually be looking for a placeholder structure in a PFA document and wanting to replace it with real values. The next most common are `index` and `indexes`, which allow for navigation to the parent of a node.
+
+## Other utility functions
 
 
 
