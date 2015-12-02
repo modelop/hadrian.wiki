@@ -161,7 +161,7 @@ PMML preprocessing transformations are converted into chains of PFA function app
 index                          data
 ------------------------------------------------------------
                                {
-name                             "name": "Engine_7",
+name                             "name": "Engine_3",
 input                            "input": {
 input,fields                       "fields": [{"type": "double", "name": "x"}],
 input,type                         "type": "record",
@@ -251,7 +251,7 @@ PMML's `<DefineFunction>` tags become user-defined functions in PFA.
 index                          data
 ------------------------------------------------------------
                                {
-name                             "name": "Engine_9",
+name                             "name": "Engine_4",
 input                            "input": {
 input,fields                       "fields": [{"type": "double", "name": "x"}],
 input,type                         "type": "record",
@@ -303,3 +303,112 @@ fcns,square,do,0                       {"*": ["a", "a"]}
 16.0
 ```
 
+## Tree models
+
+PMML decision trees can also be converted into the corresponding PFA structure.
+
+```xml
+>>> pmmlDocument = '''
+<PMML version="4.2">
+    <Header copyright=""/>
+    <DataDictionary>
+        <DataField name="x" optype="continuous" dataType="double" />
+        <DataField name="y" optype="continuous" dataType="integer" />
+        <DataField name="z" optype="categorical" dataType="string" />
+    </DataDictionary>
+    <TreeModel functionName="categorical" splitCharacteristic="binarySplit">
+        <Node>
+            <True/>
+            <Node>
+                <SimplePredicate field="x" operator="lessThan" value="1"/>
+                <Node score="leaf-1">
+                    <SimplePredicate field="z" operator="equal" value="hello"/>
+                </Node>
+                <Node score="leaf-2">
+                    <SimplePredicate field="z" operator="notEqual" value="hello"/>
+                </Node>
+            </Node>
+            <Node>
+                <SimplePredicate field="x" operator="greaterOrEqual" value="1"/>
+                <Node score="leaf-3">
+                    <SimplePredicate field="z" operator="equal" value="hello"/>
+                </Node>
+                <Node score="leaf-4">
+                    <SimplePredicate field="z" operator="notEqual" value="hello"/>
+                </Node>
+            </Node>
+        </Node>
+    </TreeModel>
+</PMML>
+'''
+```
+
+```
+>>> pfaDocument = pmmlToNode(pmmlDocument)
+>>> look(pfaDocument)
+index                          data
+------------------------------------------------------------
+                               {
+name                             "name": "Engine_10",
+input                            "input": {
+input,fields                       "fields": [{"type": "double", "name": "x"}, {"type": "int", "name": "y"}, {"type": "string", "name": "z"}],
+input,type                         "type": "record",
+input,name                         "name": "DataDictionary"
+                                 },
+output                           "output": "string",
+method                           "method": "map",
+action                           "action": [
+action,0                           {
+action,0,model.tree.simpleWalk       "model.tree.simpleWalk": [
+action,0,model.tree.simpleW...         "input",
+action,0,model.tree.simpleW...         {"cell": "modelData"},
+action,0,model.tree.simpleW...         {
+action,0,model.tree.simpleW...           "params": [
+action,0,model.tree.simpleW...             {"d": "DataDictionary"},
+action,0,model.tree.simpleW...             {
+action,0,model.tree.simpleW...               "t": {
+action,0,model.tree.simpleW...                 "fields": [...],
+action,0,model.tree.simpleW...                 "type": "record",
+action,0,model.tree.simpleW...                 "name": "TreeNode"
+                                             }
+                                           }
+                                         ],
+action,0,model.tree.simpleW...           "ret": "boolean",
+action,0,model.tree.simpleW...           "do": [
+action,0,model.tree.simpleW...             {"model.tree.simpleTest": ["d", "t"]}
+                                         ]
+                                       }
+                                     ]
+                                   }
+                                 ],
+cells                            "cells": {
+cells,modelData                    "modelData": {
+cells,modelData,type                 "type": "TreeNode",
+cells,modelData,init                 "init": {
+cells,modelData,init,operator          "operator": "<",
+cells,modelData,init,field             "field": "x",
+cells,modelData,init,fail              "fail": {
+cells,modelData,init,fail,T...           "TreeNode": {"operator": "==", "field": "z", "fail": {"string": "leaf-4"}, "value": {"string": "hello"}, "pass": {"string": "leaf-3"}}
+                                       },
+cells,modelData,init,value             "value": {"double": 1.0},
+cells,modelData,init,pass              "pass": {
+cells,modelData,init,pass,T...           "TreeNode": {"operator": "==", "field": "z", "fail": {"string": "leaf-2"}, "value": {"string": "hello"}, "pass": {"string": "leaf-1"}}
+                                       }
+                                     },
+cells,modelData,shared               "shared": false,
+cells,modelData,rollback             "rollback": false
+                                   }
+                                 }
+                               }
+>>> engine, = PFAEngine.fromJson(pfaDocument)
+>>> engine.action({"x": 0.9, "y": 0, "z": "hello"})
+u'leaf-1'
+>>> engine.action({"x": 0.9, "y": 0, "z": "goodbye"})
+u'leaf-2'
+>>> engine.action({"x": 1.1, "y": 0, "z": "hello"})
+u'leaf-3'
+>>> engine.action({"x": 1.1, "y": 0, "z": "goodbye"})
+u'leaf-4'
+```
+
+Implementing additional models would simply require a traversal over the appropriate PMML XML tags and conversion to the corresponding PFA JSON.
