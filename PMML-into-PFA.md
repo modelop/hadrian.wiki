@@ -127,4 +127,179 @@ action,0,/,1                           {"m.sqrt": [4.0]}
 2.0
 ```
 
+PMML preprocessing transformations are converted into chains of PFA function applications. All of PMML's built-in functions are supported.
+
+```xml
+>>> pmmlDocument = '''
+<PMML version="4.2">
+    <Header copyright=""/>
+    <DataDictionary>
+        <DataField name="x" optype="continuous" dataType="double" />
+    </DataDictionary>
+    <BaselineModel>
+        <LocalTransformations>
+            <DerivedField name="y" optype="continuous" dataType="double">
+                <Apply function="min">
+                    <FieldRef field="x"/>
+                    <Constant dataType="double">0</Constant>
+                </Apply>
+            </DerivedField>
+        </LocalTransformations>
+        <TestDistributions field="y" testStatistic="zValue">
+            <Baseline>
+                <GaussianDistribution mean="0" variance="1"/>
+            </Baseline>
+        </TestDistributions>
+    </BaselineModel>
+</PMML>
+'''
+```
+
+```
+>>> pfaDocument = pmmlToNode(pmmlDocument)
+>>> look(pfaDocument)
+index                          data
+------------------------------------------------------------
+                               {
+name                             "name": "Engine_7",
+input                            "input": {
+input,fields                       "fields": [{"type": "double", "name": "x"}],
+input,type                         "type": "record",
+input,name                         "name": "DataDictionary"
+                                 },
+output                           "output": "double",
+method                           "method": "map",
+action                           "action": [
+action,0                           {
+action,0,let                         "let": {
+action,0,let,y                         "y": {
+action,0,let,y,min                       "min": [
+action,0,let,y,min,0                       {
+action,0,let,y,min,0,attr                    "attr": "input",
+action,0,let,y,min,0,path                    "path": [{"string": "x"}]
+                                           },
+action,0,let,y,min,1                       0.0
+                                         ]
+                                       }
+                                     }
+                                   },
+action,1                           {
+action,1,/                           "/": [
+action,1,/,0                           {"-": ["y", 0.0]},
+action,1,/,1                           {"m.sqrt": [1.0]}
+                                     ]
+                                   }
+                                 ]
+                               }
+>>> 
+>>> engine, = PFAEngine.fromJson(pfaDocument)
+>>> engine.action({"x": 3})
+0.0
+>>> engine.action({"x": 2})
+0.0
+>>> engine.action({"x": 1})
+0.0
+>>> engine.action({"x": 0})
+0.0
+>>> engine.action({"x": -1})
+-1.0
+>>> engine.action({"x": -2})
+-2.0
+>>> engine.action({"x": -3})
+-3.0
+```
+
+PMML's `<DefineFunction>` tags become user-defined functions in PFA.
+
+```xml
+>>> pmmlDocument = '''
+<PMML version="4.2">
+    <Header copyright=""/>
+    <DataDictionary>
+        <DataField name="x" optype="continuous" dataType="double" />
+    </DataDictionary>
+    <TransformationDictionary>
+        <DefineFunction name="square">
+            <ParameterField name="a" dataType="double"/>
+            <Apply function="*">
+                <FieldRef field="a"/>
+                <FieldRef field="a"/>
+            </Apply>
+        </DefineFunction>
+    </TransformationDictionary>
+    <BaselineModel>
+        <LocalTransformations>
+            <DerivedField name="y" optype="continuous" dataType="double">
+                <Apply function="square">
+                    <FieldRef field="x"/>
+                </Apply>
+            </DerivedField>
+        </LocalTransformations>
+        <TestDistributions field="y" testStatistic="zValue">
+            <Baseline>
+                <GaussianDistribution mean="0" variance="1"/>
+            </Baseline>
+        </TestDistributions>
+    </BaselineModel>
+</PMML>
+'''
+```
+
+```
+>>> pfaDocument = pmmlToNode(pmmlDocument)
+>>> look(pfaDocument)
+index                          data
+------------------------------------------------------------
+                               {
+name                             "name": "Engine_9",
+input                            "input": {
+input,fields                       "fields": [{"type": "double", "name": "x"}],
+input,type                         "type": "record",
+input,name                         "name": "DataDictionary"
+                                 },
+output                           "output": "double",
+method                           "method": "map",
+action                           "action": [
+action,0                           {
+action,0,let                         "let": {
+action,0,let,y                         "y": {
+action,0,let,y,u.square                  "u.square": [
+action,0,let,y,u.square,0                  {
+action,0,let,y,u.square,0,attr               "attr": "input",
+action,0,let,y,u.square,0,path               "path": [{"string": "x"}]
+                                           }
+                                         ]
+                                       }
+                                     }
+                                   },
+action,1                           {
+action,1,/                           "/": [
+action,1,/,0                           {"-": ["y", 0.0]},
+action,1,/,1                           {"m.sqrt": [1.0]}
+                                     ]
+                                   }
+                                 ],
+fcns                             "fcns": {
+fcns,square                        "square": {
+fcns,square,params                   "params": [{"a": "double"}],
+fcns,square,ret                      "ret": "double",
+fcns,square,do                       "do": [
+fcns,square,do,0                       {"*": ["a", "a"]}
+                                     ]
+                                   }
+                                 }
+                               }
+>>> 
+>>> engine, = PFAEngine.fromJson(pfaDocument)
+>>> engine.action({"x": 0})
+0.0
+>>> engine.action({"x": 1})
+1.0
+>>> engine.action({"x": 2})
+4.0
+>>> engine.action({"x": 3})
+9.0
+>>> engine.action({"x": 4})
+16.0
+```
 
