@@ -26,7 +26,13 @@ When you do `from titus.producer.tools import *`, you get a Python-based DSL for
 | LE | `LE(3.14)` | `# <= 3.14` | number less than or equal to specified value |
 | GT | `GT(3.14)` | `# > 3.14` | number greater than specified value |
 | GE | `GE(3.14)` | `# >= 3.14` | number greater than or equal to specified value |
-
+| Approx | `Approx(3.14, 0.01)` | `3.14 +- 0.01` | number with a two-sided range |
+| RegEx | `RegEx("some.*string")` | `/some.*string/` | strings by (ordinary) regular expression |
+|       | `RegEx("some.*string", flags="i")` | `/some.*string/i` | Python regular expression [flags](https://docs.python.org/2/library/re.html#re.I) |
+|       | `RegEx("from", "to")` | `/from/to/` | regular expression with replacement text (only used by functions that change the JSON) |
+| Start | `Start(1, 2, 3)` | `[1, 2, 3, ...]` | JSON array that begins with specified values, may contain non-trivial patterns |
+| End | `End(8, 9, 10)` | `[..., 8, 9, 10]` | JSON array that ends with specified values, may contain non-trivial patterns |
+| Min | `Min(key1=value1, key2=value2)` | `{key1: value1, "key2": value2, ...}` | JSON object that contains _at least_ a given set of key-value pairs, which may contain non-trivial _values_ (not _keys_) |
 
 
 
