@@ -41,7 +41,7 @@ The simplest PMML document allowed by its XSD is
 
 though it's not clear what such a document ought to do. The `pmmlToNode` converts it into a scoring engine that asserts an input schema but produces nothing:
 
-```javascript
+```python
 >>> look(pmmlToNode(pmmlDocument))
 index                          data
 ------------------------------------------------------------
@@ -82,7 +82,7 @@ To make the PMML do something, we should give it a model. The simplest model is 
 
 This translates to a PFA document that performs these two transformations.
 
-```javascript
+```python
 >>> pfaDocument = pmmlToNode(pmmlDocument)
 >>> look(pfaDocument)
 index                          data
@@ -155,7 +155,7 @@ PMML preprocessing transformations are converted into chains of PFA function app
 '''
 ```
 
-```javascript
+```python
 >>> pfaDocument = pmmlToNode(pmmlDocument)
 >>> look(pfaDocument)
 index                          data
@@ -245,7 +245,7 @@ PMML's `<DefineFunction>` tags become user-defined functions in PFA.
 '''
 ```
 
-```javascript
+```python
 >>> pfaDocument = pmmlToNode(pmmlDocument)
 >>> look(pfaDocument)
 index                          data
@@ -343,7 +343,7 @@ PMML decision trees can also be converted into the corresponding PFA structure.
 '''
 ```
 
-```javascript
+```python
 >>> pfaDocument = pmmlToNode(pmmlDocument)
 >>> look(pfaDocument)
 index                          data
