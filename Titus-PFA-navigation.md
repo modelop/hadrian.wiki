@@ -79,19 +79,21 @@ but that still isn't particularly convenient for deep objects. Also, finding a p
 The `titus.producer.tools` module (loaded as `t` here) has a `get` method that treats Python's JSON representation as a tree that can be traversed with a path from root to any element. The above example becomes
 
 ```python
->>> t.get(pfaDocument, ("cells", "forest", "init", 29, "pass", "TreeNode", "fail", "TreeNode", "value"))
+>>> t.get(pfaDocument, ("cells", "forest", "init", 29, "pass", "TreeNode", \
+                        "fail", "TreeNode", "value"))
 ```
 
 or even
 
 ```python
->>> t.get(pfaDocument, "cells, forest, init, 29, pass, TreeNode, fail, TreeNode, value")
+>>> t.get(pfaDocument, "cells,forest,init,29,pass,TreeNode,fail,TreeNode,value")
 ```
 
 There is a corresponding `t.assign` for assignment.
 
 ```python
-t.assign(pfaDocument, "cells, forest, init, 29, pass, TreeNode, fail, TreeNode, value", {"array": ["three", "four"]})
+t.assign(pfaDocument, "cells,forest,init,29,pass,TreeNode,fail,TreeNode,value", \
+             {"array": ["three", "four"]})
 ```
 
 
