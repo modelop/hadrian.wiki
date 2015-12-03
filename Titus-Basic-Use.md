@@ -2,10 +2,11 @@
 
 [Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.1; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
-Launch a Python prompt and import `PFAEngine`:
+Launch a Python prompt and import `json` and `PFAEngine`:
 
     Python 2.7.6
     Type "help", "copyright", "credits" or "license" for more information.
+    >>> import json
     >>> from titus.genpy import PFAEngine
 
 ## Simplest possible scoring engines
@@ -111,6 +112,69 @@ Data passed to Titus (or received from Titus) must take the following form.
 | union | untagged object | `3`, `"hello"`, or `None` |
 |       | tagged object | `{"int": 3}`, `{"string": "hello"}`, or `None` |
 
+Titus functions are designed to accept unions in tagged or untagged form and produce unions in tagged form. The [Python Avro library](https://pypi.python.org/pypi/avro/1.7.7) produces tagged unions and unicode strings and the [fastavro library](https://pypi.python.org/pypi/fastavro/0.9.5) produces untagged unions and raw strings.
+
+## Snapshots
+
+Snapshots are representations of a PFA engine's state at a moment in time. They are only relevant if the engine has a mutable state. Let's start by making a mutable scoring engine and filling it with some state.
+
+```python
+>>> engine4, = PFAEngine.fromYaml('''
+... input: int
+... output: {type: array, items: int}
+... cells:
+...   history:
+...     type: {type: array, items: int}
+...     init: []
+... action:
+...   cell: history
+...   to: {a.append: [{cell: history}, input]}
+... ''')
+>>> print engine4.action(1)
+[1]
+>>> print engine4.action(2)
+[1, 2]
+>>> print engine4.action(3)
+[1, 2, 3]
+>>> print engine4.action(4)
+[1, 2, 3, 4]
+>>> print engine4.action(5)
+[1, 2, 3, 4, 5]
+```
+
+The `snapshot` method locks the scoring engine and turns the state of the engine into a new AST that could be immediately serializxed as a PFA file.
+
+```python
+>>> print engine4.snapshot()
+EngineConfig(name=Engine_3,
+    method=map,
+    inputPlaceholder="int",
+    outputPlaceholder={"items": "int", "type": "array"},
+    begin=[],
+    action=[CellTo(u'history', [], Call(u'a.append', [CellGet(u'history', []), Ref(u'input')]))],
+    end=[],
+    fcns={},
+    zero=None,
+    merge=None,
+    cells={u'history': Cell({"items": "int", "type": "array"}, '[1, 2, 3, 4, 5]', False, False, 'embedded')},
+    pools={},
+    randseed=None,
+    doc=None,
+    version=None,
+    metadata={},
+    options={})
+```
+
+To get the values, dig into the [`EngineConfig`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.pfaast.EngineConfig.html) object to get the `init` of the relevant cell or pool. Then use `json.loads` to convert the serialized form into an object.
+
+```python
+>>> print json.loads(engine4.snapshot().cells["history"].init)
+[1, 2, 3, 4, 5]
+```
+
+### Abstract Syntax Tree
+
+The PFA AST is an immutable tree structure built from the serialized JSON, stored in `engine.config`, which is an [`EngineConfig`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.pfaast.EngineConfig.html). You can query anything about the original PFA file in a structured way through this AST. For instance,
 
 
 
