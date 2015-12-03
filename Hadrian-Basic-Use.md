@@ -57,7 +57,7 @@ scala> engine.action(java.lang.Double.valueOf(3.14))
 res0: AnyRef = 103.14
 ```
 
-For Java accessibility, the `action` method takes and returns boxed values of type `AnyRef` (`Object` in Java). See [Feeding-Data-to-Hadrian] for a complete menu.
+For Java accessibility, the `action` method takes and returns boxed values of type `AnyRef` (`Object` in Java). See [Hadrian data format](Hadrian-Data-Format) for a complete menu.
 
 You should only ever see one of the following exceptions at runtime
 
