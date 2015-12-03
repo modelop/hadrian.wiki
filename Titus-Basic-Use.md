@@ -264,8 +264,8 @@ In fact, this is how Titus generates code in general. A `walk` over the tree che
 ... 
 >>> symbolTable = SymbolTable(None, {}, {}, {}, True, False)
 >>> symbolTable.put("input", AvroDouble())
->>> print engine.config.action[0].walk(GenerateLisp(), symbolTable, FunctionTable.blank(), \
-...                                    EngineOptions({}, {}), PFAVersion(0, 8, 1))[1]
+>>> engine.config.action[0].walk(GenerateLisp(), symbolTable, FunctionTable.blank(), \
+...                              EngineOptions({}, {}), PFAVersion(0, 8, 1))[1]
 ... 
 (+ input 100)
 >>> 
@@ -275,8 +275,8 @@ In fact, this is how Titus generates code in general. A `walk` over the tree che
 ... action: {+: [{/: [input, 2]}, {m.sqrt: input}]}
 ... ''')
 ... 
->>> print engine6.config.action[0].walk(GenerateLisp(), symbolTable, FunctionTable.blank(), \
-...                                     EngineOptions({}, {}), PFAVersion(0, 8, 1))[1]
+>>> engine6.config.action[0].walk(GenerateLisp(), symbolTable, FunctionTable.blank(), \
+...                               EngineOptions({}, {}), PFAVersion(0, 8, 1))[1]
 ... 
 (+ (/ input 2) (m.sqrt input))
 ```
