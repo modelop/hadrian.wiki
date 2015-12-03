@@ -204,9 +204,79 @@ The function object (`pf` in this case) must have another function associated wi
 
 You can also build new scoring engines by passing a replacement function. This one turns instances of 100 into 999. You can do quite a lot just by crafting the right partial function.
 
+```python
+>>> from titus.pfaast import LiteralInt
+>>> def pf(x): return LiteralInt(999)
+... 
+>>> pf.isDefinedAt = lambda x: isinstance(x, LiteralInt) and x.value == 100
+>>> 
+>>> engine.config.replace(pf)
+EngineConfig(name=Engine_1,
+    method=map,
+    inputPlaceholder="double",
+    outputPlaceholder="double",
+    begin=[],
+    action=[Call(u'+', [Ref(u'input'), LiteralInt(999)])],
+    end=[],
+    fcns={},
+    zero=None,
+    merge=None,
+    cells={},
+    pools={},
+    randseed=None,
+    doc=None,
+    version=None,
+    metadata={},
+    options={})
+```
 
+In fact, this is how Titus generates code in general. A `walk` over the tree checks for semantic errors while calling a `Task` at each node. Usually, this `Task` is to create Python code, but it could be anything. This small example generates Lisp.
 
-
-
-
-
+```python
+>>> from titus.pfaast import *
+>>> from titus.datatype import *
+>>> from titus.options import EngineOptions
+>>> from titus.signature import PFAVersion
+>>> 
+>>> class LispCode(TaskResult): pass
+... 
+>>> class LispFunction(LispCode):
+...     def __init__(self, car, cdr):
+...         self.car = car
+...         self.cdr = cdr
+...     def __repr__(self):
+...         return "(" + self.car + " " + " ".join(repr(x) for x in self.cdr) + ")"
+... 
+>>> class LispSymbol(LispCode):
+...     def __init__(self, name):
+...         self.name = name
+...     def __repr__(self):
+...         return self.name
+... 
+>>> class GenerateLisp(Task):
+...     def __call__(self, context, engineOptions):
+...         if isinstance(context, Call.Context):
+...             return LispFunction(context.fcn.name, context.args)
+...         elif isinstance(context, Ref.Context):
+...             return LispSymbol(context.name)
+...         elif isinstance(context, LiteralInt.Context):
+...             return LispSymbol(str(context.value))
+... 
+>>> symbolTable = SymbolTable(None, {}, {}, {}, True, False)
+>>> symbolTable.put("input", AvroDouble())
+>>> print engine.config.action[0].walk(GenerateLisp(), symbolTable, FunctionTable.blank(), \
+...                                    EngineOptions({}, {}), PFAVersion(0, 8, 1))[1]
+... 
+(+ input 100)
+>>> 
+>>> engine6, = PFAEngine.fromYaml('''
+... input: double
+... output: double
+... action: {+: [{/: [input, 2]}, {m.sqrt: input}]}
+... ''')
+... 
+>>> print engine6.config.action[0].walk(GenerateLisp(), symbolTable, FunctionTable.blank(), \
+...                                     EngineOptions({}, {}), PFAVersion(0, 8, 1))[1]
+... 
+(+ (/ input 2) (m.sqrt input))
+```
