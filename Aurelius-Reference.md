@@ -19,11 +19,6 @@ Constructs a list-of-lists Avro schema for the boolean (logical) type.
 **Usage:** `avro.boolean`
 
 
-**Examples:**
-
-```R
-
-```
 
 ### avro.bytes
 
@@ -32,11 +27,6 @@ Constructs a list-of-lists Avro schema for the bytes (unstructured byte array) t
 **Usage:** `avro.bytes`
 
 
-**Examples:**
-
-```R
-
-```
 
 ### avro.double
 
@@ -45,11 +35,6 @@ Constructs a list-of-lists Avro schema for the double (floating-point numeric wi
 **Usage:** `avro.double`
 
 
-**Examples:**
-
-```R
-
-```
 
 ### avro.enum
 
@@ -90,11 +75,6 @@ Constructs a list-of-lists Avro schema for the float (floating-point numeric wit
 **Usage:** `avro.float`
 
 
-**Examples:**
-
-```R
-
-```
 
 ### avro.fromFrame
 
@@ -134,11 +114,6 @@ Constructs a list-of-lists Avro schema for the int (integer numeric with 32-bit 
 **Usage:** `avro.int`
 
 
-**Examples:**
-
-```R
-
-```
 
 ### avro.long
 
@@ -147,11 +122,6 @@ Constructs a list-of-lists Avro schema for the long (integer numeric with 64-bit
 **Usage:** `avro.long`
 
 
-**Examples:**
-
-```R
-
-```
 
 ### avro.map
 
@@ -174,11 +144,6 @@ Constructs a list-of-lists Avro schema for the null type (type with only one val
 **Usage:** `avro.null`
 
 
-**Examples:**
-
-```R
-
-```
 
 ### avro.record
 
@@ -203,11 +168,6 @@ Constructs a list-of-lists Avro schema for the string (UTF-8) type.
 **Usage:** `avro.string`
 
 
-**Examples:**
-
-```R
-
-```
 
 ### avro.type
 
