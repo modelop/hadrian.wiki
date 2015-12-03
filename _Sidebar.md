@@ -2,6 +2,6 @@
    * [Installation](Installation)
    * [Hadrian API](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine)
    * [Titus API](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.genpy.PFAEngine.html)
-   * [PrettyPFA](PrettyPFA-Reference)
+   * [PrettyPFA reference](PrettyPFA-Reference)
    * [Aurelius API](Aurelius-Reference)
    * [Aurelius R conversion](Aurelius-Rcode-Transformation)
