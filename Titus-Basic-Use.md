@@ -32,6 +32,63 @@ For convenience, we could have written it in YAML (all of Titus's unit tests are
 
 Notice the comma (`,`) after `engine`. The `PFAEngine.fromJson` and `PFAEngine.fromYaml` functions produce a collection of `PFAEngine` objects from one PFA file (pass `multiplicity = 4` and drop the comma to see that). The comma makes the left-hand side a one-element tuple, effectively unpacking the singleton list. These scoring engines can run in parallel and share memory. For now, though, we're only interested in one scoring engine.
 
+By virtue of having created an engine, the PFA has been fully validated. If the PFA is not valid, you would see
+
+   * a `ValueError` because the JSON wasn't valid;
+   * a `yaml.scanner.ScannerError` because the YAML wan't valid;
+   * [`PFASyntaxException`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.errors.PFASyntaxException.html) if Titus could not build an [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree) of the PFA from the JSON, for instance if a JSON field name is misspelled;
+   * [`PFASemanticException`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.errors.PFASemanticException.html) if Titus could not build Python code from the AST, for instance if data types don't match;
+   * [`PFAInitializationException`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.errors.PFAInitializationException.html) if Titus could not create a scoring engine instance, for instance if the cell/pool data are incorrectly formatted.
+
+Now run the scoring engine on some sample input:
+
+```python
+>>> print engine.action(3.14)
+103.14
+```
+
+You should only ever see one of the following exceptions at runtime
+
+   * [`PFARuntimeException`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.errors.PFARuntimeException.html) if a PFA library function encountered an exceptional case, such as `a.max` of an empty list.
+   * [`PFAUserException`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.errors.PFAUserException.html) if the PFA has explicit `{"error": "my error message"}` directives.
+   * [`PFATimeoutException`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.errors.PFATimeoutException.html) if the PFA has some `"options": {"timeout": 1000}` set and a calculation takes too long.
+
+### Emit-type engines
+
+Of the three types of PFA scoring engine (map, emit, and fold), emit requires special attention in scoring. Map and fold engines yield results as the return value of the function (and fold do so cumulatively), but emit engines always return `None`. The only way to get results from them is by passing a callback function.
+
+```python
+>>> engine2, = PFAEngine.fromYaml('''
+... input: double
+... output: double
+... method: emit
+... action:
+...   - if:
+...       ==: [{"%": [input, 2]}, 0]
+...     then:
+...       - emit: input
+...       - emit: {/: [input, 2]}
+... ''')
+... 
+>>> def newEmit(x):
+...     print "output:", x
+... 
+>>> engine2.emit = newEmit
+>>> 
+>>> for x in range(1, 5+1):
+...     print "input:", x
+...     engine2.action(x)
+input: 1
+input: 2
+output: 2.0
+output: 1.0
+input: 3
+input: 4
+output: 4.0
+output: 2.0
+input: 5
+```
+
 
 
 
