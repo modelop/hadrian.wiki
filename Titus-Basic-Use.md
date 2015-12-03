@@ -130,22 +130,23 @@ Snapshots are representations of a PFA engine's state at a moment in time. They 
 ...   cell: history
 ...   to: {a.append: [{cell: history}, input]}
 ... ''')
->>> print engine4.action(1)
+... 
+>>> engine4.action(1)
 [1]
->>> print engine4.action(2)
+>>> engine4.action(2)
 [1, 2]
->>> print engine4.action(3)
+>>> engine4.action(3)
 [1, 2, 3]
->>> print engine4.action(4)
+>>> engine4.action(4)
 [1, 2, 3, 4]
->>> print engine4.action(5)
+>>> engine4.action(5)
 [1, 2, 3, 4, 5]
 ```
 
 The `snapshot` method locks the scoring engine and turns the state of the engine into a new AST that could be immediately serializxed as a PFA file.
 
 ```python
->>> print engine4.snapshot()
+>>> engine4.snapshot()
 EngineConfig(name=Engine_3,
     method=map,
     inputPlaceholder="int",
@@ -168,13 +169,42 @@ EngineConfig(name=Engine_3,
 To get the values, dig into the [`EngineConfig`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.pfaast.EngineConfig.html) object to get the `init` of the relevant cell or pool. Then use `json.loads` to convert the serialized form into an object.
 
 ```python
->>> print json.loads(engine4.snapshot().cells["history"].init)
+>>> json.loads(engine4.snapshot().cells["history"].init)
 [1, 2, 3, 4, 5]
 ```
 
 ### Abstract Syntax Tree
 
 The PFA AST is an immutable tree structure built from the serialized JSON, stored in `engine.config`, which is an [`EngineConfig`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.pfaast.EngineConfig.html). You can query anything about the original PFA file in a structured way through this AST. For instance,
+
+```python
+>>> engine.config.action[0]
+Call(u'+', [Ref(u'input'), LiteralInt(100)])
+
+>>> engine.config.action[0].__class__.__name__
+'Call'
+
+>>> engine.config.input.avroType
+"double"
+```
+
+There are also a few methods for recursively walking over the AST. The `collect` method applies a partial function to all nodes in the tree and produces a list of matches. For instance, to get all `Expressions` (function calls like "+", symbol references like "input", and literal values like "100"), do
+
+```python
+>>> from titus.pfaast import Expression
+>>> def pf(x): return x
+... 
+>>> pf.isDefinedAt = lambda x: isinstance(x, Expression)
+>>> 
+>>> engine.config.collect(pf)
+[Call(u'+', [Ref(u'input'), LiteralInt(100)]), Ref(u'input'), LiteralInt(100)]
+```
+
+The function object (`pf` in this case) must have another function associated with it to define the domain, making it a partial function in analogy with Scala's [`PartialFunction` class](http://blog.bruchez.name/2011/10/scala-partial-functions-without-phd.html).
+
+You can also build new scoring engines by passing a replacement function. This one turns instances of 100 into 999. You can do quite a lot just by crafting the right partial function.
+
+
 
 
 
