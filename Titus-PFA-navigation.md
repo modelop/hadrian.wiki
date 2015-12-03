@@ -28,12 +28,12 @@ Technically, it's human-readable, but it isn't organized well enough to be pract
 
 [Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.1; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
-Launch a Python prompt and import `json` and `look`:
+Launch a Python prompt and import `json` and `titus.producer.tools`:
 
     Python 2.7.6
     Type "help", "copyright", "credits" or "license" for more information.
     >>> import json
-    >>> from titus.producer.tools import look
+    >>> import titus.producer.tools as t
 
 and download [myModel.pfa](https://github.com/opendatagroup/hadrian/wiki/model/myModel.pfa). Also, verify that you can run the `pfainspector` script (it gets installed in your executable path when you install Titus).
 
@@ -56,9 +56,43 @@ This loads the JSON text into Python objects with the following substitutions:
 | array | `[1, 2, 3]` | list | `[1, 2, 3]` |
 | object | `{"one": 1, "two": 2}` | dict | `{'one': 1, 'two': 2}` |
 
+You can navigate these types using ordinary Python square brackets, like this:
 
+```python
+>>> pfaDocument["cells"]["forest"]["init"][29]["pass"] \
+...                ["TreeNode"]["fail"]["TreeNode"]["value"]
+{u'array': [u'three']}
+```
 
+or modify them like this:
 
+```python
+>>> pfaDocument["cells"]["forest"]["init"][29]["pass"] \
+...                ["TreeNode"]["fail"]["TreeNode"]["value"] = \
+...                    {"array": ["three", "four"]}
+```
+
+but that still isn't particularly convenient for deep objects. Also, finding a path involves many interactive steps, asking for the `.keys()` or `len()` at each level, to avoid flooding the output with huge PFA fragments.
+
+## Navigation tools in Titus
+
+The `titus.producer.tools` module (loaded as `t` here) has a `get` method that treats Python's JSON representation as a tree that can be traversed with a path from root to any element. The above example becomes
+
+```python
+>>> t.get(pfaDocument, ("cells", "forest", "init", 29, "pass", "TreeNode", "fail", "TreeNode", "value"))
+```
+
+or even
+
+```python
+>>> t.get(pfaDocument, "cells, forest, init, 29, pass, TreeNode, fail, TreeNode, value")
+```
+
+There is a corresponding `t.assign` for assignment.
+
+```python
+t.assign(pfaDocument, "cells, forest, init, 29, pass, TreeNode, fail, TreeNode, value", {"array": ["three", "four"]})
+```
 
 
 
