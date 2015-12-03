@@ -66,3 +66,7 @@ Finished transforming JSON after 0.22 secs
 ```
 
 Multiple cells and pools can be extracted at once by passing multiple `--cell-XXX` or `--pool-XXX` arguments. The names of the cells and pools must be known.
+
+## Alternative method
+
+The pfaexternalize script streams a PFA file on the assumption that it is too large to load into memory. Although this makes it possible to act on files of arbitrarily large size, it is slower than loading the whole file into memory before performing the operation. For that case, use the [pfainspector](Titus-pfainspector#overview-of-features) command-line tool to perform the conversion by hand.
