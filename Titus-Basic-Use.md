@@ -89,6 +89,30 @@ output: 2.0
 input: 5
 ```
 
+## Titus Data Format
+
+Data passed to Titus (or received from Titus) must take the following form.
+
+| Avro type | Type in Titus | Example |
+|:----------|:--------------|:--------|
+| null | NoneType | `None` |
+| boolean | bool | `True`, `False` |
+| int | int or long | `3` |
+| long | int or long | `3L` |
+| float | int, long, or float | `3.14` |
+| double | int, long, or float | `3.14` |
+| string | str or unicode (Python 2) | `"hello"` |
+| bytes | str (Python 2) | `"\x00\x01\x02"` |
+| array | list or tuple | `[1, 2, 3]` |
+| map | dict | `{"one": 1, "two": 2}` |
+| record | dict | `{"x": 1, "y": "hello"}` |
+| fixed | str (Python 2) | `"\x00\x01\x02"` |
+| enum | str or unicode (Python 2) | `"third"` |
+| union | untagged object | `3`, `"hello"`, or `None` |
+|       | tagged object | `{"int": 3}`, `{"string": "hello"}`, or `None` |
+
+
+
 
 
 
