@@ -1,3 +1,5 @@
+This page provides an introduction to using Hadrian. It deliberately mirrors the [Titus Basic Use](Titus-Basic-Use) page.
+
 ## Before you begin...
 
 Download any [pre-built Hadrian JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) that includes dependencies. This article was tested with Hadrian 0.8.1; newer versions should work with no modification. Scala >= 2.10 is required.
