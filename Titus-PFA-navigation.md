@@ -89,14 +89,95 @@ or even
 >>> t.get(pfaDocument, "cells,forest,init,29,pass,TreeNode,fail,TreeNode,value")
 ```
 
-There is a corresponding `t.assign` for assignment.
+There is a corresponding `assign` for assignment.
 
 ```python
 t.assign(pfaDocument, "cells,forest,init,29,pass,TreeNode,fail,TreeNode,value", \
              {"array": ["three", "four"]})
 ```
 
+Finding the relevant path is still an issue, so Titus has a `look` function for browsing.
 
+```
+>>> t.look(pfaDocument)
+index                          data
+------------------------------------------------------------
+                               {
+action                           "action": [
+action,0                           {
+action,0,let                         "let": {
+action,0,let,derived                   "derived": {
+action,0,let,derived,new                 "new": {
+action,0,let,derived,new,x2                "x2": {
+action,0,let,derived,new,x2...               "u.imputeX2": [
+action,0,let,derived,new,x2...                 {...}
+                                             ]
+                                           },
+action,0,let,derived,new,x1                "x1": {
+action,0,let,derived,new,x1...               "s.lower": [
+action,0,let,derived,new,x1...                 {...}
+                                             ]
+                                           }
+                                         },
+action,0,let,derived,type                "type": {
+action,0,let,derived,type,f...             "fields": [{"type": "string", "name": "x1"}, {"type": "double", "name": "x2"}],
+action,0,let,derived,type,type             "type": "record",
+action,0,let,derived,type,name             "name": "Derived"
+                                         }
+                                       }
+                                     }
+                                   },
+action,1                           {
+action,1,let                         "let": {
+```
 
+This function gives tree-indexes on the left and content on the right, pretty-printed such that two levels of depth are inline, six levels of depth are exploded, and anything deeper is hidden in ellipsis (`...`). All of these parameters can be controlled.
 
+```
+>>> help(t.look)
+Help on function look in module titus.producer.tools:
 
+look(expr, maxDepth=8, inlineDepth=2, indexWidth=30, dropAt=True, stream=<open file '<stdout>', mode 'w'>)
+    Print a JSON object on the screen in a readable way.
+    
+    maxDepth: maximum depth to show before printing ellipsis (...)
+    inlineDepth: maximum depth to show on a single line
+    indexWidth: width (in characters) of the index column on the left
+    dropAt: don't show "@" keys
+    stream: allows the output to be sent to a file or stream.
+```
+
+For very deep objects, it's often useful to call `look` once to find part of the path, copy it into a `get`, and then call `look` again to go deeper.
+
+```
+>>> t.look(t.get(pfaDocument, "cells,forest,init,29,pass"))
+index                          data
+------------------------------------------------------------
+                               {
+TreeNode                         "TreeNode": {
+TreeNode,operator                  "operator": "<=",
+TreeNode,field                     "field": "x2",
+TreeNode,fail                      "fail": {
+TreeNode,fail,TreeNode               "TreeNode": {
+TreeNode,fail,TreeNode,oper...         "operator": "in",
+TreeNode,fail,TreeNode,field           "field": "x1",
+TreeNode,fail,TreeNode,fail            "fail": {"string": "bad"},
+TreeNode,fail,TreeNode,value           "value": {"array": ["three", "four"]},
+TreeNode,fail,TreeNode,pass            "pass": {"string": "good"}
+                                     }
+                                   },
+TreeNode,value                     "value": {"double": 7.26247432127833},
+TreeNode,pass                      "pass": {
+TreeNode,pass,TreeNode               "TreeNode": {
+TreeNode,pass,TreeNode,oper...         "operator": "in",
+TreeNode,pass,TreeNode,field           "field": "x1",
+TreeNode,pass,TreeNode,fail            "fail": {"string": "bad"},
+TreeNode,pass,TreeNode,value           "value": {"array": ["three"]},
+TreeNode,pass,TreeNode,pass            "pass": {"string": "good"}
+                                     }
+                                   }
+                                 }
+                               }
+```
+
+These tools are intended for interactive exploration of a PFA document. To find substructures in a way that doesn't depend on index (to be more robust against changes in the PFA document), use [JSON regular expressions](JSON-Regular-Expressions), the next topic.
