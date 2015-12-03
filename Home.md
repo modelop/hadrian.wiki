@@ -56,7 +56,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 **Titus** is a complete, independent implementation of PFA in pure **Python**. It focuses on model development, so it includes model producers and PFA manipulation tools in addition to runtime execution.
 
    * [Complete API reference](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.genpy.PFAEngine.html) (Sphinx)
-   * Loading, validating, and executing PFA in Titus
+   * [Loading, validating, and executing PFA](Titus-Basic-Use) on the Python command prompt
    * PFA development tools
      * PrettyPFA is a more human-readable syntax that converts into PFA: use this to write PFA "code"
        * [Simple example](PrettyPFA-Simple-Example): the quadratic formula
