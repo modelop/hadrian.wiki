@@ -84,10 +84,12 @@ This is what the normalization `t1` looks like as PFA. Since it has unnamed colu
 {'/': [{'-': ['_1', -0.113170895046]}, 1.11869880821]}
 >>> t1.expr("_2")
 {'/': [{'-': ['_2', 0.0375438926037]}, 0.958713316426]}
+>>> 
 >>> t1.let()
 {'let': {'_0': {'/': [{'-': ['_0', -0.08392950604]}, 0.985158554796]},
          '_2': {'/': [{'-': ['_2', 0.0375438926037]}, 0.958713316426]},
          '_1': {'/': [{'-': ['_1', -0.113170895046]}, 1.11869880821]}}}
+>>> 
 >>> t1.new(AvroArray(AvroDouble()))
 {'new': [{'/': [{'-': ['_0', -0.08392950604]}, 0.985158554796]},
          {'/': [{'-': ['_1', -0.113170895046]}, 1.11869880821]},
@@ -102,14 +104,19 @@ This is what the transformation `t3` looks like. Since it has named columns, the
 {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.sin': ['z']}]}]}
 >>> t3.expr("yprime")
 {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.cos': ['z']}]}]}
+>>> 
 >>> t3.let()
 {'let': {'xprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.sin': ['z']}]}]},
          'yprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.cos': ['z']}]}]}}}
+>>> 
 >>> t3.new(AvroMap(AvroDouble()))
 {'new': {'xprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.sin': ['z']}]}]},
          'yprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.cos': ['z']}]}]}},
  'type': {'values': 'double', 'type': 'map'}}
->>> recType = AvroRecord([AvroField("xprime", AvroDouble()), AvroField("yprime", AvroDouble())], "Prime")
+>>> 
+>>> recType = AvroRecord([AvroField("xprime", AvroDouble()),
+...                       AvroField("yprime", AvroDouble())], "Prime")
+... 
 >>> t3.new(recType)
 {'new': {'xprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.sin': ['z']}]}]},
          'yprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.cos': ['z']}]}]}},
