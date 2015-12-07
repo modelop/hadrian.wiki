@@ -10,13 +10,13 @@ The [`titus.producer.transformation.Transformation`](http://opendatagroup.github
 
 Download and install [Titus](Installation#case-4-you-want-to-install-titus-in-python) and [Numpy](http://www.numpy.org/).  This article was tested with Titus 0.8.1 and Numpy 1.8.2; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
-Launch a Python prompt and import `numpy` and `titus.producer.transformation`:
+Launch a Python prompt and import `numpy`, `titus.producer.transformation`, and some Avro types for generating PFA output:
 
     Python 2.7.6
     Type "help", "copyright", "credits" or "license" for more information.
     >>> import numpy as np
     >>> from titus.producer.transformation import Transformation
-    >>> from titus.datatype import AvroArray, AvroMap, AvroDouble, AvroRecord
+    >>> from titus.datatype import AvroArray, AvroMap, AvroDouble, AvroRecord, AvroField
 
 ## Dataset formats
 
@@ -75,7 +75,7 @@ Although the transformations were expressed in PrettyPFA, those expressions were
 
 The `Transformation` class has three methods to create a PFA snippet. The `expr` method creates a PFA expression that can be embedded in a larger calculation (as an argument in model input, for instance), though it is limited to one data column. The `let` method creates a PFA "let" block that defines several new variables at once. The `new` method creates a PFA "new" expression that creates an array, a map, or a record. Your choice depends on how you need the data formatted.
 
-This is what the normalization `t1` looks like as PFA:
+This is what the normalization `t1` looks like as PFA. Since it has unnamed columns, the data type for `new` is probably `AvroArray(AvroDouble())`.
 
 ```python
 >>> t1.expr("_0")
@@ -95,4 +95,26 @@ This is what the normalization `t1` looks like as PFA:
  'type': {'items': 'double', 'type': 'array'}}
 ```
 
+This is what the transformation `t3` looks like. Since it has named columns, the data type for `new` is probably `AvroMap(AvroDouble())` (if a record type is not defined) or an `AvroRecord` (if it is).
+
+```python
+>>> t3.expr("xprime")
+{'+': [{'**': ['x', 2]}, {'*': ['y', {'m.sin': ['z']}]}]}
+>>> t3.expr("yprime")
+{'+': [{'**': ['x', 2]}, {'*': ['y', {'m.cos': ['z']}]}]}
+>>> t3.let()
+{'let': {'xprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.sin': ['z']}]}]},
+         'yprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.cos': ['z']}]}]}}}
+>>> t3.new(AvroMap(AvroDouble()))
+{'new': {'xprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.sin': ['z']}]}]},
+         'yprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.cos': ['z']}]}]}},
+ 'type': {'values': 'double', 'type': 'map'}}
+>>> recType = AvroRecord([AvroField("xprime", AvroDouble()), AvroField("yprime", AvroDouble())], "Prime")
+>>> t3.new(recType)
+{'new': {'xprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.sin': ['z']}]}]},
+         'yprime': {'+': [{'**': ['x', 2]}, {'*': ['y', {'m.cos': ['z']}]}]}},
+ 'type': 'Prime'}
+```
+
+These PFA expressions are ready to be inserted into a PFA document.
 
