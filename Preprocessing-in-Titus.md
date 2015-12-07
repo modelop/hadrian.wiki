@@ -16,6 +16,7 @@ Launch a Python prompt and import `numpy` and `titus.producer.transformation`:
     Type "help", "copyright", "credits" or "license" for more information.
     >>> import numpy as np
     >>> from titus.producer.transformation import Transformation
+    >>> from titus.datatype import AvroArray, AvroMap, AvroDouble, AvroRecord
 
 ## Dataset formats
 
@@ -60,7 +61,38 @@ Expressions using named columns are somewhat easier to read.
 
     >>> t3 = Transformation(xprime="x**2 + y * m.sin(z)", yprime="x**2 + y * m.cos(z)")
 
+## Applying a transformation to Numpy arrays
 
+Before training a model, you can preprocess your Numpy arrays using the `transform` method.
 
+    >>> normalized = t1.transform(dataFrame1)
+    >>> dataFrame2Prime = t3.transform(dataFrame2)
+    >>> dataFrame3Prime = t3.transform(dataFrame3)
+
+Although the transformations were expressed in PrettyPFA, those expressions were converted to Python/Numpy so that fast, vectorized Numpy functions are called, not Titus's PFA engine.
+
+## Converting a transformation to PFA
+
+The `Transformation` class has three methods to create a PFA snippet. The `expr` method creates a PFA expression that can be embedded in a larger calculation (as an argument in model input, for instance), though it is limited to one data column. The `let` method creates a PFA "let" block that defines several new variables at once. The `new` method creates a PFA "new" expression that creates an array, a map, or a record. Your choice depends on how you need the data formatted.
+
+This is what the normalization `t1` looks like as PFA:
+
+```python
+>>> t1.expr("_0")
+{'/': [{'-': ['_0', -0.08392950604]}, 0.985158554796]}
+>>> t1.expr("_1")
+{'/': [{'-': ['_1', -0.113170895046]}, 1.11869880821]}
+>>> t1.expr("_2")
+{'/': [{'-': ['_2', 0.0375438926037]}, 0.958713316426]}
+>>> t1.let()
+{'let': {'_0': {'/': [{'-': ['_0', -0.08392950604]}, 0.985158554796]},
+         '_2': {'/': [{'-': ['_2', 0.0375438926037]}, 0.958713316426]},
+         '_1': {'/': [{'-': ['_1', -0.113170895046]}, 1.11869880821]}}}
+>>> t1.new(AvroArray(AvroDouble()))
+{'new': [{'/': [{'-': ['_0', -0.08392950604]}, 0.985158554796]},
+         {'/': [{'-': ['_1', -0.113170895046]}, 1.11869880821]},
+         {'/': [{'-': ['_2', 0.0375438926037]}, 0.958713316426]}],
+ 'type': {'items': 'double', 'type': 'array'}}
+```
 
 
