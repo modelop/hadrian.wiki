@@ -1,10 +1,12 @@
+This page provides an introduction to using Hadrian. It deliberately mirrors the [Titus Basic Use](Titus-Basic-Use) page.
+
 ## Before you begin...
 
-Download any [pre-built Hadrian JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) that includes dependencies. This article was tested with Hadrian 0.7.1; newer versions should work with no modification. Scala >= 2.10 is required.
+Download any [pre-built Hadrian JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) that includes dependencies. This article was tested with Hadrian 0.8.1; newer versions should work with no modification. Scala >= 2.10 is required.
 
 Launch a Scala prompt using that JAR as a classpath:
 
-    > scala -cp hadrian-standalone-0.7.1-jar-with-dependencies.jar
+    > scala -cp hadrian-standalone-0.8.1-jar-with-dependencies.jar
 
 and import `com.opendatagroup.hadrian.jvmcompiler.PFAEngine`:
 
@@ -57,7 +59,7 @@ scala> engine.action(java.lang.Double.valueOf(3.14))
 res0: AnyRef = 103.14
 ```
 
-For Java accessibility, the `action` method takes and returns boxed values of type `AnyRef` (`Object` in Java). See [Feeding-Data-to-Hadrian] for a complete menu.
+For Java accessibility, the `action` method takes and returns boxed values of type `AnyRef` (`Object` in Java). See [Hadrian data format](Hadrian-Data-Format) for a complete menu.
 
 You should only ever see one of the following exceptions at runtime
 
@@ -317,6 +319,7 @@ In fact, this is how Hadrian generates code in general. A `walk` over the tree c
 scala> import com.opendatagroup.hadrian.ast._
 scala> import com.opendatagroup.hadrian.datatype._
 scala> import com.opendatagroup.hadrian.options.EngineOptions
+scala> import com.opendatagroup.hadrian.signature.PFAVersion
 
 scala> trait LispCode extends TaskResult
 
@@ -338,7 +341,7 @@ scala> object GenerateLisp extends Task {
 
 scala> val symbolTable = SymbolTable.blank
 scala> symbolTable.put("input", AvroDouble())
-scala> engine.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()))._2
+scala> engine.config.action.head.walk(GenerateLisp, symbolTable, FunctionTable.blank, new EngineOptions(Map(), Map()), PFAVersion(0, 8, 1))._2
 res5: com.opendatagroup.hadrian.ast.TaskResult = (+ input 100)
 
 scala> val engine6 = PFAEngine.fromYaml("""
