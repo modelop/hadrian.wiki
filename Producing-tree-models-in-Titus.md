@@ -48,6 +48,8 @@ dataset = cart.Dataset.fromIterable(datasetGenerator("auto-mpg.tsv"),
 
 Titus loads the data into Numpy arrays, using an integer array and index-based lookup for the categorical strings. (If a string value appears multiple times, its content is stored only once, which is good for large datasets with categories that have only a few unique values.)
 
+## Decision tree learning
+
 Now we declare the tree using this dataset (`fromWholeDataset` means that the predictand, "mpg", is one of the fields in `dataset` and should not be used for prediction; the unnamed constructor assumes the dataset contains predictors only and takes the predictand from another source).
 
 ```python
@@ -78,6 +80,8 @@ def stoppingCondition(node, depth):
 decisionTree.splitUntil(stoppingCondition)
 ```
 
+## PFA output
+
 The tree is complete. You can now create PFA from it, either using `pfaDocument` to get a complete scoring engine or `pfaValue` to get a partial document, for use with customized preprocessing.
 
 ```python
@@ -89,6 +93,8 @@ t.look(pfaDocument)
 import json
 json.dump(pfaDocument, open("regressionTree.pfa", "w"))
 ```
+
+## Testing and tree-diagnostics
 
 To do a quick test, we can create a scoring engine in Titus and run the predictor.
 
@@ -105,6 +111,8 @@ for row in file:
     trueMPG = datum["mpg"]
     print predictedMPG, trueMPG  # could plot these points
 ```
+
+<img src="https://github.com/opendatagroup/hadrian/wiki/images/auto-mpg-regressionTree.png" vspace="20">
 
 The fact that the model reproduces the training data is not sufficient for a real data analysis (cross-validate!), but it's enough for this simple example. To get a sense of whether we've overtrained, compute some basic features of the tree itself (number of leaves << training set size is a good start).
 
