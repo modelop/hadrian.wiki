@@ -125,3 +125,148 @@ This is what the transformation `t3` looks like. Since it has named columns, the
 
 These PFA expressions are ready to be inserted into a PFA document.
 
+## Complete example
+
+Suppose we want to normalize an input dataset, perform k-means clustering, and then produce a scoring engine that does the same normalization before using those clusters to classify. Here is how you would do that. Start by importing the relevant libraries.
+
+    >>> import json
+    >>> import titus.producer.kmeans as k
+    >>> import titus.producer.tools as t
+
+Next, transform `dataFrame1` by a mean-shift and standard deviation scaling. This is the same as above (same variable names, too), repeated here for completeness.
+
+    >>> means = dataFrame1.mean(axis=0)
+    >>> stdevs = dataFrame1.std(axis=0)
+    >>> t1 = Transformation("(_0 - {means[0]})/{stdevs[0]}".format(**vars()),
+                            "(_1 - {means[1]})/{stdevs[1]}".format(**vars()), 
+                            "(_2 - {means[2]})/{stdevs[2]}".format(**vars()))
+    >>> normalized = t1.transform(dataFrame1)
+
+Now perform k-means as usual, but use `normalized` as the input dataset.
+
+    >>> kmeans = k.KMeans(5, normalized)
+    >>> kmeans.optimize(k.moving())
+
+Look at the default PFA document that the `KMeans` object provides. The problem with it is that it assumes an input vector that has already been normalized, like its training data.
+
+```
+>>> pfaDocument = kmeans.pfaDocument("Cluster", map(str, range(5)))
+>>> t.look(pfaDocument["action"])
+index                          data
+------------------------------------------------------------
+                               [
+0                                {
+0,attr                             "attr": {
+0,attr,model.cluster.closest         "model.cluster.closest": [
+0,attr,model.cluster.closest,0         "input",
+0,attr,model.cluster.closest,1         {"cell": "clusters"},
+0,attr,model.cluster.closest,2         {
+0,attr,model.cluster.closes...           "params": [
+0,attr,model.cluster.closes...             {"datum": {"items": "double", "type": "array"}},
+0,attr,model.cluster.closes...             {"clusterCenter": {"items": "double", "type": "array"}}
+                                         ],
+0,attr,model.cluster.closes...           "ret": "double",
+0,attr,model.cluster.closes...           "do": [
+0,attr,model.cluster.closes...             {
+0,attr,model.cluster.closes...               "metric.euclidean": [{"fcn": "metric.absDiff"}, "datum", "clusterCenter"]
+                                           }
+                                         ]
+                                       }
+                                     ]
+                                   },
+0,path                             "path": [{"string": "id"}]
+                                 }
+                               ]
+```
+
+The problem is at index `"0,attr,model.cluster.closest,0"`, where the input argument to `model.cluster.closest` is `input`. We want that to be a transformation.
+
+We can make the transformation like this.
+
+```python
+>>> preprocessed = t1.new(AvroArray(AvroDouble()),
+                          _0={"attr": "input", "path": [0]},
+                          _1={"attr": "input", "path": [1]},
+                          _2={"attr": "input", "path": [2]})
+>>> print json.dumps(preprocessed)
+{"new": [{"/": [{"-": [{"attr": "input", "path": [0]}, -0.08392950604]}, 0.985158554796]},
+         {"/": [{"-": [{"attr": "input", "path": [1]}, -0.113170895046]}, 1.11869880821]},
+         {"/": [{"-": [{"attr": "input", "path": [2]}, 0.0375438926037]}, 0.958713316426]}],
+ "type": {"items": "double", "type": "array"}}
+```
+
+where the `_0`, `_1`, and `_2` substitutions pull the individual elements out of the `input` array.
+
+Finally, we replace the content at index `"0,attr,model.cluster.closest,0"` with our transformed expression.
+
+```python
+>>> t.assign(pfaDocument["action"], "0,attr,model.cluster.closest,0", preprocessed)
+```
+
+and look at the result. This is suitable for testing in Titus or writing out as JSON for Hadrian. Improperly preprocessed vectors tend to skew results toward a single cluster.
+
+```
+>>> t.look(pfaDocument["action"], maxDepth=10)
+index                          data
+------------------------------------------------------------
+                               [
+0                                {
+0,attr                             "attr": {
+0,attr,model.cluster.closest         "model.cluster.closest": [
+0,attr,model.cluster.closest,0         {
+0,attr,model.cluster.closes...           "new": [
+0,attr,model.cluster.closes...             {
+0,attr,model.cluster.closes...               "/": [
+0,attr,model.cluster.closes...                 {
+0,attr,model.cluster.closes...                   "-": [
+0,attr,model.cluster.closes...                     {"attr": "input", "path": [0]},
+0,attr,model.cluster.closes...                     -0.08392950604
+                                                 ]
+                                               },
+0,attr,model.cluster.closes...                 0.985158554796
+                                             ]
+                                           },
+0,attr,model.cluster.closes...             {
+0,attr,model.cluster.closes...               "/": [
+0,attr,model.cluster.closes...                 {
+0,attr,model.cluster.closes...                   "-": [
+0,attr,model.cluster.closes...                     {"attr": "input", "path": [1]},
+0,attr,model.cluster.closes...                     -0.113170895046
+                                                 ]
+                                               },
+0,attr,model.cluster.closes...                 1.11869880821
+                                             ]
+                                           },
+0,attr,model.cluster.closes...             {
+0,attr,model.cluster.closes...               "/": [
+0,attr,model.cluster.closes...                 {
+0,attr,model.cluster.closes...                   "-": [
+0,attr,model.cluster.closes...                     {"attr": "input", "path": [2]},
+0,attr,model.cluster.closes...                     0.0375438926037
+                                                 ]
+                                               },
+0,attr,model.cluster.closes...                 0.958713316426
+                                             ]
+                                           }
+                                         ],
+0,attr,model.cluster.closes...           "type": {"items": "double", "type": "array"}
+                                       },
+0,attr,model.cluster.closest,1         {"cell": "clusters"},
+0,attr,model.cluster.closest,2         {
+0,attr,model.cluster.closes...           "params": [
+0,attr,model.cluster.closes...             {"datum": {"items": "double", "type": "array"}},
+0,attr,model.cluster.closes...             {"clusterCenter": {"items": "double", "type": "array"}}
+                                         ],
+0,attr,model.cluster.closes...           "ret": "double",
+0,attr,model.cluster.closes...           "do": [
+0,attr,model.cluster.closes...             {
+0,attr,model.cluster.closes...               "metric.euclidean": [{"fcn": "metric.absDiff"}, "datum", "clusterCenter"]
+                                           }
+                                         ]
+                                       }
+                                     ]
+                                   },
+0,path                             "path": [{"string": "id"}]
+                                 }
+                               ]
+```
