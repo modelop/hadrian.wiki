@@ -4,19 +4,62 @@ Often, you want a PFA scoring engine to exactly reproduce the preprocessing (or 
 
 PFA preprocessing steps are expressed using PFA functions, but the model producer may use its own language to express them. If you're building models in Python/Numpy, you're probably preprocessing the training data as Python lists or Numpy arrays.
 
-The [`titus.producer.transformation.Transformation`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.producer.transformation.Transformation.html) class is intended to help coordinate offline (producer) transformations in Python/Numpy with online (scoring) transformations in PFA. It uses a Python-to-PFA syntax translation engine based on Python's built-in AST.
+The [`titus.producer.transformation.Transformation`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.producer.transformation.Transformation.html) class is intended to help coordinate offline (producer) transformations in Python/Numpy with online (scoring) transformations in PFA.
 
 ## Before you begin...
 
 Download and install [Titus](Installation#case-4-you-want-to-install-titus-in-python) and [Numpy](http://www.numpy.org/).  This article was tested with Titus 0.8.1 and Numpy 1.8.2; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
-Launch a Python prompt and import `titus.producer.transformation`:
+Launch a Python prompt and import `numpy` and `titus.producer.transformation`:
 
     Python 2.7.6
     Type "help", "copyright", "credits" or "license" for more information.
+    >>> import numpy as np
     >>> from titus.producer.transformation import Transformation
 
+## Dataset formats
+
+For the purposes of the `Transformation` class, a dataset is a rectangular table of numbers or strings. It may or may not have column names. Although this is similar to R data.frames, Pandas DataFrames, and SQL tables, the `Transformation` class expects tables without columns names to be in the form of Numpy 2-D arrays and tables with column names to be [Numpy record arrays](http://docs.scipy.org/doc/numpy/user/basics.rec.html) or Python dictionaries of equal-length Numpy 1-D arrays.
+
+For instance, a table without column names would look like
+
+    >>> dataFrame1 = np.random.normal(0.0, 1.0, (100, 3))
+
+and a table with column names would look like
+
+    >>> dataFrame2 = np.core.records.fromarrays((np.random.normal(0, 1, 100),
+                                                 np.random.normal(0, 1, 100),
+                                                 np.random.normal(0, 1, 100)),
+                                                names="x, y, z")
+
+or
+
+    >>> dataFrame3 = {"x": np.random.normal(0, 1, 100),
+                      "y": np.random.normal(0, 1, 100),
+                      "z": np.random.normal(0, 1, 100)}
+
+Transformations can accept any of these forms and it outputs the same type it received.
+
 ## Defining a transformation
+
+Perhaps the most common type of transformation is just an offset and scaling of the inputs.
+
+    >>> means = dataFrame1.mean(axis=0)
+    >>> stdevs = dataFrame1.std(axis=0)
+    >>> t1 = Transformation("(_0 - {means[0]})/{stdevs[0]}".format(**vars()),
+                            "(_1 - {means[1]})/{stdevs[1]}".format(**vars()), 
+                            "(_2 - {means[2]})/{stdevs[2]}".format(**vars()))
+
+But any transformation from the N column input to an M column output is possible. The following takes each of the three input columns (`_0`, `_1`, and `_2`, because they are unnamed) to two output columns (which will be named `_0` and `_1`).
+
+    >>> t2 = Transformation("_0**2 + _1 * m.sin(_2)", "_0**2 + _1 * m.cos(_2)")
+
+Strings are parsed as [PrettyPFA](PrettyPFA-Reference), though an expression built from PFA AST instances (e.g. built using [`titus.reader.jsonToAst`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.reader.jsonToAst.html) or [`titus.reader.yamlToAst`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.reader.yamlToAst.html)) would also work.
+
+Expressions using named columns are somewhat easier to read.
+
+    >>> t3 = Transformation(xprime="x**2 + y * m.sin(z)", yprime="x**2 + y * m.cos(z)")
+
 
 
 
