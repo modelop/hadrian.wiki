@@ -116,7 +116,7 @@ In addition, two fake stopping conditions are provided for diagnostics.
 
 PFA can score clusters with user-specified metrics, so Titus can also produce clusters with user-specified metrics.  The `KMeans` constructor takes a metric object with keyword `metric`; the default is Euclidean:
 
-    >>> kmeans = k.KMeans(3, np_iris, metric=Euclidean(AbsDiff()))
+    >>> kmeans = k.KMeans(3, np_iris, metric=k.Euclidean(k.AbsDiff()))
 
 We use "similarity" to mean a function that takes a one-dimensional cluster center component and a data component and returns their distance.  The most common of these is the absolute difference,
 
