@@ -96,12 +96,13 @@ If the tree splits are purely numeric, the value is `avro.double`; if purely cat
 tm <- avro.typemap(
     Input = inputSchema,
     Output = avro.string,
-    TreeNode = avro.record(list(field    = avro.enum(fieldNames),
-                                operator = avro.string,
-                                value    = avro.union(avro.double, avro.string, avro.array(avro.string)),
-                                pass     = avro.union("TreeNode", avro.string),
-                                fail     = avro.union("TreeNode", avro.string)),
-                           "TreeNode"))
+    TreeNode = avro.record(list(
+        field    = avro.enum(fieldNames),
+        operator = avro.string,
+        value    = avro.union(avro.double, avro.string, avro.array(avro.string)),
+        pass     = avro.union("TreeNode", avro.string),
+        fail     = avro.union("TreeNode", avro.string)),
+        "TreeNode"))
 ```
 
 The following PFA document applies standard tree-scoring to each tree in the forest and reports the majority vote.
