@@ -90,7 +90,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
    * Converting R models
      * [glm](Aurelius-glm)
      * [glmnet](Aurelius-glmnet)
-     * randomForest
+     * [randomForest](Aurelius-randomForest)
      * gbm
 
 <br clear="right">
