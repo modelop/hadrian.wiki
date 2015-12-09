@@ -91,7 +91,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [glm](Aurelius-glm)
      * [glmnet](Aurelius-glmnet)
      * [randomForest](Aurelius-randomForest)
-     * gbm
+     * [gbm](Aurelius-gbm)
 
 <br clear="right">
 
