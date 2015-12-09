@@ -103,7 +103,37 @@ Here's an example PFA document with our `makeVectorCode` preprocessing:
 pfaDocument <- pfa.config(
     input = tm("Input"),
     output = tm("Output"),
-    cells = list(regression = pfa.cell(tm("Regression"),
+    cells = list(regression =
+        pfa.cell(tm("Regression"), list(const = fit$const,
+                                        coeff = unname(fit$coeff)))),
+    action = expression(
+        vector <- makeVectorCode,
+        model.reg.linear(vector, regression)
+        ))
 ```
 
+Without it, we'd just pass `input` as the first argument to `model.reg.linear`. If this is logistic regression (or there's some other reason you want to postprocess with a link function, wrap the `model.reg.linear` with `m.link.logit` or [another link function](http://dmg.org/pfa/docs/library/#lib:m.link).
 
+To write the PFA to a file, use
+
+```R
+json(pfaDocument, fileName = "mymodel.pfa")
+```
+
+## Testing
+
+If you have Titus and rPython installed (see [installation page](Installation#case-5-you-want-to-use-aurelius-in-r)), you can test the scoring engine without leaving R.
+
+```R
+engine <- pfa.engine(pfaDocument)    # verifies that pfaDocument is internally consistent
+
+engine$action(list(field1 = 3.14, field2 = 3.14))
+```
+
+where `field1`, `field2`, etc. are named fields, assuming a record-based input schema. If your input schema is an anonymous array, use
+
+```
+engine$action(list(3.14, 3.14))
+```
+
+with the appropriate number of dimensions and values that test the correctness of the model.
