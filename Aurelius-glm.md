@@ -25,5 +25,12 @@ Launch an R prompt and load the `aurelius` library:
     > library(aurelius)
     >
 
+## Converting a glm model to PFA
+
+The [glm](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/glm.html) library for generalized linear models is usually packaged with an R distribution. It is the basic way to do linear fits, including extensions such as logistic regression. This page assumes that you are not only familiar with the glm package, but have already created and fine-tuned your linear model, having produced a `glmObject` of class `"glm"`.
+
+
+
+
 
 
