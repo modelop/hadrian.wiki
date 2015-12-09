@@ -59,7 +59,7 @@ for (i in 1:forestObject$nTree) {
     treeTable <- pfa.randomForest.extractTree(forestObject, i, labelVar = TRUE)
     cat(paste("tree", i, "has", length(treeTable$status), "nodes\n"))
     forest[[length(forest) + 1]] <-
-        pfa.randomForest.buildOneTree(treeTable, 1, labelVar, dataLevels,
+        pfa.randomForest.buildOneTree(treeTable, i, labelVar, dataLevels,
             lapply(dataLevels, function (v) avro.string))$TreeNode
 }
 ```
