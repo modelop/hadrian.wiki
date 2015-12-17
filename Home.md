@@ -2,16 +2,17 @@
 
 This wiki provides documentation for the Hadrian ecosystem of tools.
 
+   * [PFA: frequently asked questions](FAQ-PFA)
+   * [Hadrian: frequently asked questions](FAQ-Hadrian)
+
 ### First steps
 
-   * **[How to install](Installation)**: start here!
-   * **[PFA Frequently Asked Questions](FAQ-PFA)**
-   * **[Hadrian/Titus/Aurelius Frequently Asked Questions](FAQ-Hadrian)**
-   * **[Tutorial 1](Tutorial-Small-Model-Titus)**: Building and testing a small model in Titus (Python)
-   * **[Tutorial 2](Tutorial-Small-Model-R)**: Building a small model in Aurelius (R)
-   * **[Tutorial 3](Tutorial-Inspecting-Model)**: Inspecting a model in PFA-Inspector (commandline)
-   * **[Tutorial 4](Tutorial-Executing-Model-in-JVM)**: Executing a model in hadrian-standalone (JVM)
-   * **Basic models**: simple examples in Titus PrettyPFA
+   * [How to install](Installation): start here!
+   * [Tutorial 1](Tutorial-Small-Model-Titus): Building and testing a small model in Titus (Python)
+   * [Tutorial 2](Tutorial-Small-Model-R): Building a small model in Aurelius (R)
+   * [Tutorial 3](Tutorial-Inspecting-Model): Inspecting a model in PFA-Inspector (commandline)
+   * [Tutorial 4](Tutorial-Executing-Model-in-JVM): Executing a model in hadrian-standalone (JVM)
+   * Basic models: simple examples in Titus PrettyPFA
      * [Association rules](Basic-association-rules)
      * [Baseline models](Basic-baseline-models)
      * [Clustering models](Basic-clustering-models)
@@ -24,9 +25,9 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
      * [Regression](Basic-regression)
      * [Ruleset](Basic-ruleset)
      * [Scorecard](Basic-scorecard)
-   * **[Moving windows](Moving-windows)**: How to add moving windows to your preprocessing
-   * **[Segmentation](Segmentation)**: How to subdivide a model into segments
-   * **[Concurrency](Concurrency)**: Running multiple scoring engines simultaneously
+   * [Moving windows](Moving-windows): How to add moving windows to your preprocessing
+   * [Segmentation](Segmentation): How to subdivide a model into segments
+   * [Concurrency](Concurrency): Running multiple scoring engines simultaneously
 
 ### Hadrian (Java/Scala/JVM)
 
