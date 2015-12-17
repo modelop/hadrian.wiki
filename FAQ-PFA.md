@@ -1,3 +1,8 @@
+### Contents
+
+   1. [What is PFA?](#what-is-pfa)
+   2. [Why do we need it?](#why-do-we-need-it)
+
 ### What is PFA?
 
 | What PFA *is not:* | What PFA *is:* |
@@ -35,4 +40,3 @@ The PFA is a JSON file with a lot of model parameters and a little code. The cod
 Before trusting the new model to perform actions, some review is necessary. However, that review can focus exclusively on its mathematical properties. Does it optimize sales? Does it improve manufacturing efficiency? These things could even be demonstrated with a champion-challenger system that applies the new PFA to live data in the real production system.
 
 Control code and mathematical analyses are now decoupled. They can progress according to their own schedules.
-
