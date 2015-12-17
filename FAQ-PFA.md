@@ -32,7 +32,7 @@ The data science team installs PFA development kits, such as Titus (Python) or A
 
 The PFA is a JSON file with a lot of model parameters and a little code. The code cannot break out of its sandbox because the necessary functions aren't even a part of the language. The data science team sends this to engineering in a formal way (e.g. database) and the PFA scoring engine can be plugged into the black box immediately. It won't cause any other system to fail to compile, run properly, or open security holes.
 
-Before trusting the new model, some review would be necessary, but that review can focus exclusively on its mathematical properties. Does it optimize sales? Does it improve manufacturing efficiency? These things could even be demonstrated with a champion-challenger system that applies the new PFA to live data in the real production system.
+Before trusting the new model to perform actions, some review is necessary. However, that review can focus exclusively on its mathematical properties. Does it optimize sales? Does it improve manufacturing efficiency? These things could even be demonstrated with a champion-challenger system that applies the new PFA to live data in the real production system.
 
-Control code and mathematical analyses are now decoupled and can progress according to their own schedules.
+Control code and mathematical analyses are now decoupled. They can progress according to their own schedules.
 
