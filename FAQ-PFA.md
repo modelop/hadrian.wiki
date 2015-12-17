@@ -5,8 +5,8 @@
 
 ### What is PFA?
 
-| What PFA *is not:* | What PFA *is:* |
-|:-------------------|:---------------|
+| PFA *is not:* | PFA *is:* |
+|:--------------|:----------|
 | A data pipeline framework, like Hadoop or Spark. | A specification for data analytics, the math that gets computed in Hadoop or Spark (or other frameworks). |
 | A math library, like Apache Commons Math or Numpy. | A specification for expressing mathematical algorithms, which an implementation like Commons Math or Numpy can perform in response to a PFA-formatted request. |
 | A graphical math formatting language, like LaTeX or MathML. | PFA is unconcerned with *presenting* math visually, only *computing* it. |
