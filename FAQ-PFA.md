@@ -10,8 +10,15 @@
 | A data mining/machine learning toolkit, like R, Scikit-Learn, MLlib, Mahout, Breeze... | Although PFA can be used to build models from training data ("fit" in R), its primary purpose is to apply fitted models ("predict" in R) in a formal, large-scale production.<br><br>Typically, one would use a data mining/machine learning toolkit to train a model, then convert it to PFA to get it into production. The production environment is usually more restricted than the development environment, since it is capable of performing business actions and must therefore be more secure.<br><br>Some of these models might update internal state while performing their calculations, which is not completely distinct from training, so PFA has this ability and defines rules for distributed model updates. |
 | PMML, the Predictive Model Markup Language | PFA's purpose is similar to PMML's, namely to provide an interchange format for data mining models (and other mathematical algorithms), but there are several structural differences.<ul><li>PMML is XML and PFA is JSON.<li>PMML defines [several high-level model types](http://dmg.org/pmml/v4-2-1/GeneralStructure.html), each with a suite of common options, whereas PFA defines [hundreds of data mining primitives](http://dmg.org/pfa/docs/library/) that can be combined in arbitrarily complex ways.<li>PFA has a [well-defined type system](http://dmg.org/pfa/docs/avro_types/), including arrays, maps, records, and tagged unions, whereas PMML operates on a flat table of numeric and string primitives.</ul> |
 
-
-
-
 ### Why do we need it?
+
+**Suppose you're a data scientist,** working on a difficult analysis. You've been struggling with conventional data mining algorithms for weeks and suddenly have a breakthrough using Professor Hess's Gradient-Boosted Deep Learning Monte Carlo Adaptive Regularization Toolkit (GraBooDeLearnMicArt). Your amazingly accurate model could do a lot of good for the company, but your company's servers only run Java, and GraBooDeLearnMicArt is an R package.
+
+You try to get your company to install an R-Java bridge, but they won't because they say it's a security hazard. They also say that GraBooDeLearnMicArt has seemingly unnecessary dependencies. The prospect of reimplementing it in Java is grim.
+
+However, GraBooDeLearnMicArt's "predict" method isn't too complicated, only a mild variation on matrix multiplication and decision trees. You work with a Java developer to reimplement "predict," but after it's working, you realize you forgot a pre-processing step and have to change the code. A few weeks later, you decide to smooth the outputs. Of course, you'll be refreshing the models every month. The Java developer stops answering your calls.
+
+**Suppose you're a data engineer,** trying to keep a thousand-node cluster healthy. Data scientists are constantly asking you why their jobs won't run, why they don't have permission to install random packages, when they can update their recommendation engines, etc. The code running on this cluster affects real things: monetary transactions, customer interactions, third-party corporate clients, perhaps even industrial machinery. It *has to* work.
+
+
 
