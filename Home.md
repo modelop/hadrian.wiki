@@ -5,6 +5,8 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 ### First steps
 
    * **[How to install](Installation)**: start here!
+   * **[PFA Frequently Asked Questions](FAQ-PFA)**
+   * **[Hadrian/Titus/Aurelius Frequently Asked Questions](FAQ-Hadrian)**
    * **[Tutorial 1](Tutorial-Small-Model-Titus)**: Building and testing a small model in Titus (Python)
    * **[Tutorial 2](Tutorial-Small-Model-R)**: Building a small model in Aurelius (R)
    * **[Tutorial 3](Tutorial-Inspecting-Model)**: Inspecting a model in PFA-Inspector (commandline)
