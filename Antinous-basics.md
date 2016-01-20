@@ -134,14 +134,35 @@ When data is passed from a Hadrian application into a Jython script (as an argum
 | long (64-bit) | `java.lang.Long` | `PyLong` | `long` (arbitrary precision) |
 | float (32-bit) | `java.lang.Float` | `PyFloat` | `float` (64-bit) |
 | double (64-bit) | `java.lang.Double` | `PyFloat` | `float` (64-bit) |
-| bytes | `Array[Byte]` | `PyString` | `str` (raw string made using `array.array.tostring` |
 | string | `java.lang.String` | `PyUnicode` | `unicode` (abstract Unicode string) |
+| bytes | `Array[Byte]` | `PyString` | `str` (raw string made using `array.array.tostring` |
 | array | `PFAArray` (custom Hadrian) | `PyList` | `list` |
 | map | `PFAMap` (custom Hadrian) | `PyDictionary` | `dict` |
 | fixed | `PFAFixed` (custom Hadrian) | `JythonFixed` (custom Antinous) | object with an `__str__` method to get raw bytes |
 | enum | `PFAEnumSymbol` (custom Hadrian) | `JythonEnumSymbol` (custom Antinous) | object with `__str__` and `__unicode__` methods to get symbol name |
 | record | `PFARecord` (custom Hadrian) | `JythonRecord` (custom Antinous) | object with `__getattr__` for `object.attr` access |
 | union | `AnyRef` | `PyObject` | `object` |
+
+When data is passed from a Jython script back to the Hadrian application (as an argument to the `emit` function), it is translated like this:
+
+| Avro type | Python type | Jython type | PFA type |
+|:----------|:------------|:------------|:---------|
+| null | `None` | `Py.None` | `null` |
+| boolean | `True` or `False` | `Py.True` or `Py.False` | `java.lang.Boolean` |
+| int | `int` or `long` | `PyInteger` or `PyLong` | `java.lang.Integer` |
+| long | `int` or `long` | `PyInteger` or `PyLong` | `java.lang.Long` |
+| float | `int`, `long`, or `float` | `PyInteger`, `PyLong`, or `PyFloat` | `java.lang.Float` |
+| double | `int`, `long`, or `float` | `PyInteger`, `PyLong`, or `PyFloat` | `java.lang.Double` |
+| string | `str` or `unicode` | `PyString` or `PyUnicode` | `java.lang.String` |
+| bytes | `str` or `unicode` | `PyString` or `PyUnicode` | `Array[Byte]` |
+| array | `list` or `tuple` | `PyList` or `PyTuple` | `PFAArray` (custom Hadrian) |
+| map | `dict` | `PyDictionary` | `PFAMap` (custom Hadrian) |
+| fixed | `JythonFixed`, `str`, or `unicode` | `JythonFixed` (custom Antinous), `PyString`, or `PyUnicode` | `PFAFixed` (custom Hadrian) |
+| enum | `JythonEnumSymbol`, `str`, or `unicode` | `JythonFixed` (custom Antinous), `PyString`, or `PyUnicode` | `PFAEnumSymbol` (custom Hadrian) |
+| record | `JythonRecord`, `dict` with the appropriate items (`__getitem__`), or `object` with the appropriate attributes (`__getattr__`) | `JythonRecord` (custom Antinous), `PyDictionary`, or `PyObject` | `PFARecord` |
+| union | `object` | `PyObject` | `AnyRef` |
+
+
 
 
 
