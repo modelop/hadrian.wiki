@@ -112,15 +112,20 @@ Antinous begins by recursively walking through the type specifications, normaliz
    * renaming `map` before importing Antinous, like `pymap = map; from antinous import *`, or
    * by reimplementing `map`: `def pymap(f, iterable): return [f(x) for x in iterable]`.
 
-## Begin, action, and end functions
+## Begin/action/end and emit/log
 
 As with PFA, the `begin` method (if it exists) is called before processing the data stream, `action` is called on each datum, and `end` (if it exists) is called after the end of all data (if such a time exists). The return values of all three functions are ignored, so all Antinous Jython engines are implicitly emit-engines.
 
 When an Antinous Jython engine begins, it has the `emit` and `log` (as in logfile) functions in the global scope, even if you don't `from antinous import *`. The `emit` function sends Python data to the output sink and the `log` function sends messages to the logfile processor (if it exists). The `emit` function expects data to be translatable to the output schema and the `log` function expects one or two strings (message or message and namespace).
 
-
+The `action` method is called with one argument, the input (which, unlike PFA, you don't have to name "input"), and the `begin` and `end` methods are called with no arguments.
 
 ## Data translation
+
+The main thing Antinous does is translate data between PFA and Jython. Jython has its own data model, using Java classes such as `PyString` to represent Python strings and `PyList` for Python lists, whereas PFA uses plain Java `String` and custom `PFAArray` for PFA strings and arrays, respectively.
+
+
+
 
 
 
