@@ -22,3 +22,31 @@ Antinous producers adhere to the following suite of abstract interfaces in `com.
    * A `JsonObject[X]` is a `java.util.Map[String, X]` for representing `Model` data as PFA
    * A `JsonArray[X]` is a `java.util.List[X]` for representing `Model` data as PFA
 
+The usual procedure is to create a concrete `Dataset` in the global Jython namespace and fill it in the `action` phase, then create a `Producer` from that `Dataset`, run `optimize()` to make a `Model` and `emit` PFA in the `end` phase.
+
+Here is an example that builds a k-means clustering model for one key in a Hadoop reducer.
+
+```python
+from antinous import *
+from com.opendatagroup.antinous.producer.kmeans import VectorSet, KMeans
+
+input = record(key = string, value = array(double))
+output = record(segment = string, clusters = array(record(center = array(double), weight = double)))
+
+segment = None
+vectorSet = VectorSet()
+
+def action(input):
+    global segment, vectorSet
+    segment = input.key
+    vectorSet.add(input.value)
+
+def end():
+    if segment is not None:
+        kmeans = KMeans(3, vectorSet)
+        kmeans.optimize()
+        emit({"segment": segment, "clusters": kmeans.model().pfa()})
+```
+
+## K-means producer
+
