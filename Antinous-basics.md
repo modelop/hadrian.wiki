@@ -122,10 +122,26 @@ The `action` method is called with one argument, the input (which, unlike PFA, y
 
 ## Data translation
 
-The main thing Antinous does is translate data between PFA and Jython. Jython has its own data model, using Java classes such as `PyString` to represent Python strings and `PyList` for Python lists, whereas PFA uses plain Java `String` and custom `PFAArray` for PFA strings and arrays, respectively.
+The main thing Antinous does is translate data between PFA and Jython. Jython has its own data model, using, for example, the Java class `PyList` for Python lists, whereas PFA uses `PFAArray` for PFA arrays.
 
+When data is passed from a Hadrian application into a Jython script (as an argument to `action`), it is translated like this:
 
-
+| Avro type | PFA type | Jython type | Python type |
+|:----------|:---------|:------------|:------------|
+| null | `null` | `Py.None` | `None` |
+| boolean | `java.lang.Boolean` | `Py.True` or `Py.False` | `True` or `False` |
+| int (32-bit) | `java.lang.Integer` | `PyInteger` | `int` (arbitrary precision) |
+| long (64-bit) | `java.lang.Long` | `PyLong` | `long` (arbitrary precision) |
+| float (32-bit) | `java.lang.Float` | `PyFloat` | `float` (64-bit) |
+| double (64-bit) | `java.lang.Double` | `PyFloat` | `float` (64-bit) |
+| bytes | `Array[Byte]` | `PyString` | `str` (raw string made using `array.array.tostring` |
+| string | `java.lang.String` | `PyUnicode` | `unicode` (abstract Unicode string) |
+| array | `PFAArray` (custom Hadrian) | `PyList` | `list` |
+| map | `PFAMap` (custom Hadrian) | `PyDictionary` | `dict` |
+| fixed | `PFAFixed` (custom Hadrian) | `JythonFixed` (custom Antinous) | object with an `__str__` method to get raw bytes |
+| enum | `PFAEnumSymbol` (custom Hadrian) | `JythonEnumSymbol` (custom Antinous) | object with `__str__` and `__unicode__` methods to get symbol name |
+| record | `PFARecord` (custom Hadrian) | `JythonRecord` (custom Antinous) | object with `__getattr__` for `object.attr` access |
+| union | `AnyRef` | `PyObject` | `object` |
 
 
 
@@ -137,4 +153,3 @@ The main thing Antinous does is translate data between PFA and Jython. Jython ha
 
 
 ## JythonEngine in Scala code
-
