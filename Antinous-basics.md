@@ -289,7 +289,7 @@ The `JythonEngine` companion object ("static methods" for the `JythonEngine` cla
 **Example:** If you have some Scala code that makes `PFAEngines` like this:
 
 ```scala
-val engines =
+val engines: Seq[PFAEngine] =
     if (suffix == ".pfa"  ||  suffix == ".json")
         PFAEngine.fromJson(source, multiplicity = numberOfEngines)
     else if (suffix == ".yaml")
