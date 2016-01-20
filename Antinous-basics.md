@@ -39,8 +39,8 @@ def action(input):
 
 We can run them both on numbers from 1 to 10 by calling Hadrian-Standalone like this:
 
-    seq 1 10 | java -jar target/hadrian-standalone-TRUNK-jar-with-dependencies.jar -i json -o json test.pfa
-    seq 1 10 | java -jar target/hadrian-standalone-TRUNK-jar-with-dependencies.jar -i json -o json test.py
+    seq 1 10 | java -jar hadrian-standalone-TRUNK-jar-with-dependencies.jar -i json -o json test.pfa
+    seq 1 10 | java -jar hadrian-standalone-TRUNK-jar-with-dependencies.jar -i json -o json test.py
 
 
 
