@@ -4,7 +4,7 @@ In addition to providing a general way to plug Jython code into PFA applications
 
 ## Producer interface
 
-Antinous producers adhere to the following suite of abstract interfaces in `com.opendatagroup.hadrian.antinous.producer`.
+Antinous producers adhere to the following suite of abstract interfaces in `com.opendatagroup.antinous.producer`.
 
    * A `Dataset` is a source of training data, filled in Jython and used by the producer to make a model. It has at least these methods:
      * `revert(): Unit` empties the `Dataset`
@@ -13,6 +13,8 @@ Antinous producers adhere to the following suite of abstract interfaces in `com.
      * `pfa: AnyRef` makes a PFA cell or pool item representing the model using `JsonObject`, `JsonArray`, and primitive types
      * `pfa(options: java.util.Map[String, AnyRef]): AnyRef` makes PFA with options (probably coming from Jython)
      * `avroType: AvroType` declares the Avro type of the PFA cell or pool item
+
+   * A `ModelRecord` extends `Model` and Scala's `Product` so that it can be a case class
 
    * A `Producer[D <: Dataset, M <: Model]` uses a `Dataset` to produce a `Model`. It has at least these methods:
      * `dataset: D` the dataset
@@ -24,7 +26,7 @@ Antinous producers adhere to the following suite of abstract interfaces in `com.
 
 The usual procedure is to create a concrete `Dataset` in the global Jython namespace and fill it in the `action` phase, then create a `Producer` from that `Dataset`, run `optimize()` to make a `Model` and `emit` PFA in the `end` phase.
 
-Here is an example that builds a k-means clustering model for one key in a Hadoop reducer.
+Here is an example that builds a k-means clustering model for one key in a Hadoop reducer (one segment of the whole model).
 
 ```python
 from antinous import *
@@ -51,4 +53,10 @@ def end():
 ```
 
 ## K-means producer
+
+In package `com.opendatagroup.antinous.producer.kmeans`,
+
+   * `VectorSet` is a `Dataset` with an `add(pos: java.lang.Iterable[Double], weight: Double)` method for adding points with optional weights.
+   * `ClusterSet(clusters: java.util.List[Cluster])` is a `Model`
+   * `Cluster`
 
