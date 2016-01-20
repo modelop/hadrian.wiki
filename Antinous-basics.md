@@ -178,16 +178,60 @@ total = 0.0
 
 def action(x):
     global total
-    total += x
+    total = total + x
     emit(total)
 ```
 
-accumulates a total, emitting it every time. The `global` keyword is needed to inform Python to update the global namespace.
+accumulates a total, emitting it every time. The `global` keyword is needed to inform Python to replace `total` in the global namespace. As another example,
 
+```python
+from antinous import *
 
+input = double
+output = array(double)
 
+collection = []
 
+def action(x):
+    collection.append(x)
+    emit(collection)
+```
 
+accumulates a list, emitting it every time. Here, the `global` keyword is not needed because the only `collection` is in the global namespace and we're not attempting to assign to it from a local namespace. We're just changing its value in place.
+
+If you have multiple Antinous Jython engines running, there is no way to make their state shared, as there is in PFA.
+
+Reverting an Antinous Jython engine to its initial state is also fragile. The Hadrian `PFAEngine` interface defines a `revert()` method that is supposed to make the engine exactly as it was after initialization and before the `begin` method. This re-initialization is exact for PFA engines and approximate for Antinous Jython engines.
+
+After Antinous executes the Jython script once, it attempts to copy all objects from the global namespace by pickling them. ([Pickling](https://docs.python.org/3/library/pickle.html) is native Python serialization.) If an object is not pickleable, a reference to its initial value is saved instead. When the `revert()` method is called, Antinous repopulates the global namespace by unpickling its serialized copies and rebinding its referenced copies.
+
+Thus, pickleable objects are exactly restored to their initial values, since the serialized form is sequestered in an immutable string and it encapsulates all of the object's deep structure. Non-pickleable, immutable objects such as functions and lambda expressions are re-attached to their original names, just in case `action` changed those names in the course of processing. (I know that you can assign attributes to functions, making them technically mutable, but you _wouldn't_ do that, would you?)
+
+The unhandled case is that of non-pickleable, mutable objects. These are re-attached to their original names, but if `action` changed them in-place, then _they will not be restored_ by `revert()`. An object that contains a non-pickleable object is non-pickleable, which means that nested functions or lambda expressions will break the intended meaning of `revert()`. Consider the following:
+
+```python
+from antinous import *
+
+input = double
+output = double
+
+good1 = {"a": 12, "b": 12}              # contains normal Python data
+good2 = lambda y: y                     # Python function
+bad = {"a": lambda y: y, "b": 12}       # Python data containing a function
+
+def action(x):
+    global good2
+    emit(good2(good1["b"] + bad["b"]))  # make the output depend on everything
+
+    good1["b"] = x                      # change good1 in-place
+    good2 = lambda y: y + x             # rebind good2
+    bad["a"] = lambda y: y + x          # change bad in-place
+    bad["b"] = x                        # both items
+```
+
+The global object named `good1` is restored by `revert()` because it is pickleable--- it contains normal Python data. The global object `good2` is also restored by `revert()` because it would never be changed in place (though it may be rebound, as in the example). But the global object `bad` is incorrectly restored by `revert()` because it is not pickleable and its references are changed in-place. After a `revert()`, the keys `"a"` and `"b"` in `bad` will have the value of their last `action`, not the initial state.
+
+Note that Hadrian-MR reducers make extensive use of `revert()` to guarantee independence of reduced keys. Mixed global data in an Antinous Jython reducer would lead to unexpected results.
 
 ## Loading libraries in Jython
 
