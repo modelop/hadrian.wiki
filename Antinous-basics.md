@@ -263,13 +263,44 @@ def action(x):
     emit(y)
 ```
 
-This could be useful for ensuring that model-producer preprocessing is exactly the same as PFA preprocessing.
+This could be useful for ensuring that model-producer preprocessing is exactly the same as PFA preprocessing. (It also illustrates a deeply nested relationship: Hadrian PFA is running within Jython, which is running within Hadrian as though it were PFA.)
 
 What you cannot load, however, are any natively compiled extensions for the C implementation of Python, such as Numpy. These are incompatible with the Java platform.
 
 ## JythonEngine in Scala code
 
+To access Antinous in Scala code (to make an Antinous-aware Hadrian application, for instance), find the `JythonEngine` class in package `com.opendatagroup.hadrian.antinous.engine`. This class satisfies the [`PFAEngine`](http://opendatagroup.github.io/hadrian/hadrian-0.8.1/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine) interface so that it can run anywhere a `PFAEngine` can run. PFA methods that don't make sense for Jython (such as `callGraph`, `snapshot`, anything involving cells or pools) simply raise `NotImplementedError`.
 
+The `JythonEngine` companion object ("static methods" for the `JythonEngine` class) include
 
+   * `factoryFromPython(in: InputStream, fileName: Option[String]): () => JythonEngine`
+     
+     Given a Python script in an `InputStream` (with an optional `fileName` for error reporting), create a zero-argument Scala function that produces executable `JythonEngines`.
+     
+   * `factoryFromPython(in: String, fileName: Option[String]): () => JythonEngine`
+   * `factoryFromPython(in: java.io.File, fileName: Option[String]): () => JythonEngine`
+     
+     Same for input from strings and Java `File` objects.
+     
+   * `fromPython(in: AnyRef, fileName: String = "<string>", multiplicity: Int = 1): Seq[JythonEngine]`
+     
+     Create one or a collection of `JythonEngines` without the possibility of making future siblings.
 
+**Example:** If you have some Scala code that makes `PFAEngines` like this:
 
+```scala
+val engines =
+    if (suffix == ".pfa"  ||  suffix == ".json")
+        PFAEngine.fromJson(source, multiplicity = numberOfEngines)
+    else if (suffix == ".yaml")
+        PFAEngine.fromYaml(source, multiplicity = numberOfEngines)
+```
+
+add the following:
+
+```scala
+    else if (suffix == ".py")
+        JythonEngine.fromPython(source, multiplicity = numberOfEngines)
+```
+
+and `import com.opendatagroup.antinous.engine.JythonEngine`.
