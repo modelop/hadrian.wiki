@@ -42,9 +42,39 @@ We can run them both on numbers from 1 to 10 by calling Hadrian-Standalone like 
     seq 1 10 | java -jar hadrian-standalone-TRUNK-jar-with-dependencies.jar -i json -o json test.pfa
     seq 1 10 | java -jar hadrian-standalone-TRUNK-jar-with-dependencies.jar -i json -o json test.py
 
+When Hadrian-Standalone recognizes that `test.py` is not a PFA file, it passes the script to Antinous. Antinous runs the script in an embedded Jython interpreter and looks for five global variables: `input`, `output`, `begin`, `action`, and `end`. You can use any technique you want to assign these variables, but they must exist after the script has been evaluated once.
 
+## Global variables
 
+| Variable name | Interpreted meaning |
+|:--------------|:--------------------|
+| input | input schema (see below) |
+| output | output schema (see below) |
+| begin | callable function; return value ignored |
+| action | callable function; return value ignored (use `emit`) |
+| end | callable function; return value ignored |
 
+The names of these variables should be familiar to you from PFA: `input` and `output` specify the kind of data the engine can handle and `begin`, `action`, `end` are called before, after, or on data in the data stream. If the data stream is infinite, `end` is never called.
 
+## Input and output schema
+
+The first line in the Jython script is `from antinous import *` to import some functions useful for constructing a schema. You could write the `input` and `output` schemas as Avro AVSC literals (JSON documents describing an Avro type), translating `null` to `None`, `true` to `True`, and `false` to `False` for Python. However, you can also build them as nested functions.
+
+| Avro type | AVSC style | Function-call style |
+|:----------|:-----------|:--------------------|
+| null | `"null"` (string) or `{"type": "null"}` | `null` (a singleton object imported from `antinous`) |
+| boolean | `"boolean"` or `{"type": "boolean"}` | `boolean` |
+| int | `"int"` or `{"type": "int"}` | `int` (Python's built-in integer type function) |
+| long | `"long"` or `{"type": "long"}` | `long` (Python's built-in long type function) |
+| float | `"float"` or `{"type": "float"}` | `float` (Python's built-in floating type function) |
+| double | `"double" or `{"type": "double"}` | `double` |
+| bytes | `"bytes"` or `{"type": "bytes"}` | `bytes` (Python's built-in bytes type function) |
+| string | `"string"` or `{"type": "string"}` | `string` |
+| array of X | `{"type": "array", "items": X}` for some X | `array(X)` for some type X |
+| map of X | `{"type": "map", "values": X}` for some X | `map(X)` for some type X; overshadows Python's built-in `map` (see below) |
+| fixed bytes with size S | `{"type": "fixed", "name": N, "namespace": NS, "size": S}` (NS string is optional, N string is required) | `fixed(S, FQN)` (FQN fully qualified name string is optional) |
+| enumeration with symbols S | `{"type": "enum", "name": N, "namespace": NS, "symbols": S}` (NS is optional, N is required, S is an array of strings) | `enum(S, FQN)` (FQN is optional, S is an array of strings) |
+| record with fields F1=T1, F2=T2, ... | `{"type": "record", "name": N, "namespace": NS, "fields": [{"name": F1, "type": T1}, ...]}` | `record({F1: T1, ...}, FQN)` (FQN is optional, F1... are strings, T1... are types |
+| union of T1, T2, ... | `[T1, T2, ...]` | `union(T1, T2, ...)` |
 
 
