@@ -162,11 +162,30 @@ When data is passed from a Jython script back to the Hadrian application (as an 
 | record | `JythonRecord`, `dict` with the appropriate items (`__getitem__`), or `object` with the appropriate attributes (`__getattr__`) | `JythonRecord` (custom Antinous), `PyDictionary`, or `PyObject` | `PFARecord` |
 | union | `object` | `PyObject` | `AnyRef` |
 
+## Mutable state
+
+One of the benefits of PFA is a well-controlled mutable state (cells and pools). Antinous does not explicitly define an equivalent for Jython scripts because the Python language already has ways of persisting state. However, the state of an Antinous Jython engine is not as well-controlled as in PFA.
+
+To persist state in an Antinous Jython script, simply define some global variables. For instance,
+
+```python
+from antinous import *
+
+input = double
+output = double
+
+total = 0.0
+
+def action(x):
+    global total
+    total += x
+    emit(total)
+```
+
+accumulates a total, emitting it every time. The `global` keyword is needed to inform Python to update the global namespace.
 
 
 
-
-## Reverting to initial state
 
 
 
