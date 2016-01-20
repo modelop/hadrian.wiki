@@ -70,8 +70,8 @@ The first line in the Jython script is `from antinous import *` to import some f
 | double | `"double"` or `{"type": "double"}` | `double` |
 | bytes | `"bytes"` or `{"type": "bytes"}` | `bytes` (Python's built-in bytes type function) |
 | string | `"string"` or `{"type": "string"}` | `string` |
-| array of X | `{"type": "array", "items": X}` for some X | `array(X)` for some type X |
-| map of X | `{"type": "map", "values": X}` for some X | `map(X)` for some type X; overshadows Python's built-in `map` (see below) |
+| array of X | `{"type": "array", "items": X}` for some type X | `array(X)` for some type X |
+| map of X | `{"type": "map", "values": X}` for some type X | `map(X)` for some type X; overshadows Python's built-in `map` (see below) |
 | fixed bytes with size S | `{"type": "fixed", "name": N, "namespace": NS, "size": S}` (NS string is optional, N string is required) | `fixed(S, FQN)` (FQN fully qualified name string is optional) |
 | enumeration with symbols S | `{"type": "enum", "name": N, "namespace": NS, "symbols": S}` (NS is optional, N is required, S is an array of strings) | `enum(S, FQN)` (FQN is optional, S is an array of strings) |
 | record with fields F1=T1, F2=T2, ... | `{"type": "record", "name": N, "namespace": NS, "fields": [{"name": F1, "type": T1}, ...]}` | `record({F1: T1, ...}, FQN)` (FQN is optional, F1... are strings, T1... are types |
