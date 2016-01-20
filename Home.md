@@ -104,7 +104,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 
 **Antinous** is a model-producer plugin for Hadrian that allows **Jython** code to be executed anywhere a PFA scoring engine would go. It also has a library of model producing algorithms.
 
-   * Interaction between PFA, Jython, and Scala/Java code
+   * [Interaction between PFA, Jython, and Scala/Java code](Antinous-basics)
    * Producer interface
    * Producers
      * K-means
