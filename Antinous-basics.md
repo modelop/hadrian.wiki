@@ -62,7 +62,7 @@ The first line in the Jython script is `from antinous import *` to import some f
 
 | Avro type | AVSC style | Function-call style |
 |:----------|:-----------|:--------------------|
-| null | `"null"` (string) or `{"type": "null"}` | `null` (a singleton object imported from `antinous`) |
+| null | `"null"` (string) or `{"type": "null"}` | `None` (Python built-in) or `null` (a singleton object imported from `antinous`) |
 | boolean | `"boolean"` or `{"type": "boolean"}` | `boolean` |
 | int | `"int"` or `{"type": "int"}` | `int` (Python's built-in integer type function) |
 | long | `"long"` or `{"type": "long"}` | `long` (Python's built-in long type function) |
@@ -76,5 +76,43 @@ The first line in the Jython script is `from antinous import *` to import some f
 | enumeration with symbols S | `{"type": "enum", "name": N, "namespace": NS, "symbols": S}` (NS is optional, N is required, S is an array of strings) | `enum(S, FQN)` (FQN is optional, S is an array of strings) |
 | record with fields F1=T1, F2=T2, ... | `{"type": "record", "name": N, "namespace": NS, "fields": [{"name": F1, "type": T1}, ...]}` | `record({F1: T1, ...}, FQN)` (FQN is optional, F1... are strings, T1... are types |
 | union of T1, T2, ... | `[T1, T2, ...]` | `union(T1, T2, ...)` |
+
+These two styles of type specification can be arbitrarily mixed. For instance, you could choose not to import `antinous` and express all of your types as AVSC, such as
+
+```python
+input = {"type": "record",
+         "name": "MyRecord",
+         "fields": [{"name": "one", "type": "int"},
+                    {"name": "two", "type": "double"},
+                    {"name": "three", "type": "string"}]}
+output = ["null", "string"]
+```
+
+Or you could use the function-call style exclusively (which resembles [PrettyPFA](PrettyPFA-Reference#type-specifications)).
+
+```python
+from antinous import *
+input = record(one = int, two = double, three = string)
+output = union(null, string)
+```
+
+Or you could use both in the same schema.
+
+```python
+from antinous import *
+input = record(one = "int", two = "double", three = "string")
+output = [None, string]
+```
+
+Antinous begins by recursively walking through the type specifications, normalizing them to AVSC form for Avro.
+
+*Note:* it is unfortunate that Antinous's `map` type builder shadows Python's built-in `map` function. You could avoid this by
+
+   * importing Antinous in a namespace (`import antinous` and call functions like `antinous.map`, rather than `from antinous import *`),
+   * renaming `map` before importing Antinous, like `pymap = map; from antinous import *`, or
+   * by reimplementing `map`: `def pymap(f, iterable): return [f(x) for x in iterable]`.
+
+
+
 
 
