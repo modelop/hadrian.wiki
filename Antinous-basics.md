@@ -67,7 +67,7 @@ The first line in the Jython script is `from antinous import *` to import some f
 | int | `"int"` or `{"type": "int"}` | `int` (Python's built-in integer type function) |
 | long | `"long"` or `{"type": "long"}` | `long` (Python's built-in long type function) |
 | float | `"float"` or `{"type": "float"}` | `float` (Python's built-in floating type function) |
-| double | `"double" or `{"type": "double"}` | `double` |
+| double | `"double"` or `{"type": "double"}` | `double` |
 | bytes | `"bytes"` or `{"type": "bytes"}` | `bytes` (Python's built-in bytes type function) |
 | string | `"string"` or `{"type": "string"}` | `string` |
 | array of X | `{"type": "array", "items": X}` for some X | `array(X)` for some type X |
