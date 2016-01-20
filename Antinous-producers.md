@@ -31,7 +31,9 @@ from antinous import *
 from com.opendatagroup.antinous.producer.kmeans import VectorSet, KMeans
 
 input = record(key = string, value = array(double))
-output = record(segment = string, clusters = array(record(center = array(double), weight = double)))
+output = record(segment = string,
+                clusters = array(record(center = array(double),
+                weight = double)))
 
 segment = None
 vectorSet = VectorSet()
