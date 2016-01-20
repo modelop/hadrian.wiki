@@ -235,5 +235,41 @@ Note that Hadrian-MR reducers make extensive use of `revert()` to guarantee inde
 
 ## Loading libraries in Jython
 
+Since Antinous executes scripts using Jython, any pure-Python libraries may be loaded if `sys.path` is correctly set. Also, any Java libraries may be loaded using
+
+```python
+from com.groupid.artifactid.package import ClassName
+```
+
+syntax. (See [Jython documentation](http://www.jython.org/jythonbook/en/1.0/JythonAndJavaIntegration.html#using-java-within-jython-applications) for details.) You can even load Hadrian using an experimental `pfainterface` package in Antinous:
+
+```python
+from antinous import *
+from com.opendatagroup.antinous.pfainterface import PFAEngineFactory
+
+input = double
+output = double
+
+pfaEngineFactory = PFAEngineFactory()
+
+preprocessing = pfaEngineFactory.engineFromJson('''
+{"input": "double",
+ "output": "double",
+ "action": {"m.log10": {"/": ["input", %g]}}}
+''' % (1.0/127.0))
+
+def action(x):
+    y = preprocessing.action(x)
+    emit(y)
+```
+
+This could be useful for ensuring that model-producer preprocessing is exactly the same as PFA preprocessing.
+
+What you cannot load, however, are any natively compiled extensions for the C implementation of Python, such as Numpy. These are incompatible with the Java platform.
 
 ## JythonEngine in Scala code
+
+
+
+
+
