@@ -100,7 +100,7 @@ Or you could use both in the same schema.
 
 ```python
 from antinous import *
-input = record(one = "int", two = "double", three = "string")
+input = record(one = "int", two = "double", three = {"type": "string"})
 output = [None, string]
 ```
 
@@ -112,7 +112,24 @@ Antinous begins by recursively walking through the type specifications, normaliz
    * renaming `map` before importing Antinous, like `pymap = map; from antinous import *`, or
    * by reimplementing `map`: `def pymap(f, iterable): return [f(x) for x in iterable]`.
 
+## Begin, action, and end functions
+
+As with PFA, the `begin` method (if it exists) is called before processing the data stream, `action` is called on each datum, and `end` (if it exists) is called after the end of all data (if such a time exists). The return values of all three functions are ignored, so all Antinous Jython engines are implicitly emit-engines.
+
+When an Antinous Jython engine begins, it has the `emit` and `log` (as in logfile) functions in the global scope, even if you don't `from antinous import *`. The `emit` function sends Python data to the output sink and the `log` function sends messages to the logfile processor (if it exists). The `emit` function expects data to be translatable to the output schema and the `log` function expects one or two strings (message or message and namespace).
 
 
 
+## Data translation
+
+
+
+## Reverting to initial state
+
+
+
+## Loading libraries in Jython
+
+
+## JythonEngine in Scala code
 
