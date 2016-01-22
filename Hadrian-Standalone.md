@@ -6,14 +6,14 @@ It can also run Jython scripts with schemas in place of PFA files, as long as An
 
 ## Before you begin...
 
-Download the [pre-built Hadrian-Standalone JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) with dependencies. This article was tested with Hadrian 0.8.1; newer versions should work with no modification.
+Download the [pre-built Hadrian-Standalone JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) with dependencies. This article was tested with Hadrian 0.8.3; newer versions should work with no modification.
 
 ## Help document
 
 A good place to start is Hadrian-Standalone's own help text, which will always show the latest options.
 
 ```
-% java -jar target/hadrian-standalone-0.8.1-jar-with-dependencies.jar --help
+% java -jar target/hadrian-standalone-0.8.3-jar-with-dependencies.jar --help
  
 Usage: java -jar hadrian-standalone.jar [options] engineFileName.pfa|json|yaml|yml|py [inputFile.json|avro]
 

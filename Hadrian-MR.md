@@ -6,7 +6,7 @@ Hadrian-MR reads data from Avro files in HDFS and verifies that the mapper and r
 
 ## Before you begin...
 
-Download the [pre-built Hadrian-MR JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) with dependencies. This article was tested with Hadrian 0.8.1; newer versions should work with no modification.
+Download the [pre-built Hadrian-MR JAR](Installation#case-2-you-want-to-use-pre-built-jar-files-for-one-of-the-hadrian-containers) with dependencies. This article was tested with Hadrian 0.8.3; newer versions should work with no modification.
 
 ## Help document
 

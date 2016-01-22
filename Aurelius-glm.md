@@ -1,6 +1,6 @@
 ## Before you begin...
 
-[Download and install Aurelius](Installation#case-5-you-want-to-use-aurelius-in-r).  This article was tested with Aurelius 0.8.1; newer versions should work with no modification.  R >= 3.0.1 is required.
+[Download and install Aurelius](Installation#case-5-you-want-to-use-aurelius-in-r).  This article was tested with Aurelius 0.8.3; newer versions should work with no modification.  R >= 3.0.1 is required.
 
 Launch an R prompt and load the `aurelius` library:
 

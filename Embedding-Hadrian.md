@@ -2,7 +2,7 @@ The [Hadrian Basic Use](Hadrian-Basic-Use) page provides enough information to e
 
 ## Before you begin...
 
-This article was tested with Hadrian 0.8.1; newer versions should work with no modification. Scala >= 2.10 and sbt is required. [Download sbt here](http://www.scala-sbt.org/download.html) and test it by typing `sbt` on the command line.
+This article was tested with Hadrian 0.8.3; newer versions should work with no modification. Scala >= 2.10 and sbt is required. [Download sbt here](http://www.scala-sbt.org/download.html) and test it by typing `sbt` on the command line.
 
 Also download the [Iris dataset](https://github.com/opendatagroup/hadrian/wiki/data/iris.csv) and a [simple tree classification](https://github.com/opendatagroup/hadrian/wiki/models/simpleIrisModel.pfa) for it.
 
@@ -13,7 +13,7 @@ In this tutorial, we will write a Scala application that runs a PFA engine on da
 Create directory `minihadrian` and add a file named `build.sbt` with the following contents:
 
 ```sbt
-libraryDependencies += "com.opendatagroup" % "hadrian" % "0.8.1"
+libraryDependencies += "com.opendatagroup" % "hadrian" % "0.8.3"
 resolvers += "opendatagroup" at "http://repository.opendatagroup.com/maven"
 ```
 
@@ -35,7 +35,7 @@ Run `sbt` in the `minihadrian` directory (close and restart it if it had been ru
     [info] Set current project to minihadrian (in build file:/tmp/minihadrian/)
     > run
     [info] Running MiniHadrian 
-    PFA version 0.8.1
+    PFA version 0.8.3
     [success] Total time: 1 s, completed Nov 17, 2015 2:59:52 PM
     > 
 
@@ -259,7 +259,7 @@ First, add `log4j` to the `build.sbt` file (below) and restart sbt.
 
 ```sbt
 libraryDependencies += "log4j" % "log4j" % "1.2.17"
-libraryDependencies += "com.opendatagroup" % "hadrian" % "0.8.1"
+libraryDependencies += "com.opendatagroup" % "hadrian" % "0.8.3"
 resolvers += "opendatagroup" at "http://repository.opendatagroup.com/maven"
 ```
 

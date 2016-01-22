@@ -4,7 +4,7 @@ It uses Gnu readline for history and tab-completion, which makes it a more produ
 
 ## Before you begin...
 
-[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.1; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.3; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 and download [myModel.pfa](https://github.com/opendatagroup/hadrian/wiki/model/myModel.pfa).
 
@@ -14,7 +14,7 @@ The pfainspector is primarily driven by commands within its own environment, so 
 
 ```
 % pfainspector myModel.pfa
-Titus PFA Inspector (version 0.8.1)
+Titus PFA Inspector (version 0.8.3)
 Type 'help' for a list of commands.
 load myModel.pfa as myModel
 PFA-Inspector> 

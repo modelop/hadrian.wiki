@@ -8,7 +8,7 @@ Titus has a stub implementation of a general PMML to PFA converter that supports
 
 ## Before you begin...
 
-[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.1; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.3; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 Launch a Python prompt and import `pmmlToNode`, `PFAEngine`, and `look`:
 
@@ -22,7 +22,7 @@ The `titus.pmml.reader` module has several functions for converting PMML:
 
    * `pmmlToJson` returns a JSON string, already serialized and ready for transmission
    * `pmmlToNode` returns a Python structure representing the JSON, which is more convenient for examination and manipulation
-   * `pmmlToAst` returns an [EngineConfig](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.pfaast.EngineConfig.html#titus.pfaast.EngineConfig) (PFA abstract syntax tree), which is convenient for context-sensitive traversals or transformations.
+   * `pmmlToAst` returns an [EngineConfig](http://opendatagroup.github.io/hadrian/titus-0.8.3/titus.pfaast.EngineConfig.html#titus.pfaast.EngineConfig) (PFA abstract syntax tree), which is convenient for context-sensitive traversals or transformations.
 
 ## Trivial PMML document
 

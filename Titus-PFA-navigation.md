@@ -26,7 +26,7 @@ Technically, it's human-readable, but it isn't organized well enough to be pract
 
 ## Before you begin...
 
-[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.1; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.3; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 Launch a Python prompt and import `json` and `titus.producer.tools`:
 

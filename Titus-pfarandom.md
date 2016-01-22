@@ -4,7 +4,7 @@ This script is typically only used for testing a scoring engine consumer. A part
 
 ## Before you begin...
 
-[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.1; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.3; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 ## Help document
 
@@ -56,7 +56,7 @@ Create a simple `input.avsc` (integers) and a complex `output.avsc` (records), t
             {"name": "three", "type": "string"},
             {"name": "four", "type": {"type": "array", "items": "boolean"}}]}
 % pfarandom input.avsc output.avsc test.pfa
-% java -jar hadrian-standalone-0.8.1-jar-with-dependencies.jar -i json -o json test.pfa
+% java -jar hadrian-standalone-0.8.3-jar-with-dependencies.jar -i json -o json test.pfa
 1
 2
 3
@@ -70,7 +70,7 @@ Create a simple `input.avsc` (integers) and a complex `output.avsc` (records), t
 {"one":1454025743,"two":0.12220112315358278,"three":"綱᪌㆓䫻❻າࣖ䜑綵㊑","four":[true,true,true,true,true,false,true]}
 {"one":780849570,"two":0.6509713360242374,"three":"鞓烊啉꩓讴猴붏봯竻뿋","four":[false,true,true,true,true]}
 {"one":1896044974,"two":0.11150257478213721,"three":"ꩬ䛍ꚏ᷂栵숌믄ᤱ獰캾","four":[]}
-{"one":-314833561,"two":0.2979539331028014,"three":"痂쳊臎✫䟜㒌辻倭쓐粼","four":[true,true,false,false,false,true,true]}
+{"one":-314833561,"two":0.29795393310.8.34,"three":"痂쳊臎✫䟜㒌辻倭쓐粼","four":[true,true,false,false,false,true,true]}
 {"one":905313595,"two":0.9472541162752725,"three":"䤬뾊뉇ӡ㜵盿掜푇菒铜","four":[true,true,false]}
 {"one":684710844,"two":0.13660530607163113,"three":"顁덭策볃ᢽ醺埽뽻⵵ⴈ","four":[false,true,false,false,true,false,false]}
 {"one":-2079849390,"two":0.2848117237909671,"three":"⊄凥ꀙ㳗ꑅ뗪븠檝勡浅","four":[false,true,false]}

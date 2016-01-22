@@ -4,11 +4,11 @@ Often, you want a PFA scoring engine to exactly reproduce the preprocessing (or 
 
 PFA preprocessing steps are expressed using PFA functions, but the model producer may use its own language to express them. If you're building models in Python/Numpy, you're probably preprocessing the training data as Python lists or Numpy arrays.
 
-The [`titus.producer.transformation.Transformation`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.producer.transformation.Transformation.html) class is intended to help coordinate offline (producer) transformations in Python/Numpy with online (scoring) transformations in PFA.
+The [`titus.producer.transformation.Transformation`](http://opendatagroup.github.io/hadrian/titus-0.8.3/titus.producer.transformation.Transformation.html) class is intended to help coordinate offline (producer) transformations in Python/Numpy with online (scoring) transformations in PFA.
 
 ## Before you begin...
 
-Download and install [Titus](Installation#case-4-you-want-to-install-titus-in-python) and [Numpy](http://www.numpy.org/).  This article was tested with Titus 0.8.1 and Numpy 1.8.2; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+Download and install [Titus](Installation#case-4-you-want-to-install-titus-in-python) and [Numpy](http://www.numpy.org/).  This article was tested with Titus 0.8.3 and Numpy 1.8.2; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 Launch a Python prompt and import `numpy`, `titus.producer.transformation`, and some Avro types for generating PFA output:
 
@@ -55,7 +55,7 @@ But any transformation from the N column input to an M column output is possible
 
     >>> t2 = Transformation("_0**2 + _1 * m.sin(_2)", "_0**2 + _1 * m.cos(_2)")
 
-Strings are parsed as [PrettyPFA](PrettyPFA-Reference), though an expression built from PFA AST instances (e.g. built using [`titus.reader.jsonToAst`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.reader.jsonToAst.html) or [`titus.reader.yamlToAst`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.reader.yamlToAst.html)) would also work.
+Strings are parsed as [PrettyPFA](PrettyPFA-Reference), though an expression built from PFA AST instances (e.g. built using [`titus.reader.jsonToAst`](http://opendatagroup.github.io/hadrian/titus-0.8.3/titus.reader.jsonToAst.html) or [`titus.reader.yamlToAst`](http://opendatagroup.github.io/hadrian/titus-0.8.1/titus.reader.yamlToAst.html)) would also work.
 
 Expressions using named columns are somewhat easier to read.
 

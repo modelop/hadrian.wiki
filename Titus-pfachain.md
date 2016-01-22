@@ -2,7 +2,7 @@ Titus's **pfachain** script creates a multi-step PFA scoring engine from a linea
 
 ## Before you begin...
 
-[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.1; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.3; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 ## Help document
 
@@ -108,7 +108,7 @@ Mon Nov 30 17:12:02 2015 Done
 The following tests `everything.pfa` in [Hadrian-Standalone](Hadrian-Standalone).
 
 ```
-% java -jar hadrian-standalone-0.8.1-jar-with-dependencies.jar -i json -o json everything.pfa
+% java -jar hadrian-standalone-0.8.3-jar-with-dependencies.jar -i json -o json everything.pfa
 1
 2
 3

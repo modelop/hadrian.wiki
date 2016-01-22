@@ -7,7 +7,7 @@ Titus's **pfaexternalize** script extracts a cell or pool from a PFA file and pu
 
 ## Before you begin...
 
-[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.1; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
+[Download and install Titus](Installation#case-4-you-want-to-install-titus-in-python).  This article was tested with Titus 0.8.3; newer versions should work with no modification.  Python >= 2.6 and < 3.0 is required.
 
 Install the third-party library [ijson](https://pypi.python.org/pypi/ijson). If you have `python-setuptools` (recommended for installing Titus), then you can
 
