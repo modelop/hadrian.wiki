@@ -36,7 +36,7 @@ This wiki provides documentation for the Hadrian ecosystem of tools.
 **Hadrian** is a complete implementation of PFA in **Scala**, which can be accessed through any JVM language, principally **Java**. It focuses on model deployment, so it is flexible (can run in restricted environments) and fast.
 
    * [Complete API reference](http://opendatagroup.github.io/hadrian/hadrian-0.8.3/index.html#com.opendatagroup.hadrian.jvmcompiler.PFAEngine) (Scaladoc)
-   * [Performance table](http://opendatagroup.github.io/hadrian/hadrian-0.8.3-performance/)
+   * [Performance table](http://opendatagroup.github.io/hadrian/hadrian-0.8.1-performance/)
    * Using Hadrian directly
      * [Loading, validating, and executing PFA](Hadrian-Basic-Use) on the Scala command prompt
      * [Hadrian's internal data format and serialization](Hadrian-Data-Format)
