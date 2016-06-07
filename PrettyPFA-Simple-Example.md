@@ -29,7 +29,8 @@ Here is a scoring engine that applies the quadratic formula to input:
         new(Output, solution1: x1, solution2: x2)
       }
       else
-        // otherwise, return null (N/A)        null
+        // otherwise, return null (N/A)        
+        null
     ''')
 
 Note that binary operators such as `+` and `-` are expressed with familiar infix notation (between the things they add or subtract) and the `if` statement looks like something from a C program.
